@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "dev.ryanhcode.offroad.mixin.client",
+  "compatibilityLevel": "JAVA_21",
+  "minVersion": "0.8",
+  "client": [
+    "multimining_destruction_progress.ClientLevelAccessor",
+    "multimining_destruction_progress.LevelRenderMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

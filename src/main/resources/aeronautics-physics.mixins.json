@@ -1,0 +1,28 @@
+{
+  "required": true,
+  "package": "dev.eriksonn.aeronautics.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "minVersion": "0.8",
+  "mixins": [
+    "balloon.SimAssemblyHelperMixin",
+    "balloon.SubLevelAssemblyHelperMixin",
+    "propeller_bearing.BearingContraptionMixin",
+    "propeller_bearing.PropellerBearingContraptionEntityMixin",
+    "propeller_collision.ContraptionColliderMixin",
+    "sable_hooks.SableCommonEventsMixin",
+    "flywheel_block_entity.FlywheelBlockEntityMixin",
+    "item_converter.ItemEntityMixin",
+    "levitite.BlockMixin",
+    "levitite.ItemEntityMixin",
+    "levitite.WaterWheelBlockEntityMixin",
+    "potato_cannon_projectiles.PotatoProjectileEntityMixin",
+    "shears_break_envelopes.ShearsItemMixin",
+    "steam_vent.BoilerDataMixin",
+    "levitite.LevititeBlendEntityMixin",
+    "levitite.LevititeBlendLiquidBlockMixin",
+    "levitite.LevititeBlendLivingEntityMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

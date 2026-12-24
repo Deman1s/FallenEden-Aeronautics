@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "id": "aeronautics",
+  "version": "1.3.2-5+1.21.1.falleneden.ledok.dev11-local",
+  "name": "FallenEden Aeronautics (LeDok development)",
+  "description": "Unofficial Fabric port for Create LeDok; local build with original 1.3.3 assets. Original assets all rights reserved.",
+  "authors": [
+    "sanufsoii"
+  ],
+  "contributors": [
+    "The Simulated Team"
+  ],
+  "contact": {
+    "homepage": "https://www.curseforge.com/minecraft/mc-mods/create-aeronautics-unofficial"
+  },
+  "license": "Code: MIT; original assets: All Rights Reserved",
+  "icon": "assets/aeronautics_reforged/icon.png",
+  "environment": "*",
+  "provides": [
+    "simulated",
+    "offroad"
+  ],
+  "entrypoints": {
+    "client": [
+      "dev.simulated_team.simulated.fabric.SimulatedFabricClient"
+    ]
+  },
+  "accessWidener": "aeronautics.accesswidener",
+  "mixins": [
+    "simulated-physics.mixins.json",
+    "aeronautics-physics.mixins.json",
+    "offroad.mixins.json",
+    {
+      "config": "simulated-client.mixins.json",
+      "environment": "client"
+    },
+    {
+      "config": "aeronautics-client.mixins.json",
+      "environment": "client"
+    },
+    {
+      "config": "offroad-client.mixins.json",
+      "environment": "client"
+    },
+    "falleneden.mixins.json",
+    "falleneden-compat.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": ">=0.116.19",
+    "create": "=6.0.11-fabric.25",
+    "sable": ">=2.0.6 <3.0.0",
+    "veil": ">=4.3.2",
+    "ponder": "=1.0.69",
+    "architectury": ">=13.0.0",
+    "forgeconfigapiport": ">=21.1.6"
+  },
+  "breaks": {},
+  "recommends": {
+    "flywheel": "=1.0.6"
+  }
+}

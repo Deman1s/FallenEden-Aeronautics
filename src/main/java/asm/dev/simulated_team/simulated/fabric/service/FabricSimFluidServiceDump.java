@@ -1,0 +1,171 @@
+package asm.dev.simulated_team.simulated.fabric.service;
+import org.objectweb.asm.AnnotationVisitor;
+import org.objectweb.asm.Attribute;
+import org.objectweb.asm.ClassReader;
+import org.objectweb.asm.ClassWriter;
+import org.objectweb.asm.ConstantDynamic;
+import org.objectweb.asm.FieldVisitor;
+import org.objectweb.asm.Handle;
+import org.objectweb.asm.Label;
+import org.objectweb.asm.MethodVisitor;
+import org.objectweb.asm.Opcodes;
+import org.objectweb.asm.RecordComponentVisitor;
+import org.objectweb.asm.Type;
+import org.objectweb.asm.TypePath;
+public class FabricSimFluidServiceDump implements Opcodes {
+
+public static byte[] dump () throws Exception {
+
+ClassWriter classWriter = new ClassWriter(0);
+FieldVisitor fieldVisitor;
+RecordComponentVisitor recordComponentVisitor;
+MethodVisitor methodVisitor;
+AnnotationVisitor annotationVisitor0;
+
+classWriter.visit(V21, ACC_PUBLIC | ACC_SUPER, "dev/simulated_team/simulated/fabric/service/FabricSimFluidService", null, "java/lang/Object", new String[] { "dev/simulated_team/simulated/service/SimFluidService" });
+
+classWriter.visitSource("FabricSimFluidService.java", null);
+
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "<init>", "()V", null, null);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(13, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKESPECIAL, "java/lang/Object", "<init>", "()V", false);
+methodVisitor.visitInsn(RETURN);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/fabric/service/FabricSimFluidService;", null, label0, label1, 0);
+methodVisitor.visitMaxs(1, 1);
+methodVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "mbToLoaderUnits", "(J)J", null, null);
+methodVisitor.visitParameter("mb", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(17, label0);
+methodVisitor.visitVarInsn(LLOAD, 1);
+methodVisitor.visitLdcInsn(Long.valueOf(81L));
+methodVisitor.visitInsn(LMUL);
+methodVisitor.visitInsn(LRETURN);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/fabric/service/FabricSimFluidService;", null, label0, label1, 0);
+methodVisitor.visitLocalVariable("mb", "J", null, label0, label1, 1);
+methodVisitor.visitMaxs(4, 3);
+methodVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "getFluidInItem", "(Lnet/minecraft/class_1799;)Lnet/minecraft/class_3611;", null, null);
+methodVisitor.visitParameter("stack", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(22, label0);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_1799", "method_7960", "()Z", false);
+Label label1 = new Label();
+methodVisitor.visitJumpInsn(IFEQ, label1);
+Label label2 = new Label();
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLineNumber(23, label2);
+methodVisitor.visitInsn(ACONST_NULL);
+methodVisitor.visitInsn(ARETURN);
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(29, label1);
+methodVisitor.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitMethodInsn(INVOKESTATIC, "net/fabricmc/fabric/api/transfer/v1/context/ContainerItemContext", "withConstant", "(Lnet/minecraft/class_1799;)Lnet/fabricmc/fabric/api/transfer/v1/context/ContainerItemContext;", true);
+methodVisitor.visitVarInsn(ASTORE, 2);
+Label label3 = new Label();
+methodVisitor.visitLabel(label3);
+methodVisitor.visitLineNumber(30, label3);
+methodVisitor.visitFieldInsn(GETSTATIC, "net/fabricmc/fabric/api/transfer/v1/fluid/FluidStorage", "ITEM", "Lnet/fabricmc/fabric/api/lookup/v1/item/ItemApiLookup;");
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitVarInsn(ALOAD, 2);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "net/fabricmc/fabric/api/lookup/v1/item/ItemApiLookup", "find", "(Lnet/minecraft/class_1799;Ljava/lang/Object;)Ljava/lang/Object;", true);
+methodVisitor.visitTypeInsn(CHECKCAST, "net/fabricmc/fabric/api/transfer/v1/storage/Storage");
+methodVisitor.visitVarInsn(ASTORE, 3);
+Label label4 = new Label();
+methodVisitor.visitLabel(label4);
+methodVisitor.visitLineNumber(31, label4);
+methodVisitor.visitVarInsn(ALOAD, 3);
+Label label5 = new Label();
+methodVisitor.visitJumpInsn(IFNONNULL, label5);
+Label label6 = new Label();
+methodVisitor.visitLabel(label6);
+methodVisitor.visitLineNumber(32, label6);
+methodVisitor.visitInsn(ACONST_NULL);
+methodVisitor.visitInsn(ARETURN);
+methodVisitor.visitLabel(label5);
+methodVisitor.visitLineNumber(35, label5);
+methodVisitor.visitFrame(Opcodes.F_APPEND,2, new Object[] {"net/fabricmc/fabric/api/transfer/v1/context/ContainerItemContext", "net/fabricmc/fabric/api/transfer/v1/storage/Storage"}, 0, null);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "net/fabricmc/fabric/api/transfer/v1/storage/Storage", "nonEmptyViews", "()Ljava/lang/Iterable;", true);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/lang/Iterable", "iterator", "()Ljava/util/Iterator;", true);
+methodVisitor.visitVarInsn(ASTORE, 4);
+Label label7 = new Label();
+methodVisitor.visitLabel(label7);
+methodVisitor.visitFrame(Opcodes.F_APPEND,1, new Object[] {"java/util/Iterator"}, 0, null);
+methodVisitor.visitVarInsn(ALOAD, 4);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Iterator", "hasNext", "()Z", true);
+Label label8 = new Label();
+methodVisitor.visitJumpInsn(IFEQ, label8);
+methodVisitor.visitVarInsn(ALOAD, 4);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Iterator", "next", "()Ljava/lang/Object;", true);
+methodVisitor.visitTypeInsn(CHECKCAST, "net/fabricmc/fabric/api/transfer/v1/storage/StorageView");
+methodVisitor.visitVarInsn(ASTORE, 5);
+Label label9 = new Label();
+methodVisitor.visitLabel(label9);
+methodVisitor.visitLineNumber(36, label9);
+methodVisitor.visitVarInsn(ALOAD, 5);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "net/fabricmc/fabric/api/transfer/v1/storage/StorageView", "getResource", "()Ljava/lang/Object;", true);
+methodVisitor.visitTypeInsn(CHECKCAST, "net/fabricmc/fabric/api/transfer/v1/fluid/FluidVariant");
+methodVisitor.visitVarInsn(ASTORE, 6);
+Label label10 = new Label();
+methodVisitor.visitLabel(label10);
+methodVisitor.visitLineNumber(37, label10);
+methodVisitor.visitVarInsn(ALOAD, 6);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "net/fabricmc/fabric/api/transfer/v1/fluid/FluidVariant", "isBlank", "()Z", true);
+Label label11 = new Label();
+methodVisitor.visitJumpInsn(IFNE, label11);
+methodVisitor.visitVarInsn(ALOAD, 6);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "net/fabricmc/fabric/api/transfer/v1/fluid/FluidVariant", "getFluid", "()Lnet/minecraft/class_3611;", true);
+methodVisitor.visitFieldInsn(GETSTATIC, "net/minecraft/class_3612", "field_15906", "Lnet/minecraft/class_3611;");
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_3611", "method_15780", "(Lnet/minecraft/class_3611;)Z", false);
+methodVisitor.visitJumpInsn(IFNE, label11);
+Label label12 = new Label();
+methodVisitor.visitLabel(label12);
+methodVisitor.visitLineNumber(38, label12);
+methodVisitor.visitVarInsn(ALOAD, 6);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "net/fabricmc/fabric/api/transfer/v1/fluid/FluidVariant", "getFluid", "()Lnet/minecraft/class_3611;", true);
+methodVisitor.visitInsn(ARETURN);
+methodVisitor.visitLabel(label11);
+methodVisitor.visitLineNumber(40, label11);
+methodVisitor.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
+methodVisitor.visitJumpInsn(GOTO, label7);
+methodVisitor.visitLabel(label8);
+methodVisitor.visitLineNumber(41, label8);
+methodVisitor.visitFrame(Opcodes.F_CHOP,1, null, 0, null);
+methodVisitor.visitInsn(ACONST_NULL);
+methodVisitor.visitInsn(ARETURN);
+Label label13 = new Label();
+methodVisitor.visitLabel(label13);
+methodVisitor.visitLocalVariable("variant", "Lnet/fabricmc/fabric/api/transfer/v1/fluid/FluidVariant;", null, label10, label11, 6);
+methodVisitor.visitLocalVariable("view", "Lnet/fabricmc/fabric/api/transfer/v1/storage/StorageView;", "Lnet/fabricmc/fabric/api/transfer/v1/storage/StorageView<Lnet/fabricmc/fabric/api/transfer/v1/fluid/FluidVariant;>;", label9, label11, 5);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/fabric/service/FabricSimFluidService;", null, label0, label13, 0);
+methodVisitor.visitLocalVariable("stack", "Lnet/minecraft/class_1799;", null, label0, label13, 1);
+methodVisitor.visitLocalVariable("context", "Lnet/fabricmc/fabric/api/transfer/v1/context/ContainerItemContext;", null, label3, label13, 2);
+methodVisitor.visitLocalVariable("storage", "Lnet/fabricmc/fabric/api/transfer/v1/storage/Storage;", "Lnet/fabricmc/fabric/api/transfer/v1/storage/Storage<Lnet/fabricmc/fabric/api/transfer/v1/fluid/FluidVariant;>;", label4, label13, 3);
+methodVisitor.visitMaxs(3, 7);
+methodVisitor.visitEnd();
+}
+classWriter.visitEnd();
+
+return classWriter.toByteArray();
+}
+}

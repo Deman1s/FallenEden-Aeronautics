@@ -1,0 +1,467 @@
+package asm.dev.simulated_team.simulated.util.render;
+import org.objectweb.asm.AnnotationVisitor;
+import org.objectweb.asm.Attribute;
+import org.objectweb.asm.ClassReader;
+import org.objectweb.asm.ClassWriter;
+import org.objectweb.asm.ConstantDynamic;
+import org.objectweb.asm.FieldVisitor;
+import org.objectweb.asm.Handle;
+import org.objectweb.asm.Label;
+import org.objectweb.asm.MethodVisitor;
+import org.objectweb.asm.Opcodes;
+import org.objectweb.asm.RecordComponentVisitor;
+import org.objectweb.asm.Type;
+import org.objectweb.asm.TypePath;
+public class SimKineticBlockEntityRendererDump implements Opcodes {
+
+public static byte[] dump () throws Exception {
+
+ClassWriter classWriter = new ClassWriter(0);
+FieldVisitor fieldVisitor;
+RecordComponentVisitor recordComponentVisitor;
+MethodVisitor methodVisitor;
+AnnotationVisitor annotationVisitor0;
+
+classWriter.visit(V21, ACC_PUBLIC | ACC_SUPER | ACC_ABSTRACT, "dev/simulated_team/simulated/util/render/SimKineticBlockEntityRenderer", "<T:Lcom/simibubi/create/content/kinetics/base/KineticBlockEntity;>Lcom/simibubi/create/foundation/blockEntity/renderer/SafeBlockEntityRenderer<TT;>;", "com/simibubi/create/foundation/blockEntity/renderer/SafeBlockEntityRenderer", null);
+
+classWriter.visitSource("SimKineticBlockEntityRenderer.java", null);
+
+classWriter.visitInnerClass("net/minecraft/class_2350$class_2351", "net/minecraft/class_2350", "class_2351", ACC_PUBLIC | ACC_STATIC | ACC_ENUM | ACC_ABSTRACT);
+
+classWriter.visitInnerClass("net/minecraft/class_2350$class_2352", "net/minecraft/class_2350", "class_2352", ACC_PUBLIC | ACC_FINAL | ACC_STATIC | ACC_ENUM);
+
+classWriter.visitInnerClass("net/minecraft/class_5614$class_5615", "net/minecraft/class_5614", "class_5615", ACC_PUBLIC | ACC_STATIC);
+
+{
+methodVisitor = classWriter.visitMethod(ACC_PROTECTED, "<init>", "(Lnet/minecraft/class_5614$class_5615;)V", null, null);
+methodVisitor.visitParameter("context", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(31, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKESPECIAL, "com/simibubi/create/foundation/blockEntity/renderer/SafeBlockEntityRenderer", "<init>", "()V", false);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(32, label1);
+methodVisitor.visitInsn(RETURN);
+Label label2 = new Label();
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/util/render/SimKineticBlockEntityRenderer;", "Ldev/simulated_team/simulated/util/render/SimKineticBlockEntityRenderer<TT;>;", label0, label2, 0);
+methodVisitor.visitLocalVariable("context", "Lnet/minecraft/class_5614$class_5615;", null, label0, label2, 1);
+methodVisitor.visitMaxs(1, 2);
+methodVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PROTECTED, "renderSafe", "(Lcom/simibubi/create/content/kinetics/base/KineticBlockEntity;FLnet/minecraft/class_4587;Lnet/minecraft/class_4597;II)V", "(TT;FLnet/minecraft/class_4587;Lnet/minecraft/class_4597;II)V", null);
+methodVisitor.visitParameter("be", 0);
+methodVisitor.visitParameter("partialTicks", 0);
+methodVisitor.visitParameter("ms", 0);
+methodVisitor.visitParameter("buffer", 0);
+methodVisitor.visitParameter("light", 0);
+methodVisitor.visitParameter("overlay", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(36, label0);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "com/simibubi/create/content/kinetics/base/KineticBlockEntity", "method_10997", "()Lnet/minecraft/class_1937;", false);
+methodVisitor.visitInsn(POP);
+methodVisitor.visitInsn(ICONST_0);
+Label label1 = new Label();
+methodVisitor.visitJumpInsn(IFEQ, label1);
+Label label2 = new Label();
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLineNumber(37, label2);
+methodVisitor.visitInsn(RETURN);
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(39, label1);
+methodVisitor.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/util/render/SimKineticBlockEntityRenderer", "getRenderedBlockState", "(Lcom/simibubi/create/content/kinetics/base/KineticBlockEntity;)Lnet/minecraft/class_2680;", false);
+methodVisitor.visitVarInsn(ASTORE, 7);
+Label label3 = new Label();
+methodVisitor.visitLabel(label3);
+methodVisitor.visitLineNumber(40, label3);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitVarInsn(ALOAD, 7);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/util/render/SimKineticBlockEntityRenderer", "getRenderType", "(Lcom/simibubi/create/content/kinetics/base/KineticBlockEntity;Lnet/minecraft/class_2680;)Lnet/minecraft/class_1921;", false);
+methodVisitor.visitVarInsn(ASTORE, 8);
+Label label4 = new Label();
+methodVisitor.visitLabel(label4);
+methodVisitor.visitLineNumber(41, label4);
+methodVisitor.visitVarInsn(ALOAD, 8);
+Label label5 = new Label();
+methodVisitor.visitJumpInsn(IFNONNULL, label5);
+Label label6 = new Label();
+methodVisitor.visitLabel(label6);
+methodVisitor.visitLineNumber(42, label6);
+methodVisitor.visitInsn(RETURN);
+methodVisitor.visitLabel(label5);
+methodVisitor.visitLineNumber(44, label5);
+methodVisitor.visitFrame(Opcodes.F_APPEND,2, new Object[] {"net/minecraft/class_2680", "net/minecraft/class_1921"}, 0, null);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitVarInsn(ALOAD, 7);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/util/render/SimKineticBlockEntityRenderer", "getRotatedModel", "(Lcom/simibubi/create/content/kinetics/base/KineticBlockEntity;Lnet/minecraft/class_2680;)Lnet/createmod/catnip/render/SuperByteBuffer;", false);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitVarInsn(ALOAD, 4);
+methodVisitor.visitVarInsn(ALOAD, 8);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "net/minecraft/class_4597", "getBuffer", "(Lnet/minecraft/class_1921;)Lnet/minecraft/class_4588;", true);
+methodVisitor.visitVarInsn(ILOAD, 5);
+methodVisitor.visitMethodInsn(INVOKESTATIC, "dev/simulated_team/simulated/util/render/SimKineticBlockEntityRenderer", "renderRotatingBuffer", "(Lcom/simibubi/create/content/kinetics/base/KineticBlockEntity;Lnet/createmod/catnip/render/SuperByteBuffer;Lnet/minecraft/class_4587;Lnet/minecraft/class_4588;I)V", false);
+Label label7 = new Label();
+methodVisitor.visitLabel(label7);
+methodVisitor.visitLineNumber(45, label7);
+methodVisitor.visitInsn(RETURN);
+Label label8 = new Label();
+methodVisitor.visitLabel(label8);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/util/render/SimKineticBlockEntityRenderer;", "Ldev/simulated_team/simulated/util/render/SimKineticBlockEntityRenderer<TT;>;", label0, label8, 0);
+methodVisitor.visitLocalVariable("be", "Lcom/simibubi/create/content/kinetics/base/KineticBlockEntity;", "TT;", label0, label8, 1);
+methodVisitor.visitLocalVariable("partialTicks", "F", null, label0, label8, 2);
+methodVisitor.visitLocalVariable("ms", "Lnet/minecraft/class_4587;", null, label0, label8, 3);
+methodVisitor.visitLocalVariable("buffer", "Lnet/minecraft/class_4597;", null, label0, label8, 4);
+methodVisitor.visitLocalVariable("light", "I", null, label0, label8, 5);
+methodVisitor.visitLocalVariable("overlay", "I", null, label0, label8, 6);
+methodVisitor.visitLocalVariable("state", "Lnet/minecraft/class_2680;", null, label3, label8, 7);
+methodVisitor.visitLocalVariable("type", "Lnet/minecraft/class_1921;", null, label4, label8, 8);
+methodVisitor.visitMaxs(5, 9);
+methodVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PROTECTED, "getRenderedBlockState", "(Lcom/simibubi/create/content/kinetics/base/KineticBlockEntity;)Lnet/minecraft/class_2680;", "(TT;)Lnet/minecraft/class_2680;", null);
+methodVisitor.visitParameter("be", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(48, label0);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitMethodInsn(INVOKESTATIC, "dev/simulated_team/simulated/util/render/SimKineticBlockEntityRenderer", "getRotationAxisOf", "(Lcom/simibubi/create/content/kinetics/base/KineticBlockEntity;)Lnet/minecraft/class_2350$class_2351;", false);
+methodVisitor.visitMethodInsn(INVOKESTATIC, "dev/simulated_team/simulated/util/render/SimKineticBlockEntityRenderer", "shaft", "(Lnet/minecraft/class_2350$class_2351;)Lnet/minecraft/class_2680;", false);
+methodVisitor.visitInsn(ARETURN);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/util/render/SimKineticBlockEntityRenderer;", "Ldev/simulated_team/simulated/util/render/SimKineticBlockEntityRenderer<TT;>;", label0, label1, 0);
+methodVisitor.visitLocalVariable("be", "Lcom/simibubi/create/content/kinetics/base/KineticBlockEntity;", "TT;", label0, label1, 1);
+methodVisitor.visitMaxs(1, 2);
+methodVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PROTECTED, "getRenderType", "(Lcom/simibubi/create/content/kinetics/base/KineticBlockEntity;Lnet/minecraft/class_2680;)Lnet/minecraft/class_1921;", "(TT;Lnet/minecraft/class_2680;)Lnet/minecraft/class_1921;", null);
+methodVisitor.visitParameter("be", 0);
+methodVisitor.visitParameter("state", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(52, label0);
+methodVisitor.visitMethodInsn(INVOKESTATIC, "net/minecraft/class_1921", "method_23577", "()Lnet/minecraft/class_1921;", false);
+methodVisitor.visitInsn(ARETURN);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/util/render/SimKineticBlockEntityRenderer;", "Ldev/simulated_team/simulated/util/render/SimKineticBlockEntityRenderer<TT;>;", label0, label1, 0);
+methodVisitor.visitLocalVariable("be", "Lcom/simibubi/create/content/kinetics/base/KineticBlockEntity;", "TT;", label0, label1, 1);
+methodVisitor.visitLocalVariable("state", "Lnet/minecraft/class_2680;", null, label0, label1, 2);
+methodVisitor.visitMaxs(1, 3);
+methodVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PROTECTED, "getRotatedModel", "(Lcom/simibubi/create/content/kinetics/base/KineticBlockEntity;Lnet/minecraft/class_2680;)Lnet/createmod/catnip/render/SuperByteBuffer;", "(TT;Lnet/minecraft/class_2680;)Lnet/createmod/catnip/render/SuperByteBuffer;", null);
+methodVisitor.visitParameter("be", 0);
+methodVisitor.visitParameter("state", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(56, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/util/render/SimKineticBlockEntityRenderer", "getRenderedBlockState", "(Lcom/simibubi/create/content/kinetics/base/KineticBlockEntity;)Lnet/minecraft/class_2680;", false);
+methodVisitor.visitMethodInsn(INVOKESTATIC, "net/createmod/catnip/render/CachedBuffers", "block", "(Lnet/minecraft/class_2680;)Lnet/createmod/catnip/render/SuperByteBuffer;", false);
+methodVisitor.visitInsn(ARETURN);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/util/render/SimKineticBlockEntityRenderer;", "Ldev/simulated_team/simulated/util/render/SimKineticBlockEntityRenderer<TT;>;", label0, label1, 0);
+methodVisitor.visitLocalVariable("be", "Lcom/simibubi/create/content/kinetics/base/KineticBlockEntity;", "TT;", label0, label1, 1);
+methodVisitor.visitLocalVariable("state", "Lnet/minecraft/class_2680;", null, label0, label1, 2);
+methodVisitor.visitMaxs(2, 3);
+methodVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC | ACC_STATIC, "renderRotatingKineticBlock", "(Lcom/simibubi/create/content/kinetics/base/KineticBlockEntity;Lnet/minecraft/class_2680;Lnet/minecraft/class_4587;Lnet/minecraft/class_4588;I)V", null, null);
+methodVisitor.visitParameter("be", 0);
+methodVisitor.visitParameter("state", 0);
+methodVisitor.visitParameter("ms", 0);
+methodVisitor.visitParameter("consumer", 0);
+methodVisitor.visitParameter("light", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(61, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitMethodInsn(INVOKESTATIC, "net/createmod/catnip/render/CachedBuffers", "block", "(Lnet/minecraft/class_2680;)Lnet/createmod/catnip/render/SuperByteBuffer;", false);
+methodVisitor.visitVarInsn(ALOAD, 2);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitVarInsn(ILOAD, 4);
+methodVisitor.visitMethodInsn(INVOKESTATIC, "dev/simulated_team/simulated/util/render/SimKineticBlockEntityRenderer", "renderRotatingBuffer", "(Lcom/simibubi/create/content/kinetics/base/KineticBlockEntity;Lnet/createmod/catnip/render/SuperByteBuffer;Lnet/minecraft/class_4587;Lnet/minecraft/class_4588;I)V", false);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(62, label1);
+methodVisitor.visitInsn(RETURN);
+Label label2 = new Label();
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLocalVariable("be", "Lcom/simibubi/create/content/kinetics/base/KineticBlockEntity;", null, label0, label2, 0);
+methodVisitor.visitLocalVariable("state", "Lnet/minecraft/class_2680;", null, label0, label2, 1);
+methodVisitor.visitLocalVariable("ms", "Lnet/minecraft/class_4587;", null, label0, label2, 2);
+methodVisitor.visitLocalVariable("consumer", "Lnet/minecraft/class_4588;", null, label0, label2, 3);
+methodVisitor.visitLocalVariable("light", "I", null, label0, label2, 4);
+methodVisitor.visitMaxs(5, 5);
+methodVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC | ACC_STATIC, "renderRotatingBuffer", "(Lcom/simibubi/create/content/kinetics/base/KineticBlockEntity;Lnet/createmod/catnip/render/SuperByteBuffer;Lnet/minecraft/class_4587;Lnet/minecraft/class_4588;I)V", null, null);
+methodVisitor.visitParameter("be", 0);
+methodVisitor.visitParameter("buffer", 0);
+methodVisitor.visitParameter("ms", 0);
+methodVisitor.visitParameter("consumer", 0);
+methodVisitor.visitParameter("light", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(66, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKESTATIC, "dev/simulated_team/simulated/util/render/SimKineticBlockEntityRenderer", "getRotationAxisOf", "(Lcom/simibubi/create/content/kinetics/base/KineticBlockEntity;)Lnet/minecraft/class_2350$class_2351;", false);
+methodVisitor.visitVarInsn(ASTORE, 5);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(67, label1);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "com/simibubi/create/content/kinetics/base/KineticBlockEntity", "method_11016", "()Lnet/minecraft/class_2338;", false);
+methodVisitor.visitVarInsn(ALOAD, 5);
+methodVisitor.visitMethodInsn(INVOKESTATIC, "dev/simulated_team/simulated/util/render/SimKineticBlockEntityRenderer", "getAngleForBe", "(Lcom/simibubi/create/content/kinetics/base/KineticBlockEntity;Lnet/minecraft/class_2338;Lnet/minecraft/class_2350$class_2351;)F", false);
+methodVisitor.visitFieldInsn(GETSTATIC, "net/minecraft/class_2350$class_2352", "field_11056", "Lnet/minecraft/class_2350$class_2352;");
+methodVisitor.visitVarInsn(ALOAD, 5);
+Label label2 = new Label();
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLineNumber(68, label2);
+methodVisitor.visitMethodInsn(INVOKESTATIC, "net/minecraft/class_2350", "method_10156", "(Lnet/minecraft/class_2350$class_2352;Lnet/minecraft/class_2350$class_2351;)Lnet/minecraft/class_2350;", false);
+Label label3 = new Label();
+methodVisitor.visitLabel(label3);
+methodVisitor.visitLineNumber(67, label3);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "net/createmod/catnip/render/SuperByteBuffer", "rotateCentered", "(FLnet/minecraft/class_2350;)Ldev/engine_room/flywheel/lib/transform/Affine;", true);
+methodVisitor.visitTypeInsn(CHECKCAST, "net/createmod/catnip/render/SuperByteBuffer");
+methodVisitor.visitVarInsn(ILOAD, 4);
+Label label4 = new Label();
+methodVisitor.visitLabel(label4);
+methodVisitor.visitLineNumber(69, label4);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "net/createmod/catnip/render/SuperByteBuffer", "light", "(I)Lnet/createmod/catnip/render/SuperByteBuffer;", true);
+methodVisitor.visitVarInsn(ALOAD, 2);
+methodVisitor.visitVarInsn(ALOAD, 3);
+Label label5 = new Label();
+methodVisitor.visitLabel(label5);
+methodVisitor.visitLineNumber(70, label5);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "net/createmod/catnip/render/SuperByteBuffer", "renderInto", "(Lnet/minecraft/class_4587;Lnet/minecraft/class_4588;)V", true);
+Label label6 = new Label();
+methodVisitor.visitLabel(label6);
+methodVisitor.visitLineNumber(71, label6);
+methodVisitor.visitInsn(RETURN);
+Label label7 = new Label();
+methodVisitor.visitLabel(label7);
+methodVisitor.visitLocalVariable("be", "Lcom/simibubi/create/content/kinetics/base/KineticBlockEntity;", null, label0, label7, 0);
+methodVisitor.visitLocalVariable("buffer", "Lnet/createmod/catnip/render/SuperByteBuffer;", null, label0, label7, 1);
+methodVisitor.visitLocalVariable("ms", "Lnet/minecraft/class_4587;", null, label0, label7, 2);
+methodVisitor.visitLocalVariable("consumer", "Lnet/minecraft/class_4588;", null, label0, label7, 3);
+methodVisitor.visitLocalVariable("light", "I", null, label0, label7, 4);
+methodVisitor.visitLocalVariable("axis", "Lnet/minecraft/class_2350$class_2351;", null, label1, label7, 5);
+methodVisitor.visitMaxs(4, 6);
+methodVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC | ACC_STATIC, "kineticRotationTransform", "(Lnet/createmod/catnip/render/SuperByteBuffer;Lcom/simibubi/create/content/kinetics/base/KineticBlockEntity;Lnet/minecraft/class_2350$class_2351;FI)Lnet/createmod/catnip/render/SuperByteBuffer;", null, null);
+methodVisitor.visitParameter("buffer", 0);
+methodVisitor.visitParameter("be", 0);
+methodVisitor.visitParameter("axis", 0);
+methodVisitor.visitParameter("angle", 0);
+methodVisitor.visitParameter("light", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(75, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitVarInsn(FLOAD, 3);
+methodVisitor.visitFieldInsn(GETSTATIC, "net/minecraft/class_2350$class_2352", "field_11056", "Lnet/minecraft/class_2350$class_2352;");
+methodVisitor.visitVarInsn(ALOAD, 2);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(76, label1);
+methodVisitor.visitMethodInsn(INVOKESTATIC, "net/minecraft/class_2350", "method_10156", "(Lnet/minecraft/class_2350$class_2352;Lnet/minecraft/class_2350$class_2351;)Lnet/minecraft/class_2350;", false);
+Label label2 = new Label();
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLineNumber(75, label2);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "net/createmod/catnip/render/SuperByteBuffer", "rotateCentered", "(FLnet/minecraft/class_2350;)Ldev/engine_room/flywheel/lib/transform/Affine;", true);
+methodVisitor.visitTypeInsn(CHECKCAST, "net/createmod/catnip/render/SuperByteBuffer");
+methodVisitor.visitVarInsn(ILOAD, 4);
+Label label3 = new Label();
+methodVisitor.visitLabel(label3);
+methodVisitor.visitLineNumber(76, label3);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "net/createmod/catnip/render/SuperByteBuffer", "light", "(I)Lnet/createmod/catnip/render/SuperByteBuffer;", true);
+Label label4 = new Label();
+methodVisitor.visitLabel(label4);
+methodVisitor.visitLineNumber(75, label4);
+methodVisitor.visitInsn(ARETURN);
+Label label5 = new Label();
+methodVisitor.visitLabel(label5);
+methodVisitor.visitLocalVariable("buffer", "Lnet/createmod/catnip/render/SuperByteBuffer;", null, label0, label5, 0);
+methodVisitor.visitLocalVariable("be", "Lcom/simibubi/create/content/kinetics/base/KineticBlockEntity;", null, label0, label5, 1);
+methodVisitor.visitLocalVariable("axis", "Lnet/minecraft/class_2350$class_2351;", null, label0, label5, 2);
+methodVisitor.visitLocalVariable("angle", "F", null, label0, label5, 3);
+methodVisitor.visitLocalVariable("light", "I", null, label0, label5, 4);
+methodVisitor.visitMaxs(4, 5);
+methodVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC | ACC_STATIC, "getAngleForBe", "(Lcom/simibubi/create/content/kinetics/base/KineticBlockEntity;Lnet/minecraft/class_2338;Lnet/minecraft/class_2350$class_2351;)F", null, null);
+methodVisitor.visitParameter("be", 0);
+methodVisitor.visitParameter("pos", 0);
+methodVisitor.visitParameter("axis", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(80, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitVarInsn(ALOAD, 2);
+methodVisitor.visitMethodInsn(INVOKESTATIC, "com/simibubi/create/content/kinetics/base/KineticBlockEntityRenderer", "getAngleForBe", "(Lcom/simibubi/create/content/kinetics/base/KineticBlockEntity;Lnet/minecraft/class_2338;Lnet/minecraft/class_2350$class_2351;)F", false);
+methodVisitor.visitInsn(FRETURN);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLocalVariable("be", "Lcom/simibubi/create/content/kinetics/base/KineticBlockEntity;", null, label0, label1, 0);
+methodVisitor.visitLocalVariable("pos", "Lnet/minecraft/class_2338;", null, label0, label1, 1);
+methodVisitor.visitLocalVariable("axis", "Lnet/minecraft/class_2350$class_2351;", null, label0, label1, 2);
+methodVisitor.visitMaxs(3, 3);
+methodVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC | ACC_STATIC, "modern", "(Ldev/engine_room/flywheel/lib/model/baked/PartialModel;)Ldev/engine_room/flywheel/lib/model/baked/PartialModel;", null, null);
+methodVisitor.visitParameter("legacy", 0);
+methodVisitor.visitCode();
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitInsn(ARETURN);
+methodVisitor.visitMaxs(1, 1);
+methodVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC | ACC_STATIC, "createShaftHalf", "()Ldev/engine_room/flywheel/lib/model/baked/PartialModel;", null, null);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(92, label0);
+methodVisitor.visitFieldInsn(GETSTATIC, "com/simibubi/create/AllPartialModels", "SHAFT_HALF", "Ldev/engine_room/flywheel/lib/model/baked/PartialModel;");
+methodVisitor.visitMethodInsn(INVOKESTATIC, "dev/simulated_team/simulated/util/render/SimKineticBlockEntityRenderer", "modern", "(Ldev/engine_room/flywheel/lib/model/baked/PartialModel;)Ldev/engine_room/flywheel/lib/model/baked/PartialModel;", false);
+methodVisitor.visitInsn(ARETURN);
+methodVisitor.visitMaxs(1, 0);
+methodVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC | ACC_STATIC, "createBearingTop", "()Ldev/engine_room/flywheel/lib/model/baked/PartialModel;", null, null);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(96, label0);
+methodVisitor.visitFieldInsn(GETSTATIC, "com/simibubi/create/AllPartialModels", "BEARING_TOP", "Ldev/engine_room/flywheel/lib/model/baked/PartialModel;");
+methodVisitor.visitMethodInsn(INVOKESTATIC, "dev/simulated_team/simulated/util/render/SimKineticBlockEntityRenderer", "modern", "(Ldev/engine_room/flywheel/lib/model/baked/PartialModel;)Ldev/engine_room/flywheel/lib/model/baked/PartialModel;", false);
+methodVisitor.visitInsn(ARETURN);
+methodVisitor.visitMaxs(1, 0);
+methodVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC | ACC_STATIC, "getRotationOffsetForPosition", "(Lcom/simibubi/create/content/kinetics/base/KineticBlockEntity;Lnet/minecraft/class_2338;Lnet/minecraft/class_2350$class_2351;)F", null, null);
+methodVisitor.visitParameter("be", 0);
+methodVisitor.visitParameter("pos", 0);
+methodVisitor.visitParameter("axis", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(100, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitVarInsn(ALOAD, 2);
+methodVisitor.visitMethodInsn(INVOKESTATIC, "com/simibubi/create/content/kinetics/base/KineticBlockEntityRenderer", "getRotationOffsetForPosition", "(Lcom/simibubi/create/content/kinetics/base/KineticBlockEntity;Lnet/minecraft/class_2338;Lnet/minecraft/class_2350$class_2351;)F", false);
+methodVisitor.visitInsn(FRETURN);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLocalVariable("be", "Lcom/simibubi/create/content/kinetics/base/KineticBlockEntity;", null, label0, label1, 0);
+methodVisitor.visitLocalVariable("pos", "Lnet/minecraft/class_2338;", null, label0, label1, 1);
+methodVisitor.visitLocalVariable("axis", "Lnet/minecraft/class_2350$class_2351;", null, label0, label1, 2);
+methodVisitor.visitMaxs(3, 3);
+methodVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC | ACC_STATIC, "getRotationAxisOf", "(Lcom/simibubi/create/content/kinetics/base/KineticBlockEntity;)Lnet/minecraft/class_2350$class_2351;", null, null);
+methodVisitor.visitParameter("be", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(104, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKESTATIC, "com/simibubi/create/content/kinetics/base/KineticBlockEntityRenderer", "getRotationAxisOf", "(Lcom/simibubi/create/content/kinetics/base/KineticBlockEntity;)Lnet/minecraft/class_2350$class_2351;", false);
+methodVisitor.visitInsn(ARETURN);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLocalVariable("be", "Lcom/simibubi/create/content/kinetics/base/KineticBlockEntity;", null, label0, label1, 0);
+methodVisitor.visitMaxs(1, 1);
+methodVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC | ACC_STATIC, "shaft", "(Lnet/minecraft/class_2350$class_2351;)Lnet/minecraft/class_2680;", null, null);
+methodVisitor.visitParameter("axis", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(108, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKESTATIC, "com/simibubi/create/content/kinetics/base/KineticBlockEntityRenderer", "shaft", "(Lnet/minecraft/class_2350$class_2351;)Lnet/minecraft/class_2680;", false);
+methodVisitor.visitInsn(ARETURN);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLocalVariable("axis", "Lnet/minecraft/class_2350$class_2351;", null, label0, label1, 0);
+methodVisitor.visitMaxs(1, 1);
+methodVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PROTECTED | ACC_BRIDGE | ACC_SYNTHETIC, "renderSafe", "(Lnet/minecraft/class_2586;FLnet/minecraft/class_4587;Lnet/minecraft/class_4597;II)V", null, null);
+methodVisitor.visitParameter(null, ACC_SYNTHETIC);
+methodVisitor.visitParameter(null, ACC_SYNTHETIC);
+methodVisitor.visitParameter(null, ACC_SYNTHETIC);
+methodVisitor.visitParameter(null, ACC_SYNTHETIC);
+methodVisitor.visitParameter(null, ACC_SYNTHETIC);
+methodVisitor.visitParameter(null, ACC_SYNTHETIC);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(30, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitTypeInsn(CHECKCAST, "com/simibubi/create/content/kinetics/base/KineticBlockEntity");
+methodVisitor.visitVarInsn(FLOAD, 2);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitVarInsn(ALOAD, 4);
+methodVisitor.visitVarInsn(ILOAD, 5);
+methodVisitor.visitVarInsn(ILOAD, 6);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/util/render/SimKineticBlockEntityRenderer", "renderSafe", "(Lcom/simibubi/create/content/kinetics/base/KineticBlockEntity;FLnet/minecraft/class_4587;Lnet/minecraft/class_4597;II)V", false);
+methodVisitor.visitInsn(RETURN);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/util/render/SimKineticBlockEntityRenderer;", "Ldev/simulated_team/simulated/util/render/SimKineticBlockEntityRenderer<TT;>;", label0, label1, 0);
+methodVisitor.visitMaxs(7, 7);
+methodVisitor.visitEnd();
+}
+classWriter.visitEnd();
+
+return classWriter.toByteArray();
+}
+}

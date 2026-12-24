@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "dev.ryanhcode.offroad.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "minVersion": "0.8",
+  "mixins": [
+    "RotationPropagatorMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

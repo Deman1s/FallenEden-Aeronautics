@@ -1,0 +1,27 @@
+{
+  "required": true,
+  "package": "dev.eriksonn.aeronautics.mixin",
+  "plugin": "dev.eriksonn.aeronautics.plugin.AeroMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "minVersion": "0.8",
+  "client": [
+    "balloon.LevelChunkMixin",
+    "custom_situational_music.MinecraftMixin",
+    "custom_situational_music.MusicManagerAccessor",
+    "levitite.BlockRenderDispatcherMixin",
+    "levitite.PonderUIMixin",
+    "levitite.TerrainParticleMixin",
+    "levitite.VanillaChunkedSubLevelRenderDataMixin",
+    "ponder.DisplayWorldSectionInstructionMixin",
+    "ponder.TickingInstructionAccessor",
+    "ponder.TickingInstructionMixin",
+    "ponder.WorldSectionElementImplAccessor",
+    "render.iris.WorldRenderingPhaseMixin",
+    "render.sodium.DefaultMaterialsMixin",
+    "render.sodium.SodiumWorldRendererMixin",
+    "render.vanilla.LevelRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

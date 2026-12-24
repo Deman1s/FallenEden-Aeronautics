@@ -1,0 +1,315 @@
+package asm.dev.simulated_team.simulated.content.blocks.rope.rope_connector;
+import org.objectweb.asm.AnnotationVisitor;
+import org.objectweb.asm.Attribute;
+import org.objectweb.asm.ClassReader;
+import org.objectweb.asm.ClassWriter;
+import org.objectweb.asm.ConstantDynamic;
+import org.objectweb.asm.FieldVisitor;
+import org.objectweb.asm.Handle;
+import org.objectweb.asm.Label;
+import org.objectweb.asm.MethodVisitor;
+import org.objectweb.asm.Opcodes;
+import org.objectweb.asm.RecordComponentVisitor;
+import org.objectweb.asm.Type;
+import org.objectweb.asm.TypePath;
+public class RopeConnectorBlockEntityDump implements Opcodes {
+
+public static byte[] dump () throws Exception {
+
+ClassWriter classWriter = new ClassWriter(0);
+FieldVisitor fieldVisitor;
+RecordComponentVisitor recordComponentVisitor;
+MethodVisitor methodVisitor;
+AnnotationVisitor annotationVisitor0;
+
+classWriter.visit(V21, ACC_PUBLIC | ACC_SUPER, "dev/simulated_team/simulated/content/blocks/rope/rope_connector/RopeConnectorBlockEntity", null, "com/simibubi/create/foundation/blockEntity/SmartBlockEntity", new String[] { "dev/simulated_team/simulated/content/blocks/rope/RopeStrandHolderBlockEntity" });
+
+classWriter.visitSource("RopeConnectorBlockEntity.java", null);
+
+{
+fieldVisitor = classWriter.visitField(ACC_PUBLIC | ACC_FINAL | ACC_STATIC, "RENDER_BOUNDING_BOX_INFLATION", "D", null, Double.valueOf("3.0"));
+fieldVisitor.visitEnd();
+}
+{
+fieldVisitor = classWriter.visitField(ACC_PRIVATE, "ropeHolder", "Ldev/simulated_team/simulated/content/blocks/rope/RopeStrandHolderBehavior;", null, null);
+fieldVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "<init>", "(Lnet/minecraft/class_2591;Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;)V", "(Lnet/minecraft/class_2591<*>;Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;)V", null);
+methodVisitor.visitParameter("type", 0);
+methodVisitor.visitParameter("pos", 0);
+methodVisitor.visitParameter("state", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(21, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitVarInsn(ALOAD, 2);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitMethodInsn(INVOKESPECIAL, "com/simibubi/create/foundation/blockEntity/SmartBlockEntity", "<init>", "(Lnet/minecraft/class_2591;Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;)V", false);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(22, label1);
+methodVisitor.visitInsn(RETURN);
+Label label2 = new Label();
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/content/blocks/rope/rope_connector/RopeConnectorBlockEntity;", null, label0, label2, 0);
+methodVisitor.visitLocalVariable("type", "Lnet/minecraft/class_2591;", "Lnet/minecraft/class_2591<*>;", label0, label2, 1);
+methodVisitor.visitLocalVariable("pos", "Lnet/minecraft/class_2338;", null, label0, label2, 2);
+methodVisitor.visitLocalVariable("state", "Lnet/minecraft/class_2680;", null, label0, label2, 3);
+methodVisitor.visitMaxs(4, 4);
+methodVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "getRopeHolder", "()Ldev/simulated_team/simulated/content/blocks/rope/RopeStrandHolderBehavior;", null, null);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(25, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/content/blocks/rope/rope_connector/RopeConnectorBlockEntity", "ropeHolder", "Ldev/simulated_team/simulated/content/blocks/rope/RopeStrandHolderBehavior;");
+methodVisitor.visitInsn(ARETURN);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/content/blocks/rope/rope_connector/RopeConnectorBlockEntity;", null, label0, label1, 0);
+methodVisitor.visitMaxs(1, 1);
+methodVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "addBehaviours", "(Ljava/util/List;)V", "(Ljava/util/List<Lcom/simibubi/create/foundation/blockEntity/behaviour/BlockEntityBehaviour;>;)V", null);
+methodVisitor.visitParameter("behaviours", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(29, label0);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitTypeInsn(NEW, "dev/simulated_team/simulated/content/blocks/rope/RopeStrandHolderBehavior");
+methodVisitor.visitInsn(DUP);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKESPECIAL, "dev/simulated_team/simulated/content/blocks/rope/RopeStrandHolderBehavior", "<init>", "(Lcom/simibubi/create/foundation/blockEntity/SmartBlockEntity;)V", false);
+methodVisitor.visitInsn(DUP_X1);
+methodVisitor.visitFieldInsn(PUTFIELD, "dev/simulated_team/simulated/content/blocks/rope/rope_connector/RopeConnectorBlockEntity", "ropeHolder", "Ldev/simulated_team/simulated/content/blocks/rope/RopeStrandHolderBehavior;");
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/List", "add", "(Ljava/lang/Object;)Z", true);
+methodVisitor.visitInsn(POP);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(30, label1);
+methodVisitor.visitInsn(RETURN);
+Label label2 = new Label();
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/content/blocks/rope/rope_connector/RopeConnectorBlockEntity;", null, label0, label2, 0);
+methodVisitor.visitLocalVariable("behaviours", "Ljava/util/List;", "Ljava/util/List<Lcom/simibubi/create/foundation/blockEntity/behaviour/BlockEntityBehaviour;>;", label0, label2, 1);
+methodVisitor.visitMaxs(5, 2);
+methodVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "tick", "()V", null, null);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(33, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKESPECIAL, "com/simibubi/create/foundation/blockEntity/SmartBlockEntity", "tick", "()V", false);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(34, label1);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/content/blocks/rope/rope_connector/RopeConnectorBlockEntity", "field_11863", "Lnet/minecraft/class_1937;");
+methodVisitor.visitFieldInsn(GETFIELD, "net/minecraft/class_1937", "field_9236", "Z");
+Label label2 = new Label();
+methodVisitor.visitJumpInsn(IFEQ, label2);
+Label label3 = new Label();
+methodVisitor.visitLabel(label3);
+methodVisitor.visitLineNumber(35, label3);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/content/blocks/rope/rope_connector/RopeConnectorBlockEntity", "invalidateRenderBoundingBox", "()V", false);
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLineNumber(37, label2);
+methodVisitor.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
+methodVisitor.visitInsn(RETURN);
+Label label4 = new Label();
+methodVisitor.visitLabel(label4);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/content/blocks/rope/rope_connector/RopeConnectorBlockEntity;", null, label0, label4, 0);
+methodVisitor.visitMaxs(1, 1);
+methodVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "getRenderBoundingBox", "()Lnet/minecraft/class_238;", null, null);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(40, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/content/blocks/rope/rope_connector/RopeConnectorBlockEntity", "ropeHolder", "Ldev/simulated_team/simulated/content/blocks/rope/RopeStrandHolderBehavior;");
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/content/blocks/rope/RopeStrandHolderBehavior", "getClientStrand", "()Ldev/simulated_team/simulated/content/blocks/rope/strand/client/ClientRopeStrand;", false);
+methodVisitor.visitVarInsn(ASTORE, 1);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(41, label1);
+methodVisitor.visitVarInsn(ALOAD, 1);
+Label label2 = new Label();
+methodVisitor.visitJumpInsn(IFNULL, label2);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/content/blocks/rope/rope_connector/RopeConnectorBlockEntity", "ropeHolder", "Ldev/simulated_team/simulated/content/blocks/rope/RopeStrandHolderBehavior;");
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/content/blocks/rope/RopeStrandHolderBehavior", "ownsRope", "()Z", false);
+methodVisitor.visitJumpInsn(IFEQ, label2);
+Label label3 = new Label();
+methodVisitor.visitLabel(label3);
+methodVisitor.visitLineNumber(42, label3);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/content/blocks/rope/strand/client/ClientRopeStrand", "getBounds", "()Lnet/minecraft/class_238;", false);
+methodVisitor.visitVarInsn(ASTORE, 2);
+Label label4 = new Label();
+methodVisitor.visitLabel(label4);
+methodVisitor.visitLineNumber(43, label4);
+methodVisitor.visitVarInsn(ALOAD, 2);
+Label label5 = new Label();
+methodVisitor.visitJumpInsn(IFNONNULL, label5);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKESPECIAL, "com/simibubi/create/foundation/blockEntity/SmartBlockEntity", "getRenderBoundingBox", "()Lnet/minecraft/class_238;", false);
+Label label6 = new Label();
+methodVisitor.visitJumpInsn(GOTO, label6);
+methodVisitor.visitLabel(label5);
+methodVisitor.visitFrame(Opcodes.F_APPEND,2, new Object[] {"dev/simulated_team/simulated/content/blocks/rope/strand/client/ClientRopeStrand", "net/minecraft/class_238"}, 0, null);
+methodVisitor.visitVarInsn(ALOAD, 2);
+methodVisitor.visitLdcInsn(Double.valueOf("3.0"));
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_238", "method_1014", "(D)Lnet/minecraft/class_238;", false);
+methodVisitor.visitLabel(label6);
+methodVisitor.visitFrame(Opcodes.F_SAME1, 0, null, 1, new Object[] {"net/minecraft/class_238"});
+methodVisitor.visitInsn(ARETURN);
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLineNumber(45, label2);
+methodVisitor.visitFrame(Opcodes.F_CHOP,1, null, 0, null);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKESPECIAL, "com/simibubi/create/foundation/blockEntity/SmartBlockEntity", "getRenderBoundingBox", "()Lnet/minecraft/class_238;", false);
+methodVisitor.visitInsn(ARETURN);
+Label label7 = new Label();
+methodVisitor.visitLabel(label7);
+methodVisitor.visitLocalVariable("bounds", "Lnet/minecraft/class_238;", null, label4, label2, 2);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/content/blocks/rope/rope_connector/RopeConnectorBlockEntity;", null, label0, label7, 0);
+methodVisitor.visitLocalVariable("rope", "Ldev/simulated_team/simulated/content/blocks/rope/strand/client/ClientRopeStrand;", null, label1, label7, 1);
+methodVisitor.visitMaxs(3, 3);
+methodVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "getBehavior", "()Ldev/simulated_team/simulated/content/blocks/rope/RopeStrandHolderBehavior;", null, null);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(51, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/content/blocks/rope/rope_connector/RopeConnectorBlockEntity", "ropeHolder", "Ldev/simulated_team/simulated/content/blocks/rope/RopeStrandHolderBehavior;");
+methodVisitor.visitInsn(ARETURN);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/content/blocks/rope/rope_connector/RopeConnectorBlockEntity;", null, label0, label1, 0);
+methodVisitor.visitMaxs(1, 1);
+methodVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "getAttachmentPoint", "(Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;)Lnet/minecraft/class_243;", null, null);
+methodVisitor.visitParameter("pos", 0);
+methodVisitor.visitParameter("state", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(56, label0);
+methodVisitor.visitVarInsn(ALOAD, 2);
+methodVisitor.visitFieldInsn(GETSTATIC, "dev/simulated_team/simulated/content/blocks/rope/rope_connector/RopeConnectorBlock", "field_10927", "Lnet/minecraft/class_2753;");
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_2680", "method_11654", "(Lnet/minecraft/class_2769;)Ljava/lang/Comparable;", false);
+methodVisitor.visitTypeInsn(CHECKCAST, "net/minecraft/class_2350");
+methodVisitor.visitVarInsn(ASTORE, 3);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(57, label1);
+methodVisitor.visitLdcInsn(Double.valueOf("-0.1875"));
+methodVisitor.visitVarInsn(DSTORE, 4);
+Label label2 = new Label();
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLineNumber(58, label2);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_2338", "method_46558", "()Lnet/minecraft/class_243;", false);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_2350", "method_10148", "()I", false);
+methodVisitor.visitInsn(I2D);
+methodVisitor.visitLdcInsn(Double.valueOf("-0.1875"));
+methodVisitor.visitInsn(DMUL);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_2350", "method_10164", "()I", false);
+methodVisitor.visitInsn(I2D);
+methodVisitor.visitLdcInsn(Double.valueOf("-0.1875"));
+methodVisitor.visitInsn(DMUL);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_2350", "method_10165", "()I", false);
+methodVisitor.visitInsn(I2D);
+methodVisitor.visitLdcInsn(Double.valueOf("-0.1875"));
+methodVisitor.visitInsn(DMUL);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_243", "method_1031", "(DDD)Lnet/minecraft/class_243;", false);
+methodVisitor.visitInsn(ARETURN);
+Label label3 = new Label();
+methodVisitor.visitLabel(label3);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/content/blocks/rope/rope_connector/RopeConnectorBlockEntity;", null, label0, label3, 0);
+methodVisitor.visitLocalVariable("pos", "Lnet/minecraft/class_2338;", null, label0, label3, 1);
+methodVisitor.visitLocalVariable("state", "Lnet/minecraft/class_2680;", null, label0, label3, 2);
+methodVisitor.visitLocalVariable("facing", "Lnet/minecraft/class_2350;", null, label1, label3, 3);
+methodVisitor.visitLocalVariable("offset", "D", null, label2, label3, 4);
+methodVisitor.visitMaxs(9, 6);
+methodVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "getVisualAttachmentPoint", "(Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;)Lnet/minecraft/class_243;", null, null);
+methodVisitor.visitParameter("pos", 0);
+methodVisitor.visitParameter("state", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(63, label0);
+methodVisitor.visitVarInsn(ALOAD, 2);
+methodVisitor.visitFieldInsn(GETSTATIC, "dev/simulated_team/simulated/content/blocks/rope/rope_connector/RopeConnectorBlock", "field_10927", "Lnet/minecraft/class_2753;");
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_2680", "method_11654", "(Lnet/minecraft/class_2769;)Ljava/lang/Comparable;", false);
+methodVisitor.visitTypeInsn(CHECKCAST, "net/minecraft/class_2350");
+methodVisitor.visitVarInsn(ASTORE, 3);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(64, label1);
+methodVisitor.visitLdcInsn(Double.valueOf("-0.25"));
+methodVisitor.visitVarInsn(DSTORE, 4);
+Label label2 = new Label();
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLineNumber(65, label2);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_2338", "method_46558", "()Lnet/minecraft/class_243;", false);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_2350", "method_10148", "()I", false);
+methodVisitor.visitInsn(I2D);
+methodVisitor.visitLdcInsn(Double.valueOf("-0.25"));
+methodVisitor.visitInsn(DMUL);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_2350", "method_10164", "()I", false);
+methodVisitor.visitInsn(I2D);
+methodVisitor.visitLdcInsn(Double.valueOf("-0.25"));
+methodVisitor.visitInsn(DMUL);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_2350", "method_10165", "()I", false);
+methodVisitor.visitInsn(I2D);
+methodVisitor.visitLdcInsn(Double.valueOf("-0.25"));
+methodVisitor.visitInsn(DMUL);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_243", "method_1031", "(DDD)Lnet/minecraft/class_243;", false);
+methodVisitor.visitInsn(ARETURN);
+Label label3 = new Label();
+methodVisitor.visitLabel(label3);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/content/blocks/rope/rope_connector/RopeConnectorBlockEntity;", null, label0, label3, 0);
+methodVisitor.visitLocalVariable("pos", "Lnet/minecraft/class_2338;", null, label0, label3, 1);
+methodVisitor.visitLocalVariable("state", "Lnet/minecraft/class_2680;", null, label0, label3, 2);
+methodVisitor.visitLocalVariable("facing", "Lnet/minecraft/class_2350;", null, label1, label3, 3);
+methodVisitor.visitLocalVariable("offset", "D", null, label2, label3, 4);
+methodVisitor.visitMaxs(9, 6);
+methodVisitor.visitEnd();
+}
+classWriter.visitEnd();
+
+return classWriter.toByteArray();
+}
+}

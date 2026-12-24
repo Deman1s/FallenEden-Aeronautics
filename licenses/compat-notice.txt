@@ -1,0 +1,1 @@
+Selected event hooks adapted from Porting Lib UFO 2.7.0 (LGPL-3.0-or-later), https://github.com/Fabricators-of-Create/Porting-Lib. Relocated and reduced to four mixins. No external Porting Lib dependency. Experimental build.

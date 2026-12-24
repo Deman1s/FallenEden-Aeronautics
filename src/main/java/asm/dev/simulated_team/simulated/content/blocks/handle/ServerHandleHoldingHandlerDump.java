@@ -1,0 +1,355 @@
+package asm.dev.simulated_team.simulated.content.blocks.handle;
+import org.objectweb.asm.AnnotationVisitor;
+import org.objectweb.asm.Attribute;
+import org.objectweb.asm.ClassReader;
+import org.objectweb.asm.ClassWriter;
+import org.objectweb.asm.ConstantDynamic;
+import org.objectweb.asm.FieldVisitor;
+import org.objectweb.asm.Handle;
+import org.objectweb.asm.Label;
+import org.objectweb.asm.MethodVisitor;
+import org.objectweb.asm.Opcodes;
+import org.objectweb.asm.RecordComponentVisitor;
+import org.objectweb.asm.Type;
+import org.objectweb.asm.TypePath;
+public class ServerHandleHoldingHandlerDump implements Opcodes {
+
+public static byte[] dump () throws Exception {
+
+ClassWriter classWriter = new ClassWriter(0);
+FieldVisitor fieldVisitor;
+RecordComponentVisitor recordComponentVisitor;
+MethodVisitor methodVisitor;
+AnnotationVisitor annotationVisitor0;
+
+classWriter.visit(V21, ACC_PUBLIC | ACC_SUPER, "dev/simulated_team/simulated/content/blocks/handle/ServerHandleHoldingHandler", null, "java/lang/Object", null);
+
+classWriter.visitSource("ServerHandleHoldingHandler.java", null);
+
+classWriter.visitInnerClass("dev/simulated_team/simulated/index/SimStats$Stat", "dev/simulated_team/simulated/index/SimStats", "Stat", ACC_PUBLIC | ACC_FINAL | ACC_STATIC);
+
+classWriter.visitInnerClass("java/util/Map$Entry", "java/util/Map", "Entry", ACC_PUBLIC | ACC_STATIC | ACC_ABSTRACT | ACC_INTERFACE);
+
+classWriter.visitInnerClass("foundry/veil/api/network/VeilPacketManager$PacketSink", "foundry/veil/api/network/VeilPacketManager", "PacketSink", ACC_PUBLIC | ACC_STATIC | ACC_ABSTRACT | ACC_INTERFACE);
+
+classWriter.visitInnerClass("it/unimi/dsi/fastutil/objects/Object2IntMap$Entry", "it/unimi/dsi/fastutil/objects/Object2IntMap", "Entry", ACC_PUBLIC | ACC_STATIC | ACC_ABSTRACT | ACC_INTERFACE);
+
+{
+fieldVisitor = classWriter.visitField(ACC_PUBLIC | ACC_STATIC, "holdingPlayers", "Lit/unimi/dsi/fastutil/objects/Object2IntMap;", "Lit/unimi/dsi/fastutil/objects/Object2IntMap<Ljava/util/UUID;>;", null);
+fieldVisitor.visitEnd();
+}
+{
+fieldVisitor = classWriter.visitField(ACC_PUBLIC | ACC_STATIC, "ticks", "I", null, null);
+fieldVisitor.visitEnd();
+}
+{
+fieldVisitor = classWriter.visitField(ACC_PRIVATE | ACC_STATIC, "lastServer", "Lnet/minecraft/server/MinecraftServer;", null, null);
+fieldVisitor.visitEnd();
+}
+{
+fieldVisitor = classWriter.visitField(ACC_PRIVATE | ACC_STATIC, "dirty", "Z", null, null);
+fieldVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "<init>", "()V", null, null);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(15, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKESPECIAL, "java/lang/Object", "<init>", "()V", false);
+methodVisitor.visitInsn(RETURN);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/content/blocks/handle/ServerHandleHoldingHandler;", null, label0, label1, 0);
+methodVisitor.visitMaxs(1, 1);
+methodVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC | ACC_STATIC, "startHolding", "(Lnet/minecraft/class_1657;)V", null, null);
+methodVisitor.visitParameter("player", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(22, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_1657", "method_5682", "()Lnet/minecraft/server/MinecraftServer;", false);
+methodVisitor.visitFieldInsn(PUTSTATIC, "dev/simulated_team/simulated/content/blocks/handle/ServerHandleHoldingHandler", "lastServer", "Lnet/minecraft/server/MinecraftServer;");
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(23, label1);
+methodVisitor.visitFieldInsn(GETSTATIC, "dev/simulated_team/simulated/content/blocks/handle/ServerHandleHoldingHandler", "holdingPlayers", "Lit/unimi/dsi/fastutil/objects/Object2IntMap;");
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "it/unimi/dsi/fastutil/objects/Object2IntMap", "size", "()I", true);
+methodVisitor.visitVarInsn(ISTORE, 1);
+Label label2 = new Label();
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLineNumber(24, label2);
+methodVisitor.visitFieldInsn(GETSTATIC, "dev/simulated_team/simulated/content/blocks/handle/ServerHandleHoldingHandler", "holdingPlayers", "Lit/unimi/dsi/fastutil/objects/Object2IntMap;");
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_1657", "method_5667", "()Ljava/util/UUID;", false);
+methodVisitor.visitIntInsn(BIPUSH, 20);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "it/unimi/dsi/fastutil/objects/Object2IntMap", "put", "(Ljava/lang/Object;I)I", true);
+Label label3 = new Label();
+methodVisitor.visitJumpInsn(IFGT, label3);
+Label label4 = new Label();
+methodVisitor.visitLabel(label4);
+methodVisitor.visitLineNumber(25, label4);
+methodVisitor.visitFieldInsn(GETSTATIC, "dev/simulated_team/simulated/index/SimStats", "INTERACT_WITH_HANDLE", "Ldev/simulated_team/simulated/index/SimStats$Stat;");
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/index/SimStats$Stat", "awardTo", "(Lnet/minecraft/class_1657;)V", false);
+methodVisitor.visitLabel(label3);
+methodVisitor.visitLineNumber(28, label3);
+methodVisitor.visitFrame(Opcodes.F_APPEND,1, new Object[] {Opcodes.INTEGER}, 0, null);
+methodVisitor.visitFieldInsn(GETSTATIC, "dev/simulated_team/simulated/content/blocks/handle/ServerHandleHoldingHandler", "holdingPlayers", "Lit/unimi/dsi/fastutil/objects/Object2IntMap;");
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "it/unimi/dsi/fastutil/objects/Object2IntMap", "size", "()I", true);
+methodVisitor.visitVarInsn(ILOAD, 1);
+Label label5 = new Label();
+methodVisitor.visitJumpInsn(IF_ICMPEQ, label5);
+Label label6 = new Label();
+methodVisitor.visitLabel(label6);
+methodVisitor.visitLineNumber(29, label6);
+methodVisitor.visitInsn(ICONST_1);
+methodVisitor.visitFieldInsn(PUTSTATIC, "dev/simulated_team/simulated/content/blocks/handle/ServerHandleHoldingHandler", "dirty", "Z");
+Label label7 = new Label();
+methodVisitor.visitLabel(label7);
+methodVisitor.visitLineNumber(30, label7);
+methodVisitor.visitMethodInsn(INVOKESTATIC, "dev/simulated_team/simulated/content/blocks/handle/ServerHandleHoldingHandler", "sync", "()V", false);
+methodVisitor.visitLabel(label5);
+methodVisitor.visitLineNumber(32, label5);
+methodVisitor.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
+methodVisitor.visitInsn(RETURN);
+Label label8 = new Label();
+methodVisitor.visitLabel(label8);
+methodVisitor.visitLocalVariable("player", "Lnet/minecraft/class_1657;", null, label0, label8, 0);
+methodVisitor.visitLocalVariable("count", "I", null, label2, label8, 1);
+methodVisitor.visitMaxs(3, 2);
+methodVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC | ACC_STATIC, "stopHolding", "(Lnet/minecraft/class_1657;)V", null, null);
+methodVisitor.visitParameter("player", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(35, label0);
+methodVisitor.visitFieldInsn(GETSTATIC, "dev/simulated_team/simulated/content/blocks/handle/ServerHandleHoldingHandler", "holdingPlayers", "Lit/unimi/dsi/fastutil/objects/Object2IntMap;");
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_1657", "method_5667", "()Ljava/util/UUID;", false);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "it/unimi/dsi/fastutil/objects/Object2IntMap", "removeInt", "(Ljava/lang/Object;)I", true);
+Label label1 = new Label();
+methodVisitor.visitJumpInsn(IFEQ, label1);
+Label label2 = new Label();
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLineNumber(36, label2);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_1657", "method_5682", "()Lnet/minecraft/server/MinecraftServer;", false);
+methodVisitor.visitFieldInsn(PUTSTATIC, "dev/simulated_team/simulated/content/blocks/handle/ServerHandleHoldingHandler", "lastServer", "Lnet/minecraft/server/MinecraftServer;");
+Label label3 = new Label();
+methodVisitor.visitLabel(label3);
+methodVisitor.visitLineNumber(37, label3);
+methodVisitor.visitInsn(ICONST_1);
+methodVisitor.visitFieldInsn(PUTSTATIC, "dev/simulated_team/simulated/content/blocks/handle/ServerHandleHoldingHandler", "dirty", "Z");
+Label label4 = new Label();
+methodVisitor.visitLabel(label4);
+methodVisitor.visitLineNumber(38, label4);
+methodVisitor.visitMethodInsn(INVOKESTATIC, "dev/simulated_team/simulated/content/blocks/handle/ServerHandleHoldingHandler", "sync", "()V", false);
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(40, label1);
+methodVisitor.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
+methodVisitor.visitInsn(RETURN);
+Label label5 = new Label();
+methodVisitor.visitLabel(label5);
+methodVisitor.visitLocalVariable("player", "Lnet/minecraft/class_1657;", null, label0, label5, 0);
+methodVisitor.visitMaxs(2, 1);
+methodVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC | ACC_STATIC, "tick", "(Lnet/minecraft/server/MinecraftServer;)V", null, null);
+methodVisitor.visitParameter("server", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(43, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(PUTSTATIC, "dev/simulated_team/simulated/content/blocks/handle/ServerHandleHoldingHandler", "lastServer", "Lnet/minecraft/server/MinecraftServer;");
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(44, label1);
+methodVisitor.visitFieldInsn(GETSTATIC, "dev/simulated_team/simulated/content/blocks/handle/ServerHandleHoldingHandler", "ticks", "I");
+methodVisitor.visitInsn(ICONST_1);
+methodVisitor.visitInsn(IADD);
+methodVisitor.visitFieldInsn(PUTSTATIC, "dev/simulated_team/simulated/content/blocks/handle/ServerHandleHoldingHandler", "ticks", "I");
+Label label2 = new Label();
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLineNumber(45, label2);
+methodVisitor.visitFieldInsn(GETSTATIC, "dev/simulated_team/simulated/content/blocks/handle/ServerHandleHoldingHandler", "holdingPlayers", "Lit/unimi/dsi/fastutil/objects/Object2IntMap;");
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "it/unimi/dsi/fastutil/objects/Object2IntMap", "size", "()I", true);
+methodVisitor.visitVarInsn(ISTORE, 1);
+Label label3 = new Label();
+methodVisitor.visitLabel(label3);
+methodVisitor.visitLineNumber(46, label3);
+methodVisitor.visitFieldInsn(GETSTATIC, "dev/simulated_team/simulated/content/blocks/handle/ServerHandleHoldingHandler", "holdingPlayers", "Lit/unimi/dsi/fastutil/objects/Object2IntMap;");
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "it/unimi/dsi/fastutil/objects/Object2IntMap", "object2IntEntrySet", "()Lit/unimi/dsi/fastutil/objects/ObjectSet;", true);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "it/unimi/dsi/fastutil/objects/ObjectSet", "iterator", "()Lit/unimi/dsi/fastutil/objects/ObjectIterator;", true);
+methodVisitor.visitVarInsn(ASTORE, 2);
+Label label4 = new Label();
+methodVisitor.visitLabel(label4);
+methodVisitor.visitLineNumber(48, label4);
+methodVisitor.visitFrame(Opcodes.F_APPEND,2, new Object[] {Opcodes.INTEGER, "it/unimi/dsi/fastutil/objects/ObjectIterator"}, 0, null);
+methodVisitor.visitVarInsn(ALOAD, 2);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "it/unimi/dsi/fastutil/objects/ObjectIterator", "hasNext", "()Z", true);
+Label label5 = new Label();
+methodVisitor.visitJumpInsn(IFEQ, label5);
+Label label6 = new Label();
+methodVisitor.visitLabel(label6);
+methodVisitor.visitLineNumber(49, label6);
+methodVisitor.visitVarInsn(ALOAD, 2);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "it/unimi/dsi/fastutil/objects/ObjectIterator", "next", "()Ljava/lang/Object;", true);
+methodVisitor.visitTypeInsn(CHECKCAST, "java/util/Map$Entry");
+methodVisitor.visitVarInsn(ASTORE, 3);
+Label label7 = new Label();
+methodVisitor.visitLabel(label7);
+methodVisitor.visitLineNumber(50, label7);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Map$Entry", "getValue", "()Ljava/lang/Object;", true);
+methodVisitor.visitTypeInsn(CHECKCAST, "java/lang/Integer");
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "java/lang/Integer", "intValue", "()I", false);
+methodVisitor.visitInsn(ICONST_1);
+methodVisitor.visitInsn(ISUB);
+methodVisitor.visitVarInsn(ISTORE, 4);
+Label label8 = new Label();
+methodVisitor.visitLabel(label8);
+methodVisitor.visitLineNumber(51, label8);
+methodVisitor.visitVarInsn(ILOAD, 4);
+Label label9 = new Label();
+methodVisitor.visitJumpInsn(IFGT, label9);
+Label label10 = new Label();
+methodVisitor.visitLabel(label10);
+methodVisitor.visitLineNumber(52, label10);
+methodVisitor.visitVarInsn(ALOAD, 2);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "it/unimi/dsi/fastutil/objects/ObjectIterator", "remove", "()V", true);
+Label label11 = new Label();
+methodVisitor.visitJumpInsn(GOTO, label11);
+methodVisitor.visitLabel(label9);
+methodVisitor.visitLineNumber(54, label9);
+methodVisitor.visitFrame(Opcodes.F_APPEND,2, new Object[] {"java/util/Map$Entry", Opcodes.INTEGER}, 0, null);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitVarInsn(ILOAD, 4);
+methodVisitor.visitMethodInsn(INVOKESTATIC, "java/lang/Integer", "valueOf", "(I)Ljava/lang/Integer;", false);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Map$Entry", "setValue", "(Ljava/lang/Object;)Ljava/lang/Object;", true);
+methodVisitor.visitInsn(POP);
+methodVisitor.visitLabel(label11);
+methodVisitor.visitLineNumber(56, label11);
+methodVisitor.visitFrame(Opcodes.F_CHOP,2, null, 0, null);
+methodVisitor.visitJumpInsn(GOTO, label4);
+methodVisitor.visitLabel(label5);
+methodVisitor.visitLineNumber(58, label5);
+methodVisitor.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
+methodVisitor.visitVarInsn(ILOAD, 1);
+methodVisitor.visitFieldInsn(GETSTATIC, "dev/simulated_team/simulated/content/blocks/handle/ServerHandleHoldingHandler", "holdingPlayers", "Lit/unimi/dsi/fastutil/objects/Object2IntMap;");
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "it/unimi/dsi/fastutil/objects/Object2IntMap", "size", "()I", true);
+Label label12 = new Label();
+methodVisitor.visitJumpInsn(IF_ICMPEQ, label12);
+Label label13 = new Label();
+methodVisitor.visitLabel(label13);
+methodVisitor.visitLineNumber(59, label13);
+methodVisitor.visitInsn(ICONST_1);
+methodVisitor.visitFieldInsn(PUTSTATIC, "dev/simulated_team/simulated/content/blocks/handle/ServerHandleHoldingHandler", "dirty", "Z");
+methodVisitor.visitLabel(label12);
+methodVisitor.visitLineNumber(62, label12);
+methodVisitor.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
+methodVisitor.visitFieldInsn(GETSTATIC, "dev/simulated_team/simulated/content/blocks/handle/ServerHandleHoldingHandler", "ticks", "I");
+methodVisitor.visitIntInsn(BIPUSH, 10);
+methodVisitor.visitInsn(IREM);
+Label label14 = new Label();
+methodVisitor.visitJumpInsn(IFNE, label14);
+methodVisitor.visitFieldInsn(GETSTATIC, "dev/simulated_team/simulated/content/blocks/handle/ServerHandleHoldingHandler", "holdingPlayers", "Lit/unimi/dsi/fastutil/objects/Object2IntMap;");
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "it/unimi/dsi/fastutil/objects/Object2IntMap", "isEmpty", "()Z", true);
+Label label15 = new Label();
+methodVisitor.visitJumpInsn(IFEQ, label15);
+methodVisitor.visitLabel(label14);
+methodVisitor.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
+methodVisitor.visitFieldInsn(GETSTATIC, "dev/simulated_team/simulated/content/blocks/handle/ServerHandleHoldingHandler", "dirty", "Z");
+Label label16 = new Label();
+methodVisitor.visitJumpInsn(IFEQ, label16);
+methodVisitor.visitLabel(label15);
+methodVisitor.visitLineNumber(63, label15);
+methodVisitor.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
+methodVisitor.visitMethodInsn(INVOKESTATIC, "dev/simulated_team/simulated/content/blocks/handle/ServerHandleHoldingHandler", "sync", "()V", false);
+methodVisitor.visitLabel(label16);
+methodVisitor.visitLineNumber(65, label16);
+methodVisitor.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
+methodVisitor.visitInsn(RETURN);
+Label label17 = new Label();
+methodVisitor.visitLabel(label17);
+methodVisitor.visitLocalVariable("entry", "Ljava/util/Map$Entry;", "Ljava/util/Map$Entry<Ljava/util/UUID;Ljava/lang/Integer;>;", label7, label11, 3);
+methodVisitor.visitLocalVariable("newTTL", "I", null, label8, label11, 4);
+methodVisitor.visitLocalVariable("server", "Lnet/minecraft/server/MinecraftServer;", null, label0, label17, 0);
+methodVisitor.visitLocalVariable("before", "I", null, label3, label17, 1);
+methodVisitor.visitLocalVariable("iterator", "Lit/unimi/dsi/fastutil/objects/ObjectIterator;", "Lit/unimi/dsi/fastutil/objects/ObjectIterator<Lit/unimi/dsi/fastutil/objects/Object2IntMap$Entry<Ljava/util/UUID;>;>;", label4, label17, 2);
+methodVisitor.visitMaxs(2, 5);
+methodVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC | ACC_STATIC, "sync", "()V", null, null);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(68, label0);
+methodVisitor.visitFieldInsn(GETSTATIC, "dev/simulated_team/simulated/content/blocks/handle/ServerHandleHoldingHandler", "lastServer", "Lnet/minecraft/server/MinecraftServer;");
+Label label1 = new Label();
+methodVisitor.visitJumpInsn(IFNONNULL, label1);
+Label label2 = new Label();
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLineNumber(69, label2);
+methodVisitor.visitInsn(RETURN);
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(72, label1);
+methodVisitor.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
+methodVisitor.visitFieldInsn(GETSTATIC, "dev/simulated_team/simulated/content/blocks/handle/ServerHandleHoldingHandler", "lastServer", "Lnet/minecraft/server/MinecraftServer;");
+methodVisitor.visitMethodInsn(INVOKESTATIC, "foundry/veil/api/network/VeilPacketManager", "all", "(Lnet/minecraft/server/MinecraftServer;)Lfoundry/veil/api/network/VeilPacketManager$PacketSink;", true);
+methodVisitor.visitInsn(ICONST_1);
+methodVisitor.visitTypeInsn(ANEWARRAY, "net/minecraft/class_8710");
+methodVisitor.visitInsn(DUP);
+methodVisitor.visitInsn(ICONST_0);
+methodVisitor.visitTypeInsn(NEW, "dev/simulated_team/simulated/network/packets/handle/ClientboundPlayersHoldingHandlePacket");
+methodVisitor.visitInsn(DUP);
+methodVisitor.visitFieldInsn(GETSTATIC, "dev/simulated_team/simulated/content/blocks/handle/ServerHandleHoldingHandler", "holdingPlayers", "Lit/unimi/dsi/fastutil/objects/Object2IntMap;");
+Label label3 = new Label();
+methodVisitor.visitLabel(label3);
+methodVisitor.visitLineNumber(73, label3);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "it/unimi/dsi/fastutil/objects/Object2IntMap", "keySet", "()Lit/unimi/dsi/fastutil/objects/ObjectSet;", true);
+methodVisitor.visitMethodInsn(INVOKESPECIAL, "dev/simulated_team/simulated/network/packets/handle/ClientboundPlayersHoldingHandlePacket", "<init>", "(Ljava/util/Collection;)V", false);
+methodVisitor.visitInsn(AASTORE);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "foundry/veil/api/network/VeilPacketManager$PacketSink", "sendPacket", "([Lnet/minecraft/class_8710;)V", true);
+Label label4 = new Label();
+methodVisitor.visitLabel(label4);
+methodVisitor.visitLineNumber(74, label4);
+methodVisitor.visitInsn(ICONST_0);
+methodVisitor.visitFieldInsn(PUTSTATIC, "dev/simulated_team/simulated/content/blocks/handle/ServerHandleHoldingHandler", "dirty", "Z");
+Label label5 = new Label();
+methodVisitor.visitLabel(label5);
+methodVisitor.visitLineNumber(75, label5);
+methodVisitor.visitInsn(RETURN);
+methodVisitor.visitMaxs(7, 0);
+methodVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_STATIC, "<clinit>", "()V", null, null);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(16, label0);
+methodVisitor.visitTypeInsn(NEW, "it/unimi/dsi/fastutil/objects/Object2IntOpenHashMap");
+methodVisitor.visitInsn(DUP);
+methodVisitor.visitMethodInsn(INVOKESPECIAL, "it/unimi/dsi/fastutil/objects/Object2IntOpenHashMap", "<init>", "()V", false);
+methodVisitor.visitFieldInsn(PUTSTATIC, "dev/simulated_team/simulated/content/blocks/handle/ServerHandleHoldingHandler", "holdingPlayers", "Lit/unimi/dsi/fastutil/objects/Object2IntMap;");
+methodVisitor.visitInsn(RETURN);
+methodVisitor.visitMaxs(2, 0);
+methodVisitor.visitEnd();
+}
+classWriter.visitEnd();
+
+return classWriter.toByteArray();
+}
+}

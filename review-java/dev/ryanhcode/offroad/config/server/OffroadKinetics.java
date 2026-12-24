@@ -1,0 +1,15 @@
+package dev.ryanhcode.offroad.config.server;
+
+import net.createmod.catnip.config.ConfigBase;
+
+public class OffroadKinetics extends ConfigBase {
+   public final OffroadStress stressValues = (OffroadStress)this.nested(1, OffroadStress::new, new String[]{OffroadKinetics.Comments.stress});
+
+   public String getName() {
+      return "kinetics";
+   }
+
+   private static class Comments {
+      static String stress = "Fine tune the kinetic stats of individual components";
+   }
+}

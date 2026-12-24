@@ -1,0 +1,17 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "tag": "c:plates/iron"
+    },
+    {
+      "amount": 40500,
+      "fluidTag": "c:honey"
+    }
+  ],
+  "results": [
+    {
+      "id": "simulated:honey_glue"
+    }
+  ]
+}

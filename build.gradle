@@ -1,0 +1,51 @@
+plugins { id 'base' }
+if (JavaVersion.current() != JavaVersion.VERSION_21) throw new GradleException('Use JDK 21')
+def javaBin = new File(System.getProperty('java.home'), 'bin/java')
+def asm = new File(gradle.gradleHomeDir,'lib/asm-9.7.jar')
+def exports = ['', '.tree', '.tree.analysis', '.commons'].collect { "--add-exports=java.base/jdk.internal.org.objectweb.asm${it}=ALL-UNNAMED".toString() }
+def output = file('build/classes')
+def cp = output.path+File.pathSeparator+asm.path
+def runtime = [javaBin,'-Xmx1500m']+exports+['-cp',cp]
+def codeJar = file('build/intermediate/code-only.jar')
+def fullJar = file('build/libs/FallenEden-Aeronautics-LeDok-dev11-local-uk.jar')
+def sourceAssets = file('local/create-aeronautics-bundled-1.21.1-1.3.3.jar')
+
+tasks.register('compileSources',Exec) {
+    inputs.files(fileTree('src/main/java'), file('src/test/java/Tests.java'))
+    outputs.dir(output)
+    doFirst {
+        delete output
+        output.mkdirs()
+        def files = fileTree('src/main/java').matching { include '**/*.java' }.files + file('src/test/java/Tests.java')
+        file('build/sources.txt').text=files.collect { '"'+relativePath(it).replace('\\','/')+'"' }.sort().join('\n')
+        commandLine([javaBin,'-Xmx2g','-m','jdk.compiler/com.sun.tools.javac.Main']+exports+
+            ['-g:none','-proc:none','-encoding','UTF-8','-cp',asm.path,'-d',output.path,'@build/sources.txt'])
+    }
+}
+tasks.register('codeJar',Exec) {
+    dependsOn 'compileSources'
+    inputs.files(file('local/icon.png')); inputs.dir(output); inputs.dir('src/main/resources'); outputs.file(codeJar)
+    commandLine(runtime+['Assemble',output.path,codeJar.path])
+}
+tasks.register('logicTest',Exec) {
+    dependsOn 'compileSources'
+    commandLine(runtime+['Tests'])
+}
+tasks.register('compileChecks',Exec) {
+    dependsOn 'codeJar'
+    doFirst {
+        commandLine([javaBin,'-m','jdk.compiler/com.sun.tools.javac.Main','-proc:none','-cp',codeJar.path,'-d','build/checks']+fileTree('src/test/check').files)
+    }
+}
+tasks.register('transactionTest',Exec) {
+    dependsOn 'compileChecks'
+    commandLine javaBin,'-cp','build/checks'+File.pathSeparator+codeJar.path,'CheckTx'
+}
+tasks.named('check') { dependsOn 'logicTest','transactionTest' }
+tasks.register('localJar',Exec) {
+    dependsOn 'check'
+    inputs.files(file('local/icon.png')); inputs.dir(output); inputs.dir('src/main/resources'); inputs.file('tools/assets.sha256')
+    inputs.files(sourceAssets); outputs.file(fullJar)
+    commandLine(runtime+['Assemble',output.path,fullJar.path,sourceAssets.path])
+}
+tasks.named('assemble'){ dependsOn 'localJar' }

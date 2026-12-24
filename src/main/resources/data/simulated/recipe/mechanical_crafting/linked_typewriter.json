@@ -1,0 +1,1 @@
+{"type": "create:mechanical_crafting", "category": "misc", "key": {"B": {"tag": "minecraft:buttons"}, "G": {"tag": "c:plates/gold"}, "P": {"item": "create:precision_mechanism"}, "T": {"item": "create:redstone_link"}}, "pattern": ["BBBBT", "BBBBB", " GPG "], "result": {"count": 1, "id": "simulated:linked_typewriter"}, "accept_mirrored": true}

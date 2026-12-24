@@ -1,0 +1,445 @@
+package asm.dev.simulated_team.simulated.content.blocks.lasers.laser_sensor;
+import org.objectweb.asm.AnnotationVisitor;
+import org.objectweb.asm.Attribute;
+import org.objectweb.asm.ClassReader;
+import org.objectweb.asm.ClassWriter;
+import org.objectweb.asm.ConstantDynamic;
+import org.objectweb.asm.FieldVisitor;
+import org.objectweb.asm.Handle;
+import org.objectweb.asm.Label;
+import org.objectweb.asm.MethodVisitor;
+import org.objectweb.asm.Opcodes;
+import org.objectweb.asm.RecordComponentVisitor;
+import org.objectweb.asm.Type;
+import org.objectweb.asm.TypePath;
+public class LaserSensorInteractorBehaviourDump implements Opcodes {
+
+public static byte[] dump () throws Exception {
+
+ClassWriter classWriter = new ClassWriter(0);
+FieldVisitor fieldVisitor;
+RecordComponentVisitor recordComponentVisitor;
+MethodVisitor methodVisitor;
+AnnotationVisitor annotationVisitor0;
+
+classWriter.visit(V21, ACC_PUBLIC | ACC_SUPER, "dev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorInteractorBehaviour", null, "dev/simulated_team/simulated/content/blocks/lasers/LaserBehaviour", null);
+
+classWriter.visitSource("LaserSensorInteractorBehaviour.java", null);
+
+classWriter.visitInnerClass("net/minecraft/class_239$class_240", "net/minecraft/class_239", "class_240", ACC_PUBLIC | ACC_FINAL | ACC_STATIC | ACC_ENUM);
+
+{
+fieldVisitor = classWriter.visitField(ACC_PUBLIC | ACC_FINAL | ACC_STATIC, "TYPE", "Lcom/simibubi/create/foundation/blockEntity/behaviour/BehaviourType;", "Lcom/simibubi/create/foundation/blockEntity/behaviour/BehaviourType<Ldev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorInteractorBehaviour;>;", null);
+fieldVisitor.visitEnd();
+}
+{
+fieldVisitor = classWriter.visitField(ACC_PRIVATE, "previousSensor", "Ldev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorBlockEntity;", null, null);
+fieldVisitor.visitEnd();
+}
+{
+fieldVisitor = classWriter.visitField(ACC_PUBLIC, "directPower", "Ljava/util/function/Supplier;", "Ljava/util/function/Supplier<Ljava/lang/Integer;>;", null);
+fieldVisitor.visitEnd();
+}
+{
+fieldVisitor = classWriter.visitField(ACC_PUBLIC | ACC_FINAL, "filter", "Ljava/util/function/Predicate;", "Ljava/util/function/Predicate<Ldev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorBlockEntity;>;", null);
+fieldVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "<init>", "(Lcom/simibubi/create/foundation/blockEntity/SmartBlockEntity;Ljava/util/function/Supplier;Ljava/util/function/Supplier;Ljava/util/function/Supplier;Ljava/util/function/Predicate;)V", "(Lcom/simibubi/create/foundation/blockEntity/SmartBlockEntity;Ljava/util/function/Supplier<Lnet/createmod/catnip/data/Couple<Lnet/minecraft/class_243;>;>;Ljava/util/function/Supplier<Ljava/lang/Float;>;Ljava/util/function/Supplier<Ljava/lang/Integer;>;Ljava/util/function/Predicate<Ldev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorBlockEntity;>;)V", null);
+methodVisitor.visitParameter("be", 0);
+methodVisitor.visitParameter("positions", 0);
+methodVisitor.visitParameter("range", 0);
+methodVisitor.visitParameter("directPower", 0);
+methodVisitor.visitParameter("filter", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(31, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitVarInsn(ALOAD, 2);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitMethodInsn(INVOKESPECIAL, "dev/simulated_team/simulated/content/blocks/lasers/LaserBehaviour", "<init>", "(Lcom/simibubi/create/foundation/blockEntity/SmartBlockEntity;Ljava/util/function/Supplier;Ljava/util/function/Supplier;)V", false);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(24, label1);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitInsn(ACONST_NULL);
+methodVisitor.visitFieldInsn(PUTFIELD, "dev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorInteractorBehaviour", "previousSensor", "Ldev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorBlockEntity;");
+Label label2 = new Label();
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLineNumber(32, label2);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitVarInsn(ALOAD, 4);
+methodVisitor.visitFieldInsn(PUTFIELD, "dev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorInteractorBehaviour", "directPower", "Ljava/util/function/Supplier;");
+Label label3 = new Label();
+methodVisitor.visitLabel(label3);
+methodVisitor.visitLineNumber(33, label3);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitVarInsn(ALOAD, 5);
+methodVisitor.visitFieldInsn(PUTFIELD, "dev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorInteractorBehaviour", "filter", "Ljava/util/function/Predicate;");
+Label label4 = new Label();
+methodVisitor.visitLabel(label4);
+methodVisitor.visitLineNumber(34, label4);
+methodVisitor.visitInsn(RETURN);
+Label label5 = new Label();
+methodVisitor.visitLabel(label5);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorInteractorBehaviour;", null, label0, label5, 0);
+methodVisitor.visitLocalVariable("be", "Lcom/simibubi/create/foundation/blockEntity/SmartBlockEntity;", null, label0, label5, 1);
+methodVisitor.visitLocalVariable("positions", "Ljava/util/function/Supplier;", "Ljava/util/function/Supplier<Lnet/createmod/catnip/data/Couple<Lnet/minecraft/class_243;>;>;", label0, label5, 2);
+methodVisitor.visitLocalVariable("range", "Ljava/util/function/Supplier;", "Ljava/util/function/Supplier<Ljava/lang/Float;>;", label0, label5, 3);
+methodVisitor.visitLocalVariable("directPower", "Ljava/util/function/Supplier;", "Ljava/util/function/Supplier<Ljava/lang/Integer;>;", label0, label5, 4);
+methodVisitor.visitLocalVariable("filter", "Ljava/util/function/Predicate;", "Ljava/util/function/Predicate<Ldev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorBlockEntity;>;", label0, label5, 5);
+methodVisitor.visitMaxs(4, 6);
+methodVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "tick", "()V", null, null);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(38, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorInteractorBehaviour", "blockEntity", "Lcom/simibubi/create/foundation/blockEntity/SmartBlockEntity;");
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "com/simibubi/create/foundation/blockEntity/SmartBlockEntity", "method_10997", "()Lnet/minecraft/class_1937;", false);
+methodVisitor.visitVarInsn(ASTORE, 1);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(39, label1);
+methodVisitor.visitVarInsn(ALOAD, 1);
+Label label2 = new Label();
+methodVisitor.visitJumpInsn(IFNULL, label2);
+Label label3 = new Label();
+methodVisitor.visitLabel(label3);
+methodVisitor.visitLineNumber(40, label3);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKESPECIAL, "dev/simulated_team/simulated/content/blocks/lasers/LaserBehaviour", "tick", "()V", false);
+Label label4 = new Label();
+methodVisitor.visitLabel(label4);
+methodVisitor.visitLineNumber(41, label4);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorInteractorBehaviour", "getBlockHitResult", "()Lnet/minecraft/class_3965;", false);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorInteractorBehaviour", "getEntityHitResult", "()Lnet/minecraft/class_3966;", false);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorInteractorBehaviour", "checkAndUpdateSensor", "(Lnet/minecraft/class_3965;Lnet/minecraft/class_3966;)Z", false);
+methodVisitor.visitJumpInsn(IFNE, label2);
+Label label5 = new Label();
+methodVisitor.visitLabel(label5);
+methodVisitor.visitLineNumber(42, label5);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorInteractorBehaviour", "resetPrevData", "()V", false);
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLineNumber(45, label2);
+methodVisitor.visitFrame(Opcodes.F_APPEND,1, new Object[] {"net/minecraft/class_1937"}, 0, null);
+methodVisitor.visitInsn(RETURN);
+Label label6 = new Label();
+methodVisitor.visitLabel(label6);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorInteractorBehaviour;", null, label0, label6, 0);
+methodVisitor.visitLocalVariable("level", "Lnet/minecraft/class_1937;", null, label1, label6, 1);
+methodVisitor.visitMaxs(3, 2);
+methodVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PRIVATE, "checkAndUpdateSensor", "(Lnet/minecraft/class_3965;Lnet/minecraft/class_3966;)Z", null, null);
+methodVisitor.visitParameter("bhr", 0);
+methodVisitor.visitParameter("ehr", 0);
+{
+annotationVisitor0 = methodVisitor.visitTypeAnnotation(369098752, null, "Lorg/jetbrains/annotations/Nullable;", false);
+annotationVisitor0.visitEnd();
+}
+{
+annotationVisitor0 = methodVisitor.visitTypeAnnotation(369164288, null, "Lorg/jetbrains/annotations/Nullable;", false);
+annotationVisitor0.visitEnd();
+}
+methodVisitor.visitAnnotableParameterCount(2, false);
+{
+annotationVisitor0 = methodVisitor.visitParameterAnnotation(0, "Lorg/jetbrains/annotations/Nullable;", false);
+annotationVisitor0.visitEnd();
+}
+{
+annotationVisitor0 = methodVisitor.visitParameterAnnotation(1, "Lorg/jetbrains/annotations/Nullable;", false);
+annotationVisitor0.visitEnd();
+}
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(48, label0);
+methodVisitor.visitVarInsn(ALOAD, 1);
+Label label1 = new Label();
+methodVisitor.visitJumpInsn(IFNULL, label1);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_3965", "method_17783", "()Lnet/minecraft/class_239$class_240;", false);
+methodVisitor.visitFieldInsn(GETSTATIC, "net/minecraft/class_239$class_240", "field_1333", "Lnet/minecraft/class_239$class_240;");
+Label label2 = new Label();
+methodVisitor.visitJumpInsn(IF_ACMPNE, label2);
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(49, label1);
+methodVisitor.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
+methodVisitor.visitInsn(ICONST_0);
+methodVisitor.visitInsn(IRETURN);
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLineNumber(52, label2);
+methodVisitor.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorInteractorBehaviour", "getClosestHitResult", "()Lnet/minecraft/class_239;", false);
+methodVisitor.visitTypeInsn(INSTANCEOF, "net/minecraft/class_3966");
+Label label3 = new Label();
+methodVisitor.visitJumpInsn(IFEQ, label3);
+Label label4 = new Label();
+methodVisitor.visitLabel(label4);
+methodVisitor.visitLineNumber(53, label4);
+methodVisitor.visitInsn(ICONST_0);
+methodVisitor.visitInsn(IRETURN);
+methodVisitor.visitLabel(label3);
+methodVisitor.visitLineNumber(56, label3);
+methodVisitor.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorInteractorBehaviour", "getWorld", "()Lnet/minecraft/class_1937;", false);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_3965", "method_17777", "()Lnet/minecraft/class_2338;", false);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_1937", "method_8321", "(Lnet/minecraft/class_2338;)Lnet/minecraft/class_2586;", false);
+methodVisitor.visitVarInsn(ASTORE, 3);
+Label label5 = new Label();
+methodVisitor.visitLabel(label5);
+methodVisitor.visitLineNumber(57, label5);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitTypeInsn(INSTANCEOF, "dev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorBlockEntity");
+Label label6 = new Label();
+methodVisitor.visitJumpInsn(IFEQ, label6);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitTypeInsn(CHECKCAST, "dev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorBlockEntity");
+methodVisitor.visitVarInsn(ASTORE, 4);
+Label label7 = new Label();
+methodVisitor.visitLabel(label7);
+methodVisitor.visitLineNumber(58, label7);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_2586", "method_11010", "()Lnet/minecraft/class_2680;", false);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorInteractorBehaviour", "getProperFacing", "(Lnet/minecraft/class_2680;)Lnet/minecraft/class_2350;", false);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_3965", "method_17780", "()Lnet/minecraft/class_2350;", false);
+Label label8 = new Label();
+methodVisitor.visitJumpInsn(IF_ACMPNE, label8);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorInteractorBehaviour", "filter", "Ljava/util/function/Predicate;");
+methodVisitor.visitVarInsn(ALOAD, 4);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/function/Predicate", "test", "(Ljava/lang/Object;)Z", true);
+Label label9 = new Label();
+methodVisitor.visitJumpInsn(IFNE, label9);
+methodVisitor.visitLabel(label8);
+methodVisitor.visitLineNumber(59, label8);
+methodVisitor.visitFrame(Opcodes.F_APPEND,2, new Object[] {"net/minecraft/class_2586", "dev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorBlockEntity"}, 0, null);
+methodVisitor.visitInsn(ICONST_0);
+methodVisitor.visitInsn(IRETURN);
+methodVisitor.visitLabel(label9);
+methodVisitor.visitLineNumber(62, label9);
+methodVisitor.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitVarInsn(ALOAD, 4);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorInteractorBehaviour", "updateHitSensor", "(Ldev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorBlockEntity;Lnet/minecraft/class_3965;)V", false);
+methodVisitor.visitLabel(label6);
+methodVisitor.visitLineNumber(65, label6);
+methodVisitor.visitFrame(Opcodes.F_CHOP,1, null, 0, null);
+methodVisitor.visitInsn(ICONST_1);
+methodVisitor.visitInsn(IRETURN);
+Label label10 = new Label();
+methodVisitor.visitLabel(label10);
+methodVisitor.visitLocalVariable("lbe", "Ldev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorBlockEntity;", null, label7, label6, 4);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorInteractorBehaviour;", null, label0, label10, 0);
+methodVisitor.visitLocalVariable("bhr", "Lnet/minecraft/class_3965;", null, label0, label10, 1);
+methodVisitor.visitLocalVariable("ehr", "Lnet/minecraft/class_3966;", null, label0, label10, 2);
+methodVisitor.visitLocalVariable("be", "Lnet/minecraft/class_2586;", null, label5, label10, 3);
+methodVisitor.visitMaxs(3, 5);
+methodVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PRIVATE, "getProperFacing", "(Lnet/minecraft/class_2680;)Lnet/minecraft/class_2350;", null, null);
+methodVisitor.visitParameter("sensor", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(69, label0);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitFieldInsn(GETSTATIC, "dev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorBlock", "field_11177", "Lnet/minecraft/class_2753;");
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_2680", "method_11654", "(Lnet/minecraft/class_2769;)Ljava/lang/Comparable;", false);
+methodVisitor.visitTypeInsn(CHECKCAST, "net/minecraft/class_2350");
+methodVisitor.visitVarInsn(ASTORE, 2);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(70, label1);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitFieldInsn(GETSTATIC, "dev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorBlock", "TARGET", "Lnet/minecraft/class_2754;");
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_2680", "method_11654", "(Lnet/minecraft/class_2769;)Ljava/lang/Comparable;", false);
+methodVisitor.visitTypeInsn(CHECKCAST, "net/minecraft/class_2738");
+methodVisitor.visitVarInsn(ASTORE, 3);
+Label label2 = new Label();
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLineNumber(71, label2);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_2738", "method_15434", "()Ljava/lang/String;", false);
+methodVisitor.visitLdcInsn("ceiling");
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "java/lang/String", "equals", "(Ljava/lang/Object;)Z", false);
+Label label3 = new Label();
+methodVisitor.visitJumpInsn(IFEQ, label3);
+Label label4 = new Label();
+methodVisitor.visitLabel(label4);
+methodVisitor.visitLineNumber(72, label4);
+methodVisitor.visitFieldInsn(GETSTATIC, "net/minecraft/class_2350", "field_11036", "Lnet/minecraft/class_2350;");
+methodVisitor.visitVarInsn(ASTORE, 2);
+methodVisitor.visitLabel(label3);
+methodVisitor.visitLineNumber(75, label3);
+methodVisitor.visitFrame(Opcodes.F_APPEND,2, new Object[] {"net/minecraft/class_2350", "net/minecraft/class_2738"}, 0, null);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_2738", "method_15434", "()Ljava/lang/String;", false);
+methodVisitor.visitLdcInsn("floor");
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "java/lang/String", "equals", "(Ljava/lang/Object;)Z", false);
+Label label5 = new Label();
+methodVisitor.visitJumpInsn(IFEQ, label5);
+Label label6 = new Label();
+methodVisitor.visitLabel(label6);
+methodVisitor.visitLineNumber(76, label6);
+methodVisitor.visitFieldInsn(GETSTATIC, "net/minecraft/class_2350", "field_11033", "Lnet/minecraft/class_2350;");
+methodVisitor.visitVarInsn(ASTORE, 2);
+methodVisitor.visitLabel(label5);
+methodVisitor.visitLineNumber(79, label5);
+methodVisitor.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
+methodVisitor.visitVarInsn(ALOAD, 2);
+methodVisitor.visitInsn(ARETURN);
+Label label7 = new Label();
+methodVisitor.visitLabel(label7);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorInteractorBehaviour;", null, label0, label7, 0);
+methodVisitor.visitLocalVariable("sensor", "Lnet/minecraft/class_2680;", null, label0, label7, 1);
+methodVisitor.visitLocalVariable("normal", "Lnet/minecraft/class_2350;", null, label1, label7, 2);
+methodVisitor.visitLocalVariable("target", "Lnet/minecraft/class_2738;", null, label2, label7, 3);
+methodVisitor.visitMaxs(2, 4);
+methodVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PRIVATE, "updateHitSensor", "(Ldev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorBlockEntity;Lnet/minecraft/class_3965;)V", null, null);
+methodVisitor.visitParameter("sensorBE", 0);
+methodVisitor.visitParameter("context", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(83, label0);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorInteractorBehaviour", "previousSensor", "Ldev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorBlockEntity;");
+Label label1 = new Label();
+methodVisitor.visitJumpInsn(IF_ACMPEQ, label1);
+Label label2 = new Label();
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLineNumber(84, label2);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorInteractorBehaviour", "resetPrevData", "()V", false);
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(87, label1);
+methodVisitor.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
+methodVisitor.visitFieldInsn(GETSTATIC, "dev/ryanhcode/sable/Sable", "HELPER", "Ldev/ryanhcode/sable/ActiveSableCompanion;");
+methodVisitor.visitVarInsn(ALOAD, 1);
+Label label3 = new Label();
+methodVisitor.visitLabel(label3);
+methodVisitor.visitLineNumber(88, label3);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorBlockEntity", "method_10997", "()Lnet/minecraft/class_1937;", false);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorInteractorBehaviour", "getLaserPositions", "()Ljava/util/function/Supplier;", false);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/function/Supplier", "get", "()Ljava/lang/Object;", true);
+methodVisitor.visitTypeInsn(CHECKCAST, "net/createmod/catnip/data/Couple");
+methodVisitor.visitInsn(ICONST_1);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/createmod/catnip/data/Couple", "get", "(Z)Ljava/lang/Object;", false);
+methodVisitor.visitTypeInsn(CHECKCAST, "net/minecraft/class_2374");
+methodVisitor.visitVarInsn(ALOAD, 2);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_3965", "method_17784", "()Lnet/minecraft/class_243;", false);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/ryanhcode/sable/ActiveSableCompanion", "distanceSquaredWithSubLevels", "(Lnet/minecraft/class_1937;Lnet/minecraft/class_2374;Lnet/minecraft/class_2374;)D", false);
+Label label4 = new Label();
+methodVisitor.visitLabel(label4);
+methodVisitor.visitLineNumber(87, label4);
+methodVisitor.visitMethodInsn(INVOKESTATIC, "java/lang/Math", "sqrt", "(D)D", false);
+methodVisitor.visitInsn(D2F);
+methodVisitor.visitVarInsn(FSTORE, 3);
+Label label5 = new Label();
+methodVisitor.visitLabel(label5);
+methodVisitor.visitLineNumber(90, label5);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitVarInsn(FLOAD, 3);
+methodVisitor.visitInsn(F2D);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorInteractorBehaviour", "directPower", "Ljava/util/function/Supplier;");
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/function/Supplier", "get", "()Ljava/lang/Object;", true);
+methodVisitor.visitTypeInsn(CHECKCAST, "java/lang/Integer");
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "java/lang/Integer", "intValue", "()I", false);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorBlockEntity", "updateFromPointer", "(DI)V", false);
+Label label6 = new Label();
+methodVisitor.visitLabel(label6);
+methodVisitor.visitLineNumber(91, label6);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitFieldInsn(PUTFIELD, "dev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorInteractorBehaviour", "previousSensor", "Ldev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorBlockEntity;");
+Label label7 = new Label();
+methodVisitor.visitLabel(label7);
+methodVisitor.visitLineNumber(92, label7);
+methodVisitor.visitInsn(RETURN);
+Label label8 = new Label();
+methodVisitor.visitLabel(label8);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorInteractorBehaviour;", null, label0, label8, 0);
+methodVisitor.visitLocalVariable("sensorBE", "Ldev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorBlockEntity;", null, label0, label8, 1);
+methodVisitor.visitLocalVariable("context", "Lnet/minecraft/class_3965;", null, label0, label8, 2);
+methodVisitor.visitLocalVariable("distance", "F", null, label5, label8, 3);
+methodVisitor.visitMaxs(4, 4);
+methodVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PRIVATE, "resetPrevData", "()V", null, null);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(95, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitInsn(ACONST_NULL);
+methodVisitor.visitFieldInsn(PUTFIELD, "dev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorInteractorBehaviour", "previousSensor", "Ldev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorBlockEntity;");
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(96, label1);
+methodVisitor.visitInsn(RETURN);
+Label label2 = new Label();
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorInteractorBehaviour;", null, label0, label2, 0);
+methodVisitor.visitMaxs(2, 1);
+methodVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "getType", "()Lcom/simibubi/create/foundation/blockEntity/behaviour/BehaviourType;", "()Lcom/simibubi/create/foundation/blockEntity/behaviour/BehaviourType<*>;", null);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(100, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKESPECIAL, "dev/simulated_team/simulated/content/blocks/lasers/LaserBehaviour", "getType", "()Lcom/simibubi/create/foundation/blockEntity/behaviour/BehaviourType;", false);
+methodVisitor.visitInsn(ARETURN);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorInteractorBehaviour;", null, label0, label1, 0);
+methodVisitor.visitMaxs(1, 1);
+methodVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_STATIC, "<clinit>", "()V", null, null);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(23, label0);
+methodVisitor.visitTypeInsn(NEW, "com/simibubi/create/foundation/blockEntity/behaviour/BehaviourType");
+methodVisitor.visitInsn(DUP);
+methodVisitor.visitMethodInsn(INVOKESPECIAL, "com/simibubi/create/foundation/blockEntity/behaviour/BehaviourType", "<init>", "()V", false);
+methodVisitor.visitFieldInsn(PUTSTATIC, "dev/simulated_team/simulated/content/blocks/lasers/laser_sensor/LaserSensorInteractorBehaviour", "TYPE", "Lcom/simibubi/create/foundation/blockEntity/behaviour/BehaviourType;");
+methodVisitor.visitInsn(RETURN);
+methodVisitor.visitMaxs(2, 0);
+methodVisitor.visitEnd();
+}
+classWriter.visitEnd();
+
+return classWriter.toByteArray();
+}
+}

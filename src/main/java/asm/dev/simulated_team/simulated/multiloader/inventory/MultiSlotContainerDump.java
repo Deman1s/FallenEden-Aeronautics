@@ -1,0 +1,2101 @@
+package asm.dev.simulated_team.simulated.multiloader.inventory;
+import org.objectweb.asm.AnnotationVisitor;
+import org.objectweb.asm.Attribute;
+import org.objectweb.asm.ClassReader;
+import org.objectweb.asm.ClassWriter;
+import org.objectweb.asm.ConstantDynamic;
+import org.objectweb.asm.FieldVisitor;
+import org.objectweb.asm.Handle;
+import org.objectweb.asm.Label;
+import org.objectweb.asm.MethodVisitor;
+import org.objectweb.asm.Opcodes;
+import org.objectweb.asm.RecordComponentVisitor;
+import org.objectweb.asm.Type;
+import org.objectweb.asm.TypePath;
+public class MultiSlotContainerDump implements Opcodes {
+
+public static byte[] dump () throws Exception {
+
+ClassWriter classWriter = new ClassWriter(0);
+FieldVisitor fieldVisitor;
+RecordComponentVisitor recordComponentVisitor;
+MethodVisitor methodVisitor;
+AnnotationVisitor annotationVisitor0;
+
+classWriter.visit(V21, ACC_PUBLIC | ACC_SUPER | ACC_ABSTRACT, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", null, "java/lang/Object", new String[] { "dev/simulated_team/simulated/multiloader/inventory/AbstractContainer" });
+
+classWriter.visitSource("MultiSlotContainer.java", null);
+
+classWriter.visitNestMember("dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer$SlotAndItemHolder");
+
+classWriter.visitInnerClass("dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer$SlotAndItemHolder", "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "SlotAndItemHolder", ACC_PUBLIC | ACC_FINAL | ACC_STATIC);
+
+classWriter.visitInnerClass("net/minecraft/class_7225$class_7874", "net/minecraft/class_7225", "class_7874", ACC_PUBLIC | ACC_STATIC | ACC_ABSTRACT | ACC_INTERFACE);
+
+classWriter.visitInnerClass("java/lang/invoke/MethodHandles$Lookup", "java/lang/invoke/MethodHandles", "Lookup", ACC_PUBLIC | ACC_FINAL | ACC_STATIC);
+
+{
+fieldVisitor = classWriter.visitField(ACC_PRIVATE | ACC_FINAL, "inventory", "Ljava/util/List;", "Ljava/util/List<Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;>;", null);
+fieldVisitor.visitEnd();
+}
+{
+fieldVisitor = classWriter.visitField(ACC_PRIVATE | ACC_FINAL, "populatedSlots", "Ljava/util/Set;", "Ljava/util/Set<Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;>;", null);
+fieldVisitor.visitEnd();
+}
+{
+fieldVisitor = classWriter.visitField(ACC_PRIVATE | ACC_FINAL, "filteredSlots", "Ljava/util/Map;", "Ljava/util/Map<Lnet/minecraft/class_1792;Ljava/util/Set<Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;>;>;", null);
+fieldVisitor.visitEnd();
+}
+{
+fieldVisitor = classWriter.visitField(ACC_PUBLIC, "maxStackSize", "I", null, null);
+fieldVisitor.visitEnd();
+}
+{
+fieldVisitor = classWriter.visitField(ACC_PUBLIC, "storedItemCount", "I", null, null);
+fieldVisitor.visitEnd();
+}
+part0(classWriter);
+part1(classWriter);
+part2(classWriter);
+part3(classWriter);
+part4(classWriter);
+part5(classWriter);
+part6(classWriter);
+part7(classWriter);
+part8(classWriter);
+part9(classWriter);
+part10(classWriter);
+part11(classWriter);
+part12(classWriter);
+part13(classWriter);
+part14(classWriter);
+part15(classWriter);
+part16(classWriter);
+part17(classWriter);
+part18(classWriter);
+part19(classWriter);
+part20(classWriter);
+part21(classWriter);
+part22(classWriter);
+part23(classWriter);
+part24(classWriter);
+part25(classWriter);
+part26(classWriter);
+part27(classWriter);
+part28(classWriter);
+part29(classWriter);
+part30(classWriter);
+part31(classWriter);
+part32(classWriter);
+part33(classWriter);
+classWriter.visitEnd();
+
+return classWriter.toByteArray();
+}
+private static void part0(ClassWriter classWriter) {
+FieldVisitor fieldVisitor;
+RecordComponentVisitor recordComponentVisitor;
+MethodVisitor methodVisitor;
+AnnotationVisitor annotationVisitor0;
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "<init>", "(I)V", null, null);
+methodVisitor.visitParameter("size", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(34, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitVarInsn(ILOAD, 1);
+methodVisitor.visitIntInsn(BIPUSH, 64);
+methodVisitor.visitMethodInsn(INVOKESPECIAL, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "<init>", "(II)V", false);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(35, label1);
+methodVisitor.visitInsn(RETURN);
+Label label2 = new Label();
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer;", null, label0, label2, 0);
+methodVisitor.visitLocalVariable("size", "I", null, label0, label2, 1);
+methodVisitor.visitMaxs(3, 2);
+methodVisitor.visitEnd();
+}
+}
+
+private static void part1(ClassWriter classWriter) {
+FieldVisitor fieldVisitor;
+RecordComponentVisitor recordComponentVisitor;
+MethodVisitor methodVisitor;
+AnnotationVisitor annotationVisitor0;
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "<init>", "(II)V", null, null);
+methodVisitor.visitParameter("size", 0);
+methodVisitor.visitParameter("maxStackSize", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(37, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKESPECIAL, "java/lang/Object", "<init>", "()V", false);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(38, label1);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitVarInsn(ILOAD, 2);
+methodVisitor.visitFieldInsn(PUTFIELD, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "maxStackSize", "I");
+Label label2 = new Label();
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLineNumber(39, label2);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitTypeInsn(NEW, "java/util/ArrayList");
+methodVisitor.visitInsn(DUP);
+methodVisitor.visitVarInsn(ILOAD, 1);
+methodVisitor.visitMethodInsn(INVOKESPECIAL, "java/util/ArrayList", "<init>", "(I)V", false);
+methodVisitor.visitFieldInsn(PUTFIELD, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "inventory", "Ljava/util/List;");
+Label label3 = new Label();
+methodVisitor.visitLabel(label3);
+methodVisitor.visitLineNumber(40, label3);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitTypeInsn(NEW, "java/util/HashSet");
+methodVisitor.visitInsn(DUP);
+methodVisitor.visitMethodInsn(INVOKESPECIAL, "java/util/HashSet", "<init>", "()V", false);
+methodVisitor.visitFieldInsn(PUTFIELD, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "populatedSlots", "Ljava/util/Set;");
+Label label4 = new Label();
+methodVisitor.visitLabel(label4);
+methodVisitor.visitLineNumber(41, label4);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitTypeInsn(NEW, "java/util/HashMap");
+methodVisitor.visitInsn(DUP);
+methodVisitor.visitMethodInsn(INVOKESPECIAL, "java/util/HashMap", "<init>", "()V", false);
+methodVisitor.visitFieldInsn(PUTFIELD, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "filteredSlots", "Ljava/util/Map;");
+Label label5 = new Label();
+methodVisitor.visitLabel(label5);
+methodVisitor.visitLineNumber(43, label5);
+methodVisitor.visitInsn(ICONST_0);
+methodVisitor.visitVarInsn(ISTORE, 3);
+Label label6 = new Label();
+methodVisitor.visitLabel(label6);
+methodVisitor.visitFrame(Opcodes.F_FULL, 4, new Object[] {"dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", Opcodes.INTEGER, Opcodes.INTEGER, Opcodes.INTEGER}, 0, new Object[] {});
+methodVisitor.visitVarInsn(ILOAD, 3);
+methodVisitor.visitVarInsn(ILOAD, 1);
+Label label7 = new Label();
+methodVisitor.visitJumpInsn(IF_ICMPGE, label7);
+Label label8 = new Label();
+methodVisitor.visitLabel(label8);
+methodVisitor.visitLineNumber(44, label8);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "inventory", "Ljava/util/List;");
+methodVisitor.visitVarInsn(ILOAD, 3);
+methodVisitor.visitVarInsn(ILOAD, 3);
+methodVisitor.visitFieldInsn(GETSTATIC, "net/minecraft/class_1799", "field_8037", "Lnet/minecraft/class_1799;");
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKESTATIC, "dev/simulated_team/simulated/multiloader/inventory/ContainerSlot", "of", "(ILnet/minecraft/class_1799;Ldev/simulated_team/simulated/multiloader/inventory/AbstractContainer;)Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;", false);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/List", "add", "(ILjava/lang/Object;)V", true);
+Label label9 = new Label();
+methodVisitor.visitLabel(label9);
+methodVisitor.visitLineNumber(43, label9);
+methodVisitor.visitIincInsn(3, 1);
+methodVisitor.visitJumpInsn(GOTO, label6);
+methodVisitor.visitLabel(label7);
+methodVisitor.visitLineNumber(47, label7);
+methodVisitor.visitFrame(Opcodes.F_CHOP,1, null, 0, null);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitVarInsn(ILOAD, 2);
+methodVisitor.visitFieldInsn(PUTFIELD, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "maxStackSize", "I");
+Label label10 = new Label();
+methodVisitor.visitLabel(label10);
+methodVisitor.visitLineNumber(48, label10);
+methodVisitor.visitInsn(RETURN);
+Label label11 = new Label();
+methodVisitor.visitLabel(label11);
+methodVisitor.visitLocalVariable("i", "I", null, label6, label7, 3);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer;", null, label0, label11, 0);
+methodVisitor.visitLocalVariable("size", "I", null, label0, label11, 1);
+methodVisitor.visitLocalVariable("maxStackSize", "I", null, label0, label11, 2);
+methodVisitor.visitMaxs(5, 4);
+methodVisitor.visitEnd();
+}
+}
+
+private static void part2(ClassWriter classWriter) {
+FieldVisitor fieldVisitor;
+RecordComponentVisitor recordComponentVisitor;
+MethodVisitor methodVisitor;
+AnnotationVisitor annotationVisitor0;
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "insertGeneral", "(Ldev/simulated_team/simulated/multiloader/inventory/ItemInfoWrapper;IZ)I", null, null);
+methodVisitor.visitParameter("info", 0);
+methodVisitor.visitParameter("amountToInsert", 0);
+methodVisitor.visitParameter("simulate", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(52, label0);
+methodVisitor.visitInsn(ICONST_0);
+methodVisitor.visitVarInsn(ISTORE, 4);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(54, label1);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/ItemInfoWrapper", "type", "()Lnet/minecraft/class_1792;", false);
+methodVisitor.visitInsn(ICONST_1);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "getInsertableSlotsFor", "(Lnet/minecraft/class_1792;Z)Ljava/util/Set;", false);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Set", "iterator", "()Ljava/util/Iterator;", true);
+methodVisitor.visitVarInsn(ASTORE, 5);
+Label label2 = new Label();
+methodVisitor.visitLabel(label2);
+methodVisitor.visitFrame(Opcodes.F_APPEND,2, new Object[] {Opcodes.INTEGER, "java/util/Iterator"}, 0, null);
+methodVisitor.visitVarInsn(ALOAD, 5);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Iterator", "hasNext", "()Z", true);
+Label label3 = new Label();
+methodVisitor.visitJumpInsn(IFEQ, label3);
+methodVisitor.visitVarInsn(ALOAD, 5);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Iterator", "next", "()Ljava/lang/Object;", true);
+methodVisitor.visitTypeInsn(CHECKCAST, "dev/simulated_team/simulated/multiloader/inventory/ContainerSlot");
+methodVisitor.visitVarInsn(ASTORE, 6);
+Label label4 = new Label();
+methodVisitor.visitLabel(label4);
+methodVisitor.visitLineNumber(55, label4);
+methodVisitor.visitVarInsn(ILOAD, 4);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitVarInsn(ALOAD, 6);
+methodVisitor.visitVarInsn(ILOAD, 2);
+methodVisitor.visitVarInsn(ILOAD, 4);
+methodVisitor.visitInsn(ISUB);
+methodVisitor.visitVarInsn(ILOAD, 3);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "commonInsert", "(Ldev/simulated_team/simulated/multiloader/inventory/ItemInfoWrapper;Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;IZ)I", false);
+methodVisitor.visitInsn(IADD);
+methodVisitor.visitVarInsn(ISTORE, 4);
+Label label5 = new Label();
+methodVisitor.visitLabel(label5);
+methodVisitor.visitLineNumber(56, label5);
+methodVisitor.visitVarInsn(ILOAD, 4);
+methodVisitor.visitVarInsn(ILOAD, 2);
+Label label6 = new Label();
+methodVisitor.visitJumpInsn(IF_ICMPLT, label6);
+Label label7 = new Label();
+methodVisitor.visitLabel(label7);
+methodVisitor.visitLineNumber(57, label7);
+methodVisitor.visitJumpInsn(GOTO, label3);
+methodVisitor.visitLabel(label6);
+methodVisitor.visitLineNumber(59, label6);
+methodVisitor.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
+methodVisitor.visitJumpInsn(GOTO, label2);
+methodVisitor.visitLabel(label3);
+methodVisitor.visitLineNumber(61, label3);
+methodVisitor.visitFrame(Opcodes.F_CHOP,1, null, 0, null);
+methodVisitor.visitVarInsn(ILOAD, 4);
+methodVisitor.visitInsn(IRETURN);
+Label label8 = new Label();
+methodVisitor.visitLabel(label8);
+methodVisitor.visitLocalVariable("slot", "Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;", null, label4, label6, 6);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer;", null, label0, label8, 0);
+methodVisitor.visitLocalVariable("info", "Ldev/simulated_team/simulated/multiloader/inventory/ItemInfoWrapper;", null, label0, label8, 1);
+methodVisitor.visitLocalVariable("amountToInsert", "I", null, label0, label8, 2);
+methodVisitor.visitLocalVariable("simulate", "Z", null, label0, label8, 3);
+methodVisitor.visitLocalVariable("inserted", "I", null, label1, label8, 4);
+methodVisitor.visitMaxs(6, 7);
+methodVisitor.visitEnd();
+}
+}
+
+private static void part3(ClassWriter classWriter) {
+FieldVisitor fieldVisitor;
+RecordComponentVisitor recordComponentVisitor;
+MethodVisitor methodVisitor;
+AnnotationVisitor annotationVisitor0;
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "insertSlot", "(Lnet/minecraft/class_1799;IZ)Lnet/minecraft/class_1799;", null, null);
+methodVisitor.visitParameter("stack", 0);
+methodVisitor.visitParameter("slot", 0);
+methodVisitor.visitParameter("simulate", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(66, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitMethodInsn(INVOKESTATIC, "dev/simulated_team/simulated/multiloader/inventory/ItemInfoWrapper", "generateFromStack", "(Lnet/minecraft/class_1799;)Ldev/simulated_team/simulated/multiloader/inventory/ItemInfoWrapper;", false);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "inventory", "Ljava/util/List;");
+methodVisitor.visitVarInsn(ILOAD, 2);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/List", "get", "(I)Ljava/lang/Object;", true);
+methodVisitor.visitTypeInsn(CHECKCAST, "dev/simulated_team/simulated/multiloader/inventory/ContainerSlot");
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_1799", "method_7947", "()I", false);
+methodVisitor.visitVarInsn(ILOAD, 3);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "commonInsert", "(Ldev/simulated_team/simulated/multiloader/inventory/ItemInfoWrapper;Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;IZ)I", false);
+methodVisitor.visitVarInsn(ISTORE, 4);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(67, label1);
+methodVisitor.visitVarInsn(ILOAD, 4);
+Label label2 = new Label();
+methodVisitor.visitJumpInsn(IFLE, label2);
+Label label3 = new Label();
+methodVisitor.visitLabel(label3);
+methodVisitor.visitLineNumber(68, label3);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_1799", "method_7972", "()Lnet/minecraft/class_1799;", false);
+methodVisitor.visitVarInsn(ASTORE, 5);
+Label label4 = new Label();
+methodVisitor.visitLabel(label4);
+methodVisitor.visitLineNumber(69, label4);
+methodVisitor.visitVarInsn(ALOAD, 5);
+methodVisitor.visitVarInsn(ILOAD, 4);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_1799", "method_7934", "(I)V", false);
+Label label5 = new Label();
+methodVisitor.visitLabel(label5);
+methodVisitor.visitLineNumber(70, label5);
+methodVisitor.visitVarInsn(ALOAD, 5);
+methodVisitor.visitInsn(ARETURN);
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLineNumber(72, label2);
+methodVisitor.visitFrame(Opcodes.F_APPEND,1, new Object[] {Opcodes.INTEGER}, 0, null);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitInsn(ARETURN);
+Label label6 = new Label();
+methodVisitor.visitLabel(label6);
+methodVisitor.visitLocalVariable("copyIncoming", "Lnet/minecraft/class_1799;", null, label4, label2, 5);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer;", null, label0, label6, 0);
+methodVisitor.visitLocalVariable("stack", "Lnet/minecraft/class_1799;", null, label0, label6, 1);
+methodVisitor.visitLocalVariable("slot", "I", null, label0, label6, 2);
+methodVisitor.visitLocalVariable("simulate", "Z", null, label0, label6, 3);
+methodVisitor.visitLocalVariable("amountInserted", "I", null, label1, label6, 4);
+methodVisitor.visitMaxs(5, 6);
+methodVisitor.visitEnd();
+}
+}
+
+private static void part4(ClassWriter classWriter) {
+FieldVisitor fieldVisitor;
+RecordComponentVisitor recordComponentVisitor;
+MethodVisitor methodVisitor;
+AnnotationVisitor annotationVisitor0;
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "extractGeneral", "(Ldev/simulated_team/simulated/multiloader/inventory/ItemInfoWrapper;IZ)I", null, null);
+methodVisitor.visitParameter("info", 0);
+methodVisitor.visitParameter("amountToExtract", 0);
+methodVisitor.visitParameter("simulate", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(78, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/ItemInfoWrapper", "type", "()Lnet/minecraft/class_1792;", false);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "getFilteredSlots", "(Lnet/minecraft/class_1792;)Ljava/util/Set;", false);
+methodVisitor.visitVarInsn(ASTORE, 4);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(79, label1);
+methodVisitor.visitVarInsn(ALOAD, 4);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Set", "isEmpty", "()Z", true);
+Label label2 = new Label();
+methodVisitor.visitJumpInsn(IFEQ, label2);
+Label label3 = new Label();
+methodVisitor.visitLabel(label3);
+methodVisitor.visitLineNumber(80, label3);
+methodVisitor.visitInsn(ICONST_0);
+methodVisitor.visitInsn(IRETURN);
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLineNumber(83, label2);
+methodVisitor.visitFrame(Opcodes.F_APPEND,1, new Object[] {"java/util/Set"}, 0, null);
+methodVisitor.visitInsn(ICONST_0);
+methodVisitor.visitVarInsn(ISTORE, 5);
+Label label4 = new Label();
+methodVisitor.visitLabel(label4);
+methodVisitor.visitLineNumber(85, label4);
+methodVisitor.visitVarInsn(ALOAD, 4);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Set", "iterator", "()Ljava/util/Iterator;", true);
+methodVisitor.visitVarInsn(ASTORE, 6);
+Label label5 = new Label();
+methodVisitor.visitLabel(label5);
+methodVisitor.visitFrame(Opcodes.F_APPEND,2, new Object[] {Opcodes.INTEGER, "java/util/Iterator"}, 0, null);
+methodVisitor.visitVarInsn(ALOAD, 6);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Iterator", "hasNext", "()Z", true);
+Label label6 = new Label();
+methodVisitor.visitJumpInsn(IFEQ, label6);
+methodVisitor.visitVarInsn(ALOAD, 6);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Iterator", "next", "()Ljava/lang/Object;", true);
+methodVisitor.visitTypeInsn(CHECKCAST, "dev/simulated_team/simulated/multiloader/inventory/ContainerSlot");
+methodVisitor.visitVarInsn(ASTORE, 7);
+Label label7 = new Label();
+methodVisitor.visitLabel(label7);
+methodVisitor.visitLineNumber(86, label7);
+methodVisitor.visitVarInsn(ILOAD, 5);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitVarInsn(ALOAD, 7);
+methodVisitor.visitVarInsn(ILOAD, 2);
+methodVisitor.visitVarInsn(ILOAD, 5);
+methodVisitor.visitInsn(ISUB);
+methodVisitor.visitVarInsn(ILOAD, 3);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "commonExtract", "(Ldev/simulated_team/simulated/multiloader/inventory/ItemInfoWrapper;Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;IZ)I", false);
+methodVisitor.visitInsn(IADD);
+methodVisitor.visitVarInsn(ISTORE, 5);
+Label label8 = new Label();
+methodVisitor.visitLabel(label8);
+methodVisitor.visitLineNumber(87, label8);
+methodVisitor.visitVarInsn(ILOAD, 5);
+methodVisitor.visitVarInsn(ILOAD, 2);
+Label label9 = new Label();
+methodVisitor.visitJumpInsn(IF_ICMPLT, label9);
+Label label10 = new Label();
+methodVisitor.visitLabel(label10);
+methodVisitor.visitLineNumber(88, label10);
+methodVisitor.visitJumpInsn(GOTO, label6);
+methodVisitor.visitLabel(label9);
+methodVisitor.visitLineNumber(90, label9);
+methodVisitor.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
+methodVisitor.visitJumpInsn(GOTO, label5);
+methodVisitor.visitLabel(label6);
+methodVisitor.visitLineNumber(92, label6);
+methodVisitor.visitFrame(Opcodes.F_CHOP,1, null, 0, null);
+methodVisitor.visitVarInsn(ILOAD, 5);
+methodVisitor.visitInsn(IRETURN);
+Label label11 = new Label();
+methodVisitor.visitLabel(label11);
+methodVisitor.visitLocalVariable("slot", "Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;", null, label7, label9, 7);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer;", null, label0, label11, 0);
+methodVisitor.visitLocalVariable("info", "Ldev/simulated_team/simulated/multiloader/inventory/ItemInfoWrapper;", null, label0, label11, 1);
+methodVisitor.visitLocalVariable("amountToExtract", "I", null, label0, label11, 2);
+methodVisitor.visitLocalVariable("simulate", "Z", null, label0, label11, 3);
+methodVisitor.visitLocalVariable("populatedSlots", "Ljava/util/Set;", "Ljava/util/Set<Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;>;", label1, label11, 4);
+methodVisitor.visitLocalVariable("extracted", "I", null, label4, label11, 5);
+methodVisitor.visitMaxs(6, 8);
+methodVisitor.visitEnd();
+}
+}
+
+private static void part5(ClassWriter classWriter) {
+FieldVisitor fieldVisitor;
+RecordComponentVisitor recordComponentVisitor;
+MethodVisitor methodVisitor;
+AnnotationVisitor annotationVisitor0;
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "extractSlot", "(IIZ)Lnet/minecraft/class_1799;", null, null);
+methodVisitor.visitParameter("index", 0);
+methodVisitor.visitParameter("amountToExtract", 0);
+methodVisitor.visitParameter("simulate", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(97, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitVarInsn(ILOAD, 1);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "getSlot", "(I)Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;", false);
+methodVisitor.visitVarInsn(ASTORE, 4);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(98, label1);
+methodVisitor.visitVarInsn(ALOAD, 4);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/ContainerSlot", "isEmpty", "()Z", false);
+Label label2 = new Label();
+methodVisitor.visitJumpInsn(IFEQ, label2);
+Label label3 = new Label();
+methodVisitor.visitLabel(label3);
+methodVisitor.visitLineNumber(99, label3);
+methodVisitor.visitFieldInsn(GETSTATIC, "net/minecraft/class_1799", "field_8037", "Lnet/minecraft/class_1799;");
+methodVisitor.visitInsn(ARETURN);
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLineNumber(101, label2);
+methodVisitor.visitFrame(Opcodes.F_APPEND,1, new Object[] {"dev/simulated_team/simulated/multiloader/inventory/ContainerSlot"}, 0, null);
+methodVisitor.visitVarInsn(ALOAD, 4);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/ContainerSlot", "getStack", "()Lnet/minecraft/class_1799;", false);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_1799", "method_7972", "()Lnet/minecraft/class_1799;", false);
+methodVisitor.visitVarInsn(ASTORE, 5);
+Label label4 = new Label();
+methodVisitor.visitLabel(label4);
+methodVisitor.visitLineNumber(102, label4);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitVarInsn(ALOAD, 5);
+methodVisitor.visitMethodInsn(INVOKESTATIC, "dev/simulated_team/simulated/multiloader/inventory/ItemInfoWrapper", "generateFromStack", "(Lnet/minecraft/class_1799;)Ldev/simulated_team/simulated/multiloader/inventory/ItemInfoWrapper;", false);
+methodVisitor.visitVarInsn(ALOAD, 4);
+methodVisitor.visitVarInsn(ILOAD, 2);
+methodVisitor.visitVarInsn(ILOAD, 3);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "commonExtract", "(Ldev/simulated_team/simulated/multiloader/inventory/ItemInfoWrapper;Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;IZ)I", false);
+methodVisitor.visitInsn(I2L);
+methodVisitor.visitVarInsn(LSTORE, 6);
+Label label5 = new Label();
+methodVisitor.visitLabel(label5);
+methodVisitor.visitLineNumber(103, label5);
+methodVisitor.visitVarInsn(LLOAD, 6);
+methodVisitor.visitInsn(LCONST_0);
+methodVisitor.visitInsn(LCMP);
+Label label6 = new Label();
+methodVisitor.visitJumpInsn(IFLE, label6);
+Label label7 = new Label();
+methodVisitor.visitLabel(label7);
+methodVisitor.visitLineNumber(104, label7);
+methodVisitor.visitVarInsn(ALOAD, 5);
+methodVisitor.visitVarInsn(LLOAD, 6);
+methodVisitor.visitInsn(L2I);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_1799", "method_7939", "(I)V", false);
+Label label8 = new Label();
+methodVisitor.visitLabel(label8);
+methodVisitor.visitLineNumber(105, label8);
+methodVisitor.visitVarInsn(ALOAD, 5);
+methodVisitor.visitInsn(ARETURN);
+methodVisitor.visitLabel(label6);
+methodVisitor.visitLineNumber(107, label6);
+methodVisitor.visitFrame(Opcodes.F_APPEND,2, new Object[] {"net/minecraft/class_1799", Opcodes.LONG}, 0, null);
+methodVisitor.visitFieldInsn(GETSTATIC, "net/minecraft/class_1799", "field_8037", "Lnet/minecraft/class_1799;");
+methodVisitor.visitInsn(ARETURN);
+Label label9 = new Label();
+methodVisitor.visitLabel(label9);
+methodVisitor.visitLocalVariable("toExtract", "Lnet/minecraft/class_1799;", null, label4, label9, 5);
+methodVisitor.visitLocalVariable("extracted", "J", null, label5, label9, 6);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer;", null, label0, label9, 0);
+methodVisitor.visitLocalVariable("index", "I", null, label0, label9, 1);
+methodVisitor.visitLocalVariable("amountToExtract", "I", null, label0, label9, 2);
+methodVisitor.visitLocalVariable("simulate", "Z", null, label0, label9, 3);
+methodVisitor.visitLocalVariable("slot", "Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;", null, label1, label9, 4);
+methodVisitor.visitMaxs(5, 8);
+methodVisitor.visitEnd();
+}
+}
+
+private static void part6(ClassWriter classWriter) {
+FieldVisitor fieldVisitor;
+RecordComponentVisitor recordComponentVisitor;
+MethodVisitor methodVisitor;
+AnnotationVisitor annotationVisitor0;
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "extractAny", "(IZ)Ljava/util/Set;", "(IZ)Ljava/util/Set<Lnet/minecraft/class_1799;>;", null);
+methodVisitor.visitParameter("amountToExtract", 0);
+methodVisitor.visitParameter("simulated", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(113, label0);
+methodVisitor.visitTypeInsn(NEW, "java/util/HashSet");
+methodVisitor.visitInsn(DUP);
+methodVisitor.visitMethodInsn(INVOKESPECIAL, "java/util/HashSet", "<init>", "()V", false);
+methodVisitor.visitVarInsn(ASTORE, 3);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(115, label1);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "populatedSlots", "Ljava/util/Set;");
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Set", "iterator", "()Ljava/util/Iterator;", true);
+methodVisitor.visitVarInsn(ASTORE, 4);
+Label label2 = new Label();
+methodVisitor.visitLabel(label2);
+methodVisitor.visitFrame(Opcodes.F_APPEND,2, new Object[] {"java/util/HashSet", "java/util/Iterator"}, 0, null);
+methodVisitor.visitVarInsn(ALOAD, 4);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Iterator", "hasNext", "()Z", true);
+Label label3 = new Label();
+methodVisitor.visitJumpInsn(IFEQ, label3);
+methodVisitor.visitVarInsn(ALOAD, 4);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Iterator", "next", "()Ljava/lang/Object;", true);
+methodVisitor.visitTypeInsn(CHECKCAST, "dev/simulated_team/simulated/multiloader/inventory/ContainerSlot");
+methodVisitor.visitVarInsn(ASTORE, 5);
+Label label4 = new Label();
+methodVisitor.visitLabel(label4);
+methodVisitor.visitLineNumber(116, label4);
+methodVisitor.visitVarInsn(ILOAD, 1);
+Label label5 = new Label();
+methodVisitor.visitJumpInsn(IFGT, label5);
+Label label6 = new Label();
+methodVisitor.visitLabel(label6);
+methodVisitor.visitLineNumber(117, label6);
+methodVisitor.visitJumpInsn(GOTO, label3);
+methodVisitor.visitLabel(label5);
+methodVisitor.visitLineNumber(120, label5);
+methodVisitor.visitFrame(Opcodes.F_APPEND,1, new Object[] {"dev/simulated_team/simulated/multiloader/inventory/ContainerSlot"}, 0, null);
+methodVisitor.visitVarInsn(ALOAD, 5);
+methodVisitor.visitInsn(ACONST_NULL);
+methodVisitor.visitVarInsn(ILOAD, 1);
+methodVisitor.visitVarInsn(ILOAD, 2);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/ContainerSlot", "extractStack", "(Ldev/simulated_team/simulated/multiloader/inventory/ItemInfoWrapper;IZ)I", false);
+methodVisitor.visitVarInsn(ISTORE, 6);
+Label label7 = new Label();
+methodVisitor.visitLabel(label7);
+methodVisitor.visitLineNumber(121, label7);
+methodVisitor.visitVarInsn(ILOAD, 6);
+Label label8 = new Label();
+methodVisitor.visitJumpInsn(IFLE, label8);
+Label label9 = new Label();
+methodVisitor.visitLabel(label9);
+methodVisitor.visitLineNumber(122, label9);
+methodVisitor.visitVarInsn(ILOAD, 1);
+methodVisitor.visitVarInsn(ILOAD, 6);
+methodVisitor.visitInsn(ISUB);
+methodVisitor.visitVarInsn(ISTORE, 1);
+Label label10 = new Label();
+methodVisitor.visitLabel(label10);
+methodVisitor.visitLineNumber(123, label10);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitTypeInsn(NEW, "net/minecraft/class_1799");
+methodVisitor.visitInsn(DUP);
+methodVisitor.visitVarInsn(ALOAD, 5);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/ContainerSlot", "getType", "()Lnet/minecraft/class_1792;", false);
+methodVisitor.visitVarInsn(ILOAD, 6);
+methodVisitor.visitMethodInsn(INVOKESPECIAL, "net/minecraft/class_1799", "<init>", "(Lnet/minecraft/class_1935;I)V", false);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "java/util/HashSet", "add", "(Ljava/lang/Object;)Z", false);
+methodVisitor.visitInsn(POP);
+methodVisitor.visitLabel(label8);
+methodVisitor.visitLineNumber(125, label8);
+methodVisitor.visitFrame(Opcodes.F_CHOP,1, null, 0, null);
+methodVisitor.visitJumpInsn(GOTO, label2);
+methodVisitor.visitLabel(label3);
+methodVisitor.visitLineNumber(127, label3);
+methodVisitor.visitFrame(Opcodes.F_CHOP,1, null, 0, null);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitInsn(ARETURN);
+Label label11 = new Label();
+methodVisitor.visitLabel(label11);
+methodVisitor.visitLocalVariable("amountExtracted", "I", null, label7, label8, 6);
+methodVisitor.visitLocalVariable("slot", "Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;", null, label4, label8, 5);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer;", null, label0, label11, 0);
+methodVisitor.visitLocalVariable("amountToExtract", "I", null, label0, label11, 1);
+methodVisitor.visitLocalVariable("simulated", "Z", null, label0, label11, 2);
+methodVisitor.visitLocalVariable("extracted", "Ljava/util/HashSet;", "Ljava/util/HashSet<Lnet/minecraft/class_1799;>;", label1, label11, 3);
+methodVisitor.visitMaxs(5, 7);
+methodVisitor.visitEnd();
+}
+}
+
+private static void part7(ClassWriter classWriter) {
+FieldVisitor fieldVisitor;
+RecordComponentVisitor recordComponentVisitor;
+MethodVisitor methodVisitor;
+AnnotationVisitor annotationVisitor0;
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "extractSingle", "(ZZ)Lnet/minecraft/class_1799;", null, null);
+methodVisitor.visitParameter("entireStack", 0);
+methodVisitor.visitParameter("simulated", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(131, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "populatedSlots", "Ljava/util/Set;");
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Set", "stream", "()Ljava/util/stream/Stream;", true);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/stream/Stream", "findFirst", "()Ljava/util/Optional;", true);
+methodVisitor.visitVarInsn(ASTORE, 3);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(132, label1);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "java/util/Optional", "isPresent", "()Z", false);
+Label label2 = new Label();
+methodVisitor.visitJumpInsn(IFEQ, label2);
+Label label3 = new Label();
+methodVisitor.visitLabel(label3);
+methodVisitor.visitLineNumber(133, label3);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "java/util/Optional", "get", "()Ljava/lang/Object;", false);
+methodVisitor.visitTypeInsn(CHECKCAST, "dev/simulated_team/simulated/multiloader/inventory/ContainerSlot");
+methodVisitor.visitVarInsn(ASTORE, 4);
+Label label4 = new Label();
+methodVisitor.visitLabel(label4);
+methodVisitor.visitLineNumber(134, label4);
+methodVisitor.visitVarInsn(ALOAD, 4);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/ContainerSlot", "getType", "()Lnet/minecraft/class_1792;", false);
+methodVisitor.visitVarInsn(ASTORE, 5);
+Label label5 = new Label();
+methodVisitor.visitLabel(label5);
+methodVisitor.visitLineNumber(135, label5);
+methodVisitor.visitVarInsn(ALOAD, 4);
+methodVisitor.visitInsn(ACONST_NULL);
+methodVisitor.visitVarInsn(ILOAD, 1);
+Label label6 = new Label();
+methodVisitor.visitJumpInsn(IFEQ, label6);
+methodVisitor.visitVarInsn(ALOAD, 4);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/ContainerSlot", "getStack", "()Lnet/minecraft/class_1799;", false);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_1799", "method_7947", "()I", false);
+Label label7 = new Label();
+methodVisitor.visitJumpInsn(GOTO, label7);
+methodVisitor.visitLabel(label6);
+methodVisitor.visitFrame(Opcodes.F_FULL, 6, new Object[] {"dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", Opcodes.INTEGER, Opcodes.INTEGER, "java/util/Optional", "dev/simulated_team/simulated/multiloader/inventory/ContainerSlot", "net/minecraft/class_1792"}, 2, new Object[] {"dev/simulated_team/simulated/multiloader/inventory/ContainerSlot", Opcodes.NULL});
+methodVisitor.visitInsn(ICONST_1);
+methodVisitor.visitLabel(label7);
+methodVisitor.visitFrame(Opcodes.F_FULL, 6, new Object[] {"dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", Opcodes.INTEGER, Opcodes.INTEGER, "java/util/Optional", "dev/simulated_team/simulated/multiloader/inventory/ContainerSlot", "net/minecraft/class_1792"}, 3, new Object[] {"dev/simulated_team/simulated/multiloader/inventory/ContainerSlot", Opcodes.NULL, Opcodes.INTEGER});
+methodVisitor.visitVarInsn(ILOAD, 2);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/ContainerSlot", "extractStack", "(Ldev/simulated_team/simulated/multiloader/inventory/ItemInfoWrapper;IZ)I", false);
+methodVisitor.visitInsn(I2L);
+methodVisitor.visitVarInsn(LSTORE, 6);
+Label label8 = new Label();
+methodVisitor.visitLabel(label8);
+methodVisitor.visitLineNumber(136, label8);
+methodVisitor.visitVarInsn(LLOAD, 6);
+methodVisitor.visitInsn(LCONST_0);
+methodVisitor.visitInsn(LCMP);
+methodVisitor.visitJumpInsn(IFLE, label2);
+Label label9 = new Label();
+methodVisitor.visitLabel(label9);
+methodVisitor.visitLineNumber(137, label9);
+methodVisitor.visitTypeInsn(NEW, "net/minecraft/class_1799");
+methodVisitor.visitInsn(DUP);
+methodVisitor.visitVarInsn(ALOAD, 5);
+methodVisitor.visitVarInsn(LLOAD, 6);
+methodVisitor.visitInsn(L2I);
+methodVisitor.visitMethodInsn(INVOKESPECIAL, "net/minecraft/class_1799", "<init>", "(Lnet/minecraft/class_1935;I)V", false);
+methodVisitor.visitInsn(ARETURN);
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLineNumber(141, label2);
+methodVisitor.visitFrame(Opcodes.F_CHOP,2, null, 0, null);
+methodVisitor.visitFieldInsn(GETSTATIC, "net/minecraft/class_1799", "field_8037", "Lnet/minecraft/class_1799;");
+methodVisitor.visitInsn(ARETURN);
+Label label10 = new Label();
+methodVisitor.visitLabel(label10);
+methodVisitor.visitLocalVariable("slot", "Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;", null, label4, label2, 4);
+methodVisitor.visitLocalVariable("beforeType", "Lnet/minecraft/class_1792;", null, label5, label2, 5);
+methodVisitor.visitLocalVariable("extracted", "J", null, label8, label2, 6);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer;", null, label0, label10, 0);
+methodVisitor.visitLocalVariable("entireStack", "Z", null, label0, label10, 1);
+methodVisitor.visitLocalVariable("simulated", "Z", null, label0, label10, 2);
+methodVisitor.visitLocalVariable("first", "Ljava/util/Optional;", "Ljava/util/Optional<Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;>;", label1, label10, 3);
+methodVisitor.visitMaxs(5, 8);
+methodVisitor.visitEnd();
+}
+}
+
+private static void part8(ClassWriter classWriter) {
+FieldVisitor fieldVisitor;
+RecordComponentVisitor recordComponentVisitor;
+MethodVisitor methodVisitor;
+AnnotationVisitor annotationVisitor0;
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "shiftSlots", "(ILjava/util/function/BiFunction;)V", "(ILjava/util/function/BiFunction<Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;Ljava/lang/Integer;Ljava/lang/Boolean;>;)V", null);
+methodVisitor.visitParameter("shiftBy", 0);
+methodVisitor.visitParameter("onEnd", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(145, label0);
+methodVisitor.visitVarInsn(ILOAD, 1);
+Label label1 = new Label();
+methodVisitor.visitJumpInsn(IFEQ, label1);
+Label label2 = new Label();
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLineNumber(146, label2);
+methodVisitor.visitTypeInsn(NEW, "java/util/ArrayList");
+methodVisitor.visitInsn(DUP);
+methodVisitor.visitMethodInsn(INVOKESPECIAL, "java/util/ArrayList", "<init>", "()V", false);
+methodVisitor.visitVarInsn(ASTORE, 3);
+Label label3 = new Label();
+methodVisitor.visitLabel(label3);
+methodVisitor.visitLineNumber(147, label3);
+methodVisitor.visitVarInsn(ILOAD, 1);
+methodVisitor.visitInsn(I2D);
+methodVisitor.visitMethodInsn(INVOKESTATIC, "net/minecraft/class_3532", "method_17822", "(D)I", false);
+methodVisitor.visitVarInsn(ISTORE, 4);
+Label label4 = new Label();
+methodVisitor.visitLabel(label4);
+methodVisitor.visitLineNumber(149, label4);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "inventory", "Ljava/util/List;");
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/List", "iterator", "()Ljava/util/Iterator;", true);
+methodVisitor.visitVarInsn(ASTORE, 5);
+Label label5 = new Label();
+methodVisitor.visitLabel(label5);
+methodVisitor.visitFrame(Opcodes.F_APPEND,3, new Object[] {"java/util/List", Opcodes.INTEGER, "java/util/Iterator"}, 0, null);
+methodVisitor.visitVarInsn(ALOAD, 5);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Iterator", "hasNext", "()Z", true);
+Label label6 = new Label();
+methodVisitor.visitJumpInsn(IFEQ, label6);
+methodVisitor.visitVarInsn(ALOAD, 5);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Iterator", "next", "()Ljava/lang/Object;", true);
+methodVisitor.visitTypeInsn(CHECKCAST, "dev/simulated_team/simulated/multiloader/inventory/ContainerSlot");
+methodVisitor.visitVarInsn(ASTORE, 6);
+Label label7 = new Label();
+methodVisitor.visitLabel(label7);
+methodVisitor.visitLineNumber(150, label7);
+methodVisitor.visitVarInsn(ALOAD, 6);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/ContainerSlot", "isEmpty", "()Z", false);
+Label label8 = new Label();
+methodVisitor.visitJumpInsn(IFNE, label8);
+Label label9 = new Label();
+methodVisitor.visitLabel(label9);
+methodVisitor.visitLineNumber(151, label9);
+methodVisitor.visitVarInsn(ALOAD, 6);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/ContainerSlot", "getIndex", "()I", false);
+methodVisitor.visitVarInsn(ILOAD, 1);
+methodVisitor.visitInsn(IADD);
+methodVisitor.visitVarInsn(ISTORE, 7);
+Label label10 = new Label();
+methodVisitor.visitLabel(label10);
+methodVisitor.visitLineNumber(152, label10);
+methodVisitor.visitVarInsn(ILOAD, 7);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "method_5439", "()I", false);
+methodVisitor.visitInsn(ICONST_1);
+methodVisitor.visitInsn(ISUB);
+Label label11 = new Label();
+methodVisitor.visitJumpInsn(IF_ICMPGT, label11);
+methodVisitor.visitVarInsn(ILOAD, 7);
+Label label12 = new Label();
+methodVisitor.visitJumpInsn(IFGE, label12);
+methodVisitor.visitLabel(label11);
+methodVisitor.visitLineNumber(153, label11);
+methodVisitor.visitFrame(Opcodes.F_APPEND,2, new Object[] {"dev/simulated_team/simulated/multiloader/inventory/ContainerSlot", Opcodes.INTEGER}, 0, null);
+methodVisitor.visitVarInsn(ALOAD, 2);
+methodVisitor.visitVarInsn(ALOAD, 6);
+methodVisitor.visitVarInsn(ILOAD, 4);
+methodVisitor.visitMethodInsn(INVOKESTATIC, "java/lang/Integer", "valueOf", "(I)Ljava/lang/Integer;", false);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/function/BiFunction", "apply", "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", true);
+methodVisitor.visitTypeInsn(CHECKCAST, "java/lang/Boolean");
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "java/lang/Boolean", "booleanValue", "()Z", false);
+Label label13 = new Label();
+methodVisitor.visitJumpInsn(IFEQ, label13);
+Label label14 = new Label();
+methodVisitor.visitLabel(label14);
+methodVisitor.visitLineNumber(154, label14);
+methodVisitor.visitJumpInsn(GOTO, label5);
+methodVisitor.visitLabel(label13);
+methodVisitor.visitLineNumber(157, label13);
+methodVisitor.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
+methodVisitor.visitVarInsn(ILOAD, 4);
+methodVisitor.visitInsn(ICONST_1);
+Label label15 = new Label();
+methodVisitor.visitJumpInsn(IF_ICMPNE, label15);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "method_5439", "()I", false);
+methodVisitor.visitInsn(ICONST_1);
+methodVisitor.visitInsn(ISUB);
+Label label16 = new Label();
+methodVisitor.visitJumpInsn(GOTO, label16);
+methodVisitor.visitLabel(label15);
+methodVisitor.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
+methodVisitor.visitInsn(ICONST_0);
+methodVisitor.visitLabel(label16);
+methodVisitor.visitFrame(Opcodes.F_SAME1, 0, null, 1, new Object[] {Opcodes.INTEGER});
+methodVisitor.visitVarInsn(ISTORE, 7);
+methodVisitor.visitLabel(label12);
+methodVisitor.visitLineNumber(160, label12);
+methodVisitor.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitTypeInsn(NEW, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer$SlotAndItemHolder");
+methodVisitor.visitInsn(DUP);
+methodVisitor.visitVarInsn(ALOAD, 6);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/ContainerSlot", "getIndex", "()I", false);
+methodVisitor.visitVarInsn(ILOAD, 7);
+methodVisitor.visitVarInsn(ALOAD, 6);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/ContainerSlot", "getStack", "()Lnet/minecraft/class_1799;", false);
+methodVisitor.visitMethodInsn(INVOKESPECIAL, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer$SlotAndItemHolder", "<init>", "(IILnet/minecraft/class_1799;)V", false);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/List", "add", "(Ljava/lang/Object;)Z", true);
+methodVisitor.visitInsn(POP);
+methodVisitor.visitLabel(label8);
+methodVisitor.visitLineNumber(162, label8);
+methodVisitor.visitFrame(Opcodes.F_CHOP,2, null, 0, null);
+methodVisitor.visitJumpInsn(GOTO, label5);
+methodVisitor.visitLabel(label6);
+methodVisitor.visitLineNumber(164, label6);
+methodVisitor.visitFrame(Opcodes.F_CHOP,1, null, 0, null);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/List", "isEmpty", "()Z", true);
+methodVisitor.visitJumpInsn(IFNE, label1);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/List", "size", "()I", true);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "method_5439", "()I", false);
+methodVisitor.visitJumpInsn(IF_ICMPEQ, label1);
+Label label17 = new Label();
+methodVisitor.visitLabel(label17);
+methodVisitor.visitLineNumber(165, label17);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitVarInsn(ILOAD, 4);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "processHolders", "(Ljava/util/List;I)V", false);
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(168, label1);
+methodVisitor.visitFrame(Opcodes.F_CHOP,2, null, 0, null);
+methodVisitor.visitInsn(RETURN);
+Label label18 = new Label();
+methodVisitor.visitLabel(label18);
+methodVisitor.visitLocalVariable("newIndex", "I", null, label10, label8, 7);
+methodVisitor.visitLocalVariable("slot", "Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;", null, label7, label8, 6);
+methodVisitor.visitLocalVariable("holders", "Ljava/util/List;", "Ljava/util/List<Ldev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer$SlotAndItemHolder;>;", label3, label1, 3);
+methodVisitor.visitLocalVariable("direction", "I", null, label4, label1, 4);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer;", null, label0, label18, 0);
+methodVisitor.visitLocalVariable("shiftBy", "I", null, label0, label18, 1);
+methodVisitor.visitLocalVariable("onEnd", "Ljava/util/function/BiFunction;", "Ljava/util/function/BiFunction<Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;Ljava/lang/Integer;Ljava/lang/Boolean;>;", label0, label18, 2);
+methodVisitor.visitMaxs(6, 8);
+methodVisitor.visitEnd();
+}
+}
+
+private static void part9(ClassWriter classWriter) {
+FieldVisitor fieldVisitor;
+RecordComponentVisitor recordComponentVisitor;
+MethodVisitor methodVisitor;
+AnnotationVisitor annotationVisitor0;
+{
+methodVisitor = classWriter.visitMethod(ACC_PRIVATE, "processHolders", "(Ljava/util/List;I)V", "(Ljava/util/List<Ldev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer$SlotAndItemHolder;>;I)V", null);
+methodVisitor.visitParameter("holders", 0);
+methodVisitor.visitParameter("direction", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(171, label0);
+methodVisitor.visitVarInsn(ILOAD, 2);
+methodVisitor.visitInsn(ICONST_1);
+Label label1 = new Label();
+methodVisitor.visitJumpInsn(IF_ICMPNE, label1);
+Label label2 = new Label();
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLineNumber(172, label2);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/List", "size", "()I", true);
+methodVisitor.visitInsn(ICONST_1);
+methodVisitor.visitInsn(ISUB);
+methodVisitor.visitVarInsn(ISTORE, 3);
+Label label3 = new Label();
+methodVisitor.visitLabel(label3);
+methodVisitor.visitFrame(Opcodes.F_APPEND,1, new Object[] {Opcodes.INTEGER}, 0, null);
+methodVisitor.visitVarInsn(ILOAD, 3);
+Label label4 = new Label();
+methodVisitor.visitJumpInsn(IFLT, label4);
+Label label5 = new Label();
+methodVisitor.visitLabel(label5);
+methodVisitor.visitLineNumber(173, label5);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitVarInsn(ILOAD, 3);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/List", "get", "(I)Ljava/lang/Object;", true);
+methodVisitor.visitTypeInsn(CHECKCAST, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer$SlotAndItemHolder");
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "shiftSlot", "(Ldev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer$SlotAndItemHolder;)V", false);
+Label label6 = new Label();
+methodVisitor.visitLabel(label6);
+methodVisitor.visitLineNumber(172, label6);
+methodVisitor.visitIincInsn(3, -1);
+methodVisitor.visitJumpInsn(GOTO, label3);
+methodVisitor.visitLabel(label4);
+methodVisitor.visitFrame(Opcodes.F_CHOP,1, null, 0, null);
+Label label7 = new Label();
+methodVisitor.visitJumpInsn(GOTO, label7);
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(176, label1);
+methodVisitor.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/List", "iterator", "()Ljava/util/Iterator;", true);
+methodVisitor.visitVarInsn(ASTORE, 3);
+Label label8 = new Label();
+methodVisitor.visitLabel(label8);
+methodVisitor.visitFrame(Opcodes.F_APPEND,1, new Object[] {"java/util/Iterator"}, 0, null);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Iterator", "hasNext", "()Z", true);
+methodVisitor.visitJumpInsn(IFEQ, label7);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Iterator", "next", "()Ljava/lang/Object;", true);
+methodVisitor.visitTypeInsn(CHECKCAST, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer$SlotAndItemHolder");
+methodVisitor.visitVarInsn(ASTORE, 4);
+Label label9 = new Label();
+methodVisitor.visitLabel(label9);
+methodVisitor.visitLineNumber(177, label9);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitVarInsn(ALOAD, 4);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "shiftSlot", "(Ldev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer$SlotAndItemHolder;)V", false);
+Label label10 = new Label();
+methodVisitor.visitLabel(label10);
+methodVisitor.visitLineNumber(178, label10);
+methodVisitor.visitJumpInsn(GOTO, label8);
+methodVisitor.visitLabel(label7);
+methodVisitor.visitLineNumber(180, label7);
+methodVisitor.visitFrame(Opcodes.F_CHOP,1, null, 0, null);
+methodVisitor.visitInsn(RETURN);
+Label label11 = new Label();
+methodVisitor.visitLabel(label11);
+methodVisitor.visitLocalVariable("i", "I", null, label3, label4, 3);
+methodVisitor.visitLocalVariable("holder", "Ldev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer$SlotAndItemHolder;", null, label9, label10, 4);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer;", null, label0, label11, 0);
+methodVisitor.visitLocalVariable("holders", "Ljava/util/List;", "Ljava/util/List<Ldev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer$SlotAndItemHolder;>;", label0, label11, 1);
+methodVisitor.visitLocalVariable("direction", "I", null, label0, label11, 2);
+methodVisitor.visitMaxs(3, 5);
+methodVisitor.visitEnd();
+}
+}
+
+private static void part10(ClassWriter classWriter) {
+FieldVisitor fieldVisitor;
+RecordComponentVisitor recordComponentVisitor;
+MethodVisitor methodVisitor;
+AnnotationVisitor annotationVisitor0;
+{
+methodVisitor = classWriter.visitMethod(ACC_PRIVATE, "shiftSlot", "(Ldev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer$SlotAndItemHolder;)V", null, null);
+methodVisitor.visitParameter("holder", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(183, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer$SlotAndItemHolder", "nextIndex", "()I", false);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "getSlot", "(I)Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;", false);
+methodVisitor.visitVarInsn(ASTORE, 2);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(184, label1);
+methodVisitor.visitVarInsn(ALOAD, 2);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/ContainerSlot", "isEmpty", "()Z", false);
+Label label2 = new Label();
+methodVisitor.visitJumpInsn(IFEQ, label2);
+Label label3 = new Label();
+methodVisitor.visitLabel(label3);
+methodVisitor.visitLineNumber(185, label3);
+methodVisitor.visitVarInsn(ALOAD, 2);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer$SlotAndItemHolder", "stack", "()Lnet/minecraft/class_1799;", false);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/ContainerSlot", "setStack", "(Lnet/minecraft/class_1799;)V", false);
+Label label4 = new Label();
+methodVisitor.visitLabel(label4);
+methodVisitor.visitLineNumber(186, label4);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer$SlotAndItemHolder", "currentIndex", "()I", false);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "getSlot", "(I)Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;", false);
+methodVisitor.visitFieldInsn(GETSTATIC, "net/minecraft/class_1799", "field_8037", "Lnet/minecraft/class_1799;");
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/ContainerSlot", "setStack", "(Lnet/minecraft/class_1799;)V", false);
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLineNumber(188, label2);
+methodVisitor.visitFrame(Opcodes.F_APPEND,1, new Object[] {"dev/simulated_team/simulated/multiloader/inventory/ContainerSlot"}, 0, null);
+methodVisitor.visitInsn(RETURN);
+Label label5 = new Label();
+methodVisitor.visitLabel(label5);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer;", null, label0, label5, 0);
+methodVisitor.visitLocalVariable("holder", "Ldev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer$SlotAndItemHolder;", null, label0, label5, 1);
+methodVisitor.visitLocalVariable("next", "Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;", null, label1, label5, 2);
+methodVisitor.visitMaxs(2, 3);
+methodVisitor.visitEnd();
+}
+}
+
+private static void part11(ClassWriter classWriter) {
+FieldVisitor fieldVisitor;
+RecordComponentVisitor recordComponentVisitor;
+MethodVisitor methodVisitor;
+AnnotationVisitor annotationVisitor0;
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC | ACC_STATIC, "setOtherAndEmptyCurrent", "(Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;)V", null, null);
+methodVisitor.visitParameter("current", 0);
+methodVisitor.visitParameter("other", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(191, label0);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/ContainerSlot", "getStack", "()Lnet/minecraft/class_1799;", false);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/ContainerSlot", "setStack", "(Lnet/minecraft/class_1799;)V", false);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(192, label1);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETSTATIC, "net/minecraft/class_1799", "field_8037", "Lnet/minecraft/class_1799;");
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/ContainerSlot", "setStack", "(Lnet/minecraft/class_1799;)V", false);
+Label label2 = new Label();
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLineNumber(193, label2);
+methodVisitor.visitInsn(RETURN);
+Label label3 = new Label();
+methodVisitor.visitLabel(label3);
+methodVisitor.visitLocalVariable("current", "Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;", null, label0, label3, 0);
+methodVisitor.visitLocalVariable("other", "Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;", null, label0, label3, 1);
+methodVisitor.visitMaxs(2, 2);
+methodVisitor.visitEnd();
+}
+}
+
+private static void part12(ClassWriter classWriter) {
+FieldVisitor fieldVisitor;
+RecordComponentVisitor recordComponentVisitor;
+MethodVisitor methodVisitor;
+AnnotationVisitor annotationVisitor0;
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "getFilteredSlots", "(Lnet/minecraft/class_1792;)Ljava/util/Set;", "(Lnet/minecraft/class_1792;)Ljava/util/Set<Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;>;", null);
+methodVisitor.visitParameter("type", 0);
+{
+annotationVisitor0 = methodVisitor.visitAnnotation("Lorg/jetbrains/annotations/NotNull;", false);
+annotationVisitor0.visitEnd();
+}
+{
+annotationVisitor0 = methodVisitor.visitTypeAnnotation(335544320, null, "Lorg/jetbrains/annotations/NotNull;", false);
+annotationVisitor0.visitEnd();
+}
+{
+annotationVisitor0 = methodVisitor.visitTypeAnnotation(369098752, null, "Lorg/jetbrains/annotations/Nullable;", false);
+annotationVisitor0.visitEnd();
+}
+methodVisitor.visitAnnotableParameterCount(1, false);
+{
+annotationVisitor0 = methodVisitor.visitParameterAnnotation(0, "Lorg/jetbrains/annotations/Nullable;", false);
+annotationVisitor0.visitEnd();
+}
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(197, label0);
+methodVisitor.visitVarInsn(ALOAD, 1);
+Label label1 = new Label();
+methodVisitor.visitJumpInsn(IFNONNULL, label1);
+Label label2 = new Label();
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLineNumber(198, label2);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "populatedSlots", "Ljava/util/Set;");
+methodVisitor.visitInsn(ARETURN);
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(200, label1);
+methodVisitor.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "filteredSlots", "Ljava/util/Map;");
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Map", "containsKey", "(Ljava/lang/Object;)Z", true);
+Label label3 = new Label();
+methodVisitor.visitJumpInsn(IFEQ, label3);
+methodVisitor.visitTypeInsn(NEW, "java/util/HashSet");
+methodVisitor.visitInsn(DUP);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "filteredSlots", "Ljava/util/Map;");
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Map", "get", "(Ljava/lang/Object;)Ljava/lang/Object;", true);
+methodVisitor.visitTypeInsn(CHECKCAST, "java/util/Collection");
+methodVisitor.visitMethodInsn(INVOKESPECIAL, "java/util/HashSet", "<init>", "(Ljava/util/Collection;)V", false);
+Label label4 = new Label();
+methodVisitor.visitJumpInsn(GOTO, label4);
+methodVisitor.visitLabel(label3);
+methodVisitor.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
+methodVisitor.visitTypeInsn(NEW, "java/util/HashSet");
+methodVisitor.visitInsn(DUP);
+methodVisitor.visitMethodInsn(INVOKESPECIAL, "java/util/HashSet", "<init>", "()V", false);
+methodVisitor.visitLabel(label4);
+methodVisitor.visitFrame(Opcodes.F_SAME1, 0, null, 1, new Object[] {"java/util/Set"});
+methodVisitor.visitInsn(ARETURN);
+Label label5 = new Label();
+methodVisitor.visitLabel(label5);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer;", null, label0, label5, 0);
+methodVisitor.visitLocalVariable("type", "Lnet/minecraft/class_1792;", null, label0, label5, 1);
+methodVisitor.visitMaxs(4, 2);
+methodVisitor.visitEnd();
+}
+}
+
+private static void part13(ClassWriter classWriter) {
+FieldVisitor fieldVisitor;
+RecordComponentVisitor recordComponentVisitor;
+MethodVisitor methodVisitor;
+AnnotationVisitor annotationVisitor0;
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "getInsertableSlotsFor", "(Lnet/minecraft/class_1792;Z)Ljava/util/Set;", "(Lnet/minecraft/class_1792;Z)Ljava/util/Set<Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;>;", null);
+methodVisitor.visitParameter("type", 0);
+methodVisitor.visitParameter("shouldIncludeEmpty", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(205, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "getFilteredSlots", "(Lnet/minecraft/class_1792;)Ljava/util/Set;", false);
+methodVisitor.visitVarInsn(ASTORE, 3);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(206, label1);
+methodVisitor.visitVarInsn(ILOAD, 2);
+Label label2 = new Label();
+methodVisitor.visitJumpInsn(IFEQ, label2);
+Label label3 = new Label();
+methodVisitor.visitLabel(label3);
+methodVisitor.visitLineNumber(207, label3);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETSTATIC, "net/minecraft/class_1802", "field_8162", "Lnet/minecraft/class_1792;");
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "getFilteredSlots", "(Lnet/minecraft/class_1792;)Ljava/util/Set;", false);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Set", "addAll", "(Ljava/util/Collection;)Z", true);
+methodVisitor.visitInsn(POP);
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLineNumber(210, label2);
+methodVisitor.visitFrame(Opcodes.F_APPEND,1, new Object[] {"java/util/Set"}, 0, null);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitInsn(ARETURN);
+Label label4 = new Label();
+methodVisitor.visitLabel(label4);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer;", null, label0, label4, 0);
+methodVisitor.visitLocalVariable("type", "Lnet/minecraft/class_1792;", null, label0, label4, 1);
+methodVisitor.visitLocalVariable("shouldIncludeEmpty", "Z", null, label0, label4, 2);
+methodVisitor.visitLocalVariable("filteredSlots", "Ljava/util/Set;", "Ljava/util/Set<Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;>;", label1, label4, 3);
+methodVisitor.visitMaxs(3, 4);
+methodVisitor.visitEnd();
+}
+}
+
+private static void part14(ClassWriter classWriter) {
+FieldVisitor fieldVisitor;
+RecordComponentVisitor recordComponentVisitor;
+MethodVisitor methodVisitor;
+AnnotationVisitor annotationVisitor0;
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "method_5439", "()I", null, null);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(215, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "inventory", "Ljava/util/List;");
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/List", "size", "()I", true);
+methodVisitor.visitInsn(IRETURN);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer;", null, label0, label1, 0);
+methodVisitor.visitMaxs(1, 1);
+methodVisitor.visitEnd();
+}
+}
+
+private static void part15(ClassWriter classWriter) {
+FieldVisitor fieldVisitor;
+RecordComponentVisitor recordComponentVisitor;
+MethodVisitor methodVisitor;
+AnnotationVisitor annotationVisitor0;
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "method_5442", "()Z", null, null);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(220, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "populatedSlots", "Ljava/util/Set;");
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Set", "isEmpty", "()Z", true);
+methodVisitor.visitInsn(IRETURN);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer;", null, label0, label1, 0);
+methodVisitor.visitMaxs(1, 1);
+methodVisitor.visitEnd();
+}
+}
+
+private static void part16(ClassWriter classWriter) {
+FieldVisitor fieldVisitor;
+RecordComponentVisitor recordComponentVisitor;
+MethodVisitor methodVisitor;
+AnnotationVisitor annotationVisitor0;
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "method_5438", "(I)Lnet/minecraft/class_1799;", null, null);
+methodVisitor.visitParameter("slot", 0);
+{
+annotationVisitor0 = methodVisitor.visitAnnotation("Lorg/jetbrains/annotations/NotNull;", false);
+annotationVisitor0.visitEnd();
+}
+{
+annotationVisitor0 = methodVisitor.visitTypeAnnotation(335544320, null, "Lorg/jetbrains/annotations/NotNull;", false);
+annotationVisitor0.visitEnd();
+}
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(226, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "inventory", "Ljava/util/List;");
+methodVisitor.visitVarInsn(ILOAD, 1);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/List", "get", "(I)Ljava/lang/Object;", true);
+methodVisitor.visitTypeInsn(CHECKCAST, "dev/simulated_team/simulated/multiloader/inventory/ContainerSlot");
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/ContainerSlot", "getStack", "()Lnet/minecraft/class_1799;", false);
+methodVisitor.visitInsn(ARETURN);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer;", null, label0, label1, 0);
+methodVisitor.visitLocalVariable("slot", "I", null, label0, label1, 1);
+methodVisitor.visitMaxs(2, 2);
+methodVisitor.visitEnd();
+}
+}
+
+private static void part17(ClassWriter classWriter) {
+FieldVisitor fieldVisitor;
+RecordComponentVisitor recordComponentVisitor;
+MethodVisitor methodVisitor;
+AnnotationVisitor annotationVisitor0;
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "getSlot", "(I)Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;", null, null);
+methodVisitor.visitParameter("slot", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(230, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "inventory", "Ljava/util/List;");
+methodVisitor.visitVarInsn(ILOAD, 1);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/List", "get", "(I)Ljava/lang/Object;", true);
+methodVisitor.visitTypeInsn(CHECKCAST, "dev/simulated_team/simulated/multiloader/inventory/ContainerSlot");
+methodVisitor.visitInsn(ARETURN);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer;", null, label0, label1, 0);
+methodVisitor.visitLocalVariable("slot", "I", null, label0, label1, 1);
+methodVisitor.visitMaxs(2, 2);
+methodVisitor.visitEnd();
+}
+}
+
+private static void part18(ClassWriter classWriter) {
+FieldVisitor fieldVisitor;
+RecordComponentVisitor recordComponentVisitor;
+MethodVisitor methodVisitor;
+AnnotationVisitor annotationVisitor0;
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "method_5447", "(ILnet/minecraft/class_1799;)V", null, null);
+methodVisitor.visitParameter("slot", 0);
+methodVisitor.visitParameter("stack", 0);
+{
+annotationVisitor0 = methodVisitor.visitTypeAnnotation(369164288, null, "Lorg/jetbrains/annotations/NotNull;", false);
+annotationVisitor0.visitEnd();
+}
+methodVisitor.visitAnnotableParameterCount(2, false);
+{
+annotationVisitor0 = methodVisitor.visitParameterAnnotation(1, "Lorg/jetbrains/annotations/NotNull;", false);
+annotationVisitor0.visitEnd();
+}
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(235, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "inventory", "Ljava/util/List;");
+methodVisitor.visitVarInsn(ILOAD, 1);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/List", "get", "(I)Ljava/lang/Object;", true);
+methodVisitor.visitTypeInsn(CHECKCAST, "dev/simulated_team/simulated/multiloader/inventory/ContainerSlot");
+methodVisitor.visitVarInsn(ALOAD, 2);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/ContainerSlot", "setStack", "(Lnet/minecraft/class_1799;)V", false);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(236, label1);
+methodVisitor.visitInsn(RETURN);
+Label label2 = new Label();
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer;", null, label0, label2, 0);
+methodVisitor.visitLocalVariable("slot", "I", null, label0, label2, 1);
+methodVisitor.visitLocalVariable("stack", "Lnet/minecraft/class_1799;", null, label0, label2, 2);
+methodVisitor.visitMaxs(2, 3);
+methodVisitor.visitEnd();
+}
+}
+
+private static void part19(ClassWriter classWriter) {
+FieldVisitor fieldVisitor;
+RecordComponentVisitor recordComponentVisitor;
+MethodVisitor methodVisitor;
+AnnotationVisitor annotationVisitor0;
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "clearAndDropContents", "(Lnet/minecraft/class_1937;Lnet/minecraft/class_2338;)V", null, null);
+methodVisitor.visitParameter("level", 0);
+methodVisitor.visitParameter("dropPos", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(239, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "populatedSlots", "Ljava/util/Set;");
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Set", "iterator", "()Ljava/util/Iterator;", true);
+methodVisitor.visitVarInsn(ASTORE, 3);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitFrame(Opcodes.F_APPEND,1, new Object[] {"java/util/Iterator"}, 0, null);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Iterator", "hasNext", "()Z", true);
+Label label2 = new Label();
+methodVisitor.visitJumpInsn(IFEQ, label2);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Iterator", "next", "()Ljava/lang/Object;", true);
+methodVisitor.visitTypeInsn(CHECKCAST, "dev/simulated_team/simulated/multiloader/inventory/ContainerSlot");
+methodVisitor.visitVarInsn(ASTORE, 4);
+Label label3 = new Label();
+methodVisitor.visitLabel(label3);
+methodVisitor.visitLineNumber(240, label3);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitVarInsn(ALOAD, 2);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_2338", "method_10263", "()I", false);
+methodVisitor.visitInsn(I2D);
+methodVisitor.visitVarInsn(ALOAD, 2);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_2338", "method_10264", "()I", false);
+methodVisitor.visitInsn(I2D);
+methodVisitor.visitVarInsn(ALOAD, 2);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_2338", "method_10260", "()I", false);
+methodVisitor.visitInsn(I2D);
+methodVisitor.visitVarInsn(ALOAD, 4);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/ContainerSlot", "getStack", "()Lnet/minecraft/class_1799;", false);
+methodVisitor.visitMethodInsn(INVOKESTATIC, "net/minecraft/class_1264", "method_5449", "(Lnet/minecraft/class_1937;DDDLnet/minecraft/class_1799;)V", false);
+Label label4 = new Label();
+methodVisitor.visitLabel(label4);
+methodVisitor.visitLineNumber(241, label4);
+methodVisitor.visitJumpInsn(GOTO, label1);
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLineNumber(243, label2);
+methodVisitor.visitFrame(Opcodes.F_CHOP,1, null, 0, null);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "method_5448", "()V", false);
+Label label5 = new Label();
+methodVisitor.visitLabel(label5);
+methodVisitor.visitLineNumber(244, label5);
+methodVisitor.visitInsn(RETURN);
+Label label6 = new Label();
+methodVisitor.visitLabel(label6);
+methodVisitor.visitLocalVariable("slot", "Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;", null, label3, label4, 4);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer;", null, label0, label6, 0);
+methodVisitor.visitLocalVariable("level", "Lnet/minecraft/class_1937;", null, label0, label6, 1);
+methodVisitor.visitLocalVariable("dropPos", "Lnet/minecraft/class_2338;", null, label0, label6, 2);
+methodVisitor.visitMaxs(8, 5);
+methodVisitor.visitEnd();
+}
+}
+
+private static void part20(ClassWriter classWriter) {
+FieldVisitor fieldVisitor;
+RecordComponentVisitor recordComponentVisitor;
+MethodVisitor methodVisitor;
+AnnotationVisitor annotationVisitor0;
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "method_5448", "()V", null, null);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(248, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "inventory", "Ljava/util/List;");
+methodVisitor.visitFieldInsn(GETSTATIC, "dev/simulated_team/simulated/multiloader/inventory/ContainerSlot", "EMPTY", "Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;");
+methodVisitor.visitMethodInsn(INVOKESTATIC, "java/util/Collections", "fill", "(Ljava/util/List;Ljava/lang/Object;)V", false);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(249, label1);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "populatedSlots", "Ljava/util/Set;");
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Set", "clear", "()V", true);
+Label label2 = new Label();
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLineNumber(250, label2);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "filteredSlots", "Ljava/util/Map;");
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Map", "clear", "()V", true);
+Label label3 = new Label();
+methodVisitor.visitLabel(label3);
+methodVisitor.visitLineNumber(251, label3);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "method_5431", "()V", false);
+Label label4 = new Label();
+methodVisitor.visitLabel(label4);
+methodVisitor.visitLineNumber(252, label4);
+methodVisitor.visitInsn(RETURN);
+Label label5 = new Label();
+methodVisitor.visitLabel(label5);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer;", null, label0, label5, 0);
+methodVisitor.visitMaxs(2, 1);
+methodVisitor.visitEnd();
+}
+}
+
+private static void part21(ClassWriter classWriter) {
+FieldVisitor fieldVisitor;
+RecordComponentVisitor recordComponentVisitor;
+MethodVisitor methodVisitor;
+AnnotationVisitor annotationVisitor0;
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "onStackItemChange", "(Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;Lnet/minecraft/class_1799;Lnet/minecraft/class_1799;)V", null, null);
+methodVisitor.visitParameter("slot", 0);
+methodVisitor.visitParameter("oldSlotStack", 0);
+methodVisitor.visitParameter("newSlotStack", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(256, label0);
+methodVisitor.visitVarInsn(ALOAD, 2);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_1799", "method_7947", "()I", false);
+methodVisitor.visitVarInsn(ISTORE, 4);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(257, label1);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_1799", "method_7947", "()I", false);
+methodVisitor.visitVarInsn(ISTORE, 5);
+Label label2 = new Label();
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLineNumber(258, label2);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitInsn(DUP);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "storedItemCount", "I");
+methodVisitor.visitVarInsn(ILOAD, 5);
+methodVisitor.visitVarInsn(ILOAD, 4);
+methodVisitor.visitInsn(ISUB);
+methodVisitor.visitInsn(IADD);
+methodVisitor.visitFieldInsn(PUTFIELD, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "storedItemCount", "I");
+Label label3 = new Label();
+methodVisitor.visitLabel(label3);
+methodVisitor.visitLineNumber(259, label3);
+methodVisitor.visitVarInsn(ALOAD, 2);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitMethodInsn(INVOKESTATIC, "net/minecraft/class_1799", "method_7984", "(Lnet/minecraft/class_1799;Lnet/minecraft/class_1799;)Z", false);
+Label label4 = new Label();
+methodVisitor.visitJumpInsn(IFNE, label4);
+Label label5 = new Label();
+methodVisitor.visitLabel(label5);
+methodVisitor.visitLineNumber(260, label5);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_1799", "method_7909", "()Lnet/minecraft/class_1792;", false);
+methodVisitor.visitVarInsn(ASTORE, 6);
+Label label6 = new Label();
+methodVisitor.visitLabel(label6);
+methodVisitor.visitLineNumber(261, label6);
+methodVisitor.visitVarInsn(ALOAD, 2);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_1799", "method_7909", "()Lnet/minecraft/class_1792;", false);
+methodVisitor.visitVarInsn(ASTORE, 7);
+Label label7 = new Label();
+methodVisitor.visitLabel(label7);
+methodVisitor.visitLineNumber(262, label7);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "filteredSlots", "Ljava/util/Map;");
+methodVisitor.visitVarInsn(ALOAD, 6);
+methodVisitor.visitInvokeDynamicInsn("apply", "()Ljava/util/function/Function;", new Handle(Opcodes.H_INVOKESTATIC, "java/lang/invoke/LambdaMetafactory", "metafactory", "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;", false), new Object[]{Type.getType("(Ljava/lang/Object;)Ljava/lang/Object;"), new Handle(Opcodes.H_INVOKESTATIC, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "lambda$onStackItemChange$0", "(Lnet/minecraft/class_1792;)Ljava/util/Set;", false), Type.getType("(Lnet/minecraft/class_1792;)Ljava/util/Set;")});
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Map", "computeIfAbsent", "(Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;", true);
+methodVisitor.visitTypeInsn(CHECKCAST, "java/util/Set");
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Set", "add", "(Ljava/lang/Object;)Z", true);
+methodVisitor.visitInsn(POP);
+Label label8 = new Label();
+methodVisitor.visitLabel(label8);
+methodVisitor.visitLineNumber(263, label8);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "filteredSlots", "Ljava/util/Map;");
+methodVisitor.visitVarInsn(ALOAD, 7);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Map", "containsKey", "(Ljava/lang/Object;)Z", true);
+Label label9 = new Label();
+methodVisitor.visitJumpInsn(IFEQ, label9);
+Label label10 = new Label();
+methodVisitor.visitLabel(label10);
+methodVisitor.visitLineNumber(264, label10);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "filteredSlots", "Ljava/util/Map;");
+methodVisitor.visitVarInsn(ALOAD, 7);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Map", "get", "(Ljava/lang/Object;)Ljava/lang/Object;", true);
+methodVisitor.visitTypeInsn(CHECKCAST, "java/util/Set");
+methodVisitor.visitVarInsn(ASTORE, 8);
+Label label11 = new Label();
+methodVisitor.visitLabel(label11);
+methodVisitor.visitLineNumber(265, label11);
+methodVisitor.visitVarInsn(ALOAD, 8);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Set", "remove", "(Ljava/lang/Object;)Z", true);
+methodVisitor.visitInsn(POP);
+Label label12 = new Label();
+methodVisitor.visitLabel(label12);
+methodVisitor.visitLineNumber(266, label12);
+methodVisitor.visitVarInsn(ALOAD, 8);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Set", "isEmpty", "()Z", true);
+methodVisitor.visitJumpInsn(IFEQ, label9);
+Label label13 = new Label();
+methodVisitor.visitLabel(label13);
+methodVisitor.visitLineNumber(267, label13);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "filteredSlots", "Ljava/util/Map;");
+methodVisitor.visitVarInsn(ALOAD, 7);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Map", "remove", "(Ljava/lang/Object;)Ljava/lang/Object;", true);
+methodVisitor.visitInsn(POP);
+methodVisitor.visitLabel(label9);
+methodVisitor.visitLineNumber(271, label9);
+methodVisitor.visitFrame(Opcodes.F_FULL, 8, new Object[] {"dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "dev/simulated_team/simulated/multiloader/inventory/ContainerSlot", "net/minecraft/class_1799", "net/minecraft/class_1799", Opcodes.INTEGER, Opcodes.INTEGER, "net/minecraft/class_1792", "net/minecraft/class_1792"}, 0, new Object[] {});
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_1799", "method_7960", "()Z", false);
+Label label14 = new Label();
+methodVisitor.visitJumpInsn(IFEQ, label14);
+Label label15 = new Label();
+methodVisitor.visitLabel(label15);
+methodVisitor.visitLineNumber(272, label15);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "populatedSlots", "Ljava/util/Set;");
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Set", "remove", "(Ljava/lang/Object;)Z", true);
+methodVisitor.visitInsn(POP);
+methodVisitor.visitJumpInsn(GOTO, label4);
+methodVisitor.visitLabel(label14);
+methodVisitor.visitLineNumber(273, label14);
+methodVisitor.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
+methodVisitor.visitVarInsn(ALOAD, 2);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_1799", "method_7960", "()Z", false);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_1799", "method_7960", "()Z", false);
+methodVisitor.visitJumpInsn(IF_ICMPEQ, label4);
+Label label16 = new Label();
+methodVisitor.visitLabel(label16);
+methodVisitor.visitLineNumber(274, label16);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "populatedSlots", "Ljava/util/Set;");
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Set", "add", "(Ljava/lang/Object;)Z", true);
+methodVisitor.visitInsn(POP);
+methodVisitor.visitLabel(label4);
+methodVisitor.visitLineNumber(277, label4);
+methodVisitor.visitFrame(Opcodes.F_CHOP,2, null, 0, null);
+methodVisitor.visitInsn(RETURN);
+Label label17 = new Label();
+methodVisitor.visitLabel(label17);
+methodVisitor.visitLocalVariable("oldFilteredSlot", "Ljava/util/Set;", "Ljava/util/Set<Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;>;", label11, label9, 8);
+methodVisitor.visitLocalVariable("newItem", "Lnet/minecraft/class_1792;", null, label6, label4, 6);
+methodVisitor.visitLocalVariable("oldItem", "Lnet/minecraft/class_1792;", null, label7, label4, 7);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer;", null, label0, label17, 0);
+methodVisitor.visitLocalVariable("slot", "Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;", null, label0, label17, 1);
+methodVisitor.visitLocalVariable("oldSlotStack", "Lnet/minecraft/class_1799;", null, label0, label17, 2);
+methodVisitor.visitLocalVariable("newSlotStack", "Lnet/minecraft/class_1799;", null, label0, label17, 3);
+methodVisitor.visitLocalVariable("oldcount", "I", null, label1, label17, 4);
+methodVisitor.visitLocalVariable("newCount", "I", null, label2, label17, 5);
+methodVisitor.visitMaxs(4, 9);
+methodVisitor.visitEnd();
+}
+}
+
+private static void part22(ClassWriter classWriter) {
+FieldVisitor fieldVisitor;
+RecordComponentVisitor recordComponentVisitor;
+MethodVisitor methodVisitor;
+AnnotationVisitor annotationVisitor0;
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "write", "(Lnet/minecraft/class_7225$class_7874;)Lnet/minecraft/class_2487;", null, null);
+methodVisitor.visitParameter("provider", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(281, label0);
+methodVisitor.visitTypeInsn(NEW, "net/minecraft/class_2487");
+methodVisitor.visitInsn(DUP);
+methodVisitor.visitMethodInsn(INVOKESPECIAL, "net/minecraft/class_2487", "<init>", "()V", false);
+methodVisitor.visitVarInsn(ASTORE, 2);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(282, label1);
+methodVisitor.visitVarInsn(ALOAD, 2);
+methodVisitor.visitLdcInsn("Stored Count");
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "storedItemCount", "I");
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_2487", "method_10569", "(Ljava/lang/String;I)V", false);
+Label label2 = new Label();
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLineNumber(283, label2);
+methodVisitor.visitTypeInsn(NEW, "net/minecraft/class_2499");
+methodVisitor.visitInsn(DUP);
+methodVisitor.visitMethodInsn(INVOKESPECIAL, "net/minecraft/class_2499", "<init>", "()V", false);
+methodVisitor.visitVarInsn(ASTORE, 3);
+Label label3 = new Label();
+methodVisitor.visitLabel(label3);
+methodVisitor.visitLineNumber(285, label3);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "inventory", "Ljava/util/List;");
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/List", "iterator", "()Ljava/util/Iterator;", true);
+methodVisitor.visitVarInsn(ASTORE, 4);
+Label label4 = new Label();
+methodVisitor.visitLabel(label4);
+methodVisitor.visitFrame(Opcodes.F_APPEND,3, new Object[] {"net/minecraft/class_2487", "net/minecraft/class_2499", "java/util/Iterator"}, 0, null);
+methodVisitor.visitVarInsn(ALOAD, 4);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Iterator", "hasNext", "()Z", true);
+Label label5 = new Label();
+methodVisitor.visitJumpInsn(IFEQ, label5);
+methodVisitor.visitVarInsn(ALOAD, 4);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Iterator", "next", "()Ljava/lang/Object;", true);
+methodVisitor.visitTypeInsn(CHECKCAST, "dev/simulated_team/simulated/multiloader/inventory/ContainerSlot");
+methodVisitor.visitVarInsn(ASTORE, 5);
+Label label6 = new Label();
+methodVisitor.visitLabel(label6);
+methodVisitor.visitLineNumber(286, label6);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitVarInsn(ALOAD, 5);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/ContainerSlot", "write", "(Lnet/minecraft/class_7225$class_7874;)Lnet/minecraft/class_2487;", false);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_2499", "add", "(Ljava/lang/Object;)Z", false);
+methodVisitor.visitInsn(POP);
+Label label7 = new Label();
+methodVisitor.visitLabel(label7);
+methodVisitor.visitLineNumber(287, label7);
+methodVisitor.visitJumpInsn(GOTO, label4);
+methodVisitor.visitLabel(label5);
+methodVisitor.visitLineNumber(289, label5);
+methodVisitor.visitFrame(Opcodes.F_CHOP,1, null, 0, null);
+methodVisitor.visitVarInsn(ALOAD, 2);
+methodVisitor.visitLdcInsn("Items");
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_2487", "method_10566", "(Ljava/lang/String;Lnet/minecraft/class_2520;)Lnet/minecraft/class_2520;", false);
+methodVisitor.visitInsn(POP);
+Label label8 = new Label();
+methodVisitor.visitLabel(label8);
+methodVisitor.visitLineNumber(290, label8);
+methodVisitor.visitVarInsn(ALOAD, 2);
+methodVisitor.visitInsn(ARETURN);
+Label label9 = new Label();
+methodVisitor.visitLabel(label9);
+methodVisitor.visitLocalVariable("slot", "Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;", null, label6, label7, 5);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer;", null, label0, label9, 0);
+methodVisitor.visitLocalVariable("provider", "Lnet/minecraft/class_7225$class_7874;", null, label0, label9, 1);
+methodVisitor.visitLocalVariable("invCompound", "Lnet/minecraft/class_2487;", null, label1, label9, 2);
+methodVisitor.visitLocalVariable("inv", "Lnet/minecraft/class_2499;", null, label3, label9, 3);
+methodVisitor.visitMaxs(3, 6);
+methodVisitor.visitEnd();
+}
+}
+
+private static void part23(ClassWriter classWriter) {
+FieldVisitor fieldVisitor;
+RecordComponentVisitor recordComponentVisitor;
+MethodVisitor methodVisitor;
+AnnotationVisitor annotationVisitor0;
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "read", "(Lnet/minecraft/class_7225$class_7874;Lnet/minecraft/class_2487;)V", null, null);
+methodVisitor.visitParameter("provider", 0);
+methodVisitor.visitParameter("nbt", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(295, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitVarInsn(ALOAD, 2);
+methodVisitor.visitLdcInsn("Stored Count");
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_2487", "method_10550", "(Ljava/lang/String;)I", false);
+methodVisitor.visitFieldInsn(PUTFIELD, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "storedItemCount", "I");
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(297, label1);
+methodVisitor.visitVarInsn(ALOAD, 2);
+methodVisitor.visitLdcInsn("Items");
+methodVisitor.visitIntInsn(BIPUSH, 10);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_2487", "method_10554", "(Ljava/lang/String;I)Lnet/minecraft/class_2499;", false);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_2499", "iterator", "()Ljava/util/Iterator;", false);
+methodVisitor.visitVarInsn(ASTORE, 3);
+Label label2 = new Label();
+methodVisitor.visitLabel(label2);
+methodVisitor.visitFrame(Opcodes.F_APPEND,1, new Object[] {"java/util/Iterator"}, 0, null);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Iterator", "hasNext", "()Z", true);
+Label label3 = new Label();
+methodVisitor.visitJumpInsn(IFEQ, label3);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Iterator", "next", "()Ljava/lang/Object;", true);
+methodVisitor.visitTypeInsn(CHECKCAST, "net/minecraft/class_2520");
+methodVisitor.visitVarInsn(ASTORE, 4);
+Label label4 = new Label();
+methodVisitor.visitLabel(label4);
+methodVisitor.visitLineNumber(298, label4);
+methodVisitor.visitVarInsn(ALOAD, 4);
+methodVisitor.visitTypeInsn(CHECKCAST, "net/minecraft/class_2487");
+methodVisitor.visitVarInsn(ASTORE, 5);
+Label label5 = new Label();
+methodVisitor.visitLabel(label5);
+methodVisitor.visitLineNumber(299, label5);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "inventory", "Ljava/util/List;");
+methodVisitor.visitVarInsn(ALOAD, 5);
+methodVisitor.visitLdcInsn("index");
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_2487", "method_10550", "(Ljava/lang/String;)I", false);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/List", "get", "(I)Ljava/lang/Object;", true);
+methodVisitor.visitTypeInsn(CHECKCAST, "dev/simulated_team/simulated/multiloader/inventory/ContainerSlot");
+methodVisitor.visitVarInsn(ASTORE, 6);
+Label label6 = new Label();
+methodVisitor.visitLabel(label6);
+methodVisitor.visitLineNumber(300, label6);
+methodVisitor.visitVarInsn(ALOAD, 6);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitVarInsn(ALOAD, 5);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/ContainerSlot", "read", "(Lnet/minecraft/class_7225$class_7874;Lnet/minecraft/class_2487;)V", false);
+Label label7 = new Label();
+methodVisitor.visitLabel(label7);
+methodVisitor.visitLineNumber(301, label7);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "populatedSlots", "Ljava/util/Set;");
+methodVisitor.visitVarInsn(ALOAD, 6);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Set", "add", "(Ljava/lang/Object;)Z", true);
+methodVisitor.visitInsn(POP);
+Label label8 = new Label();
+methodVisitor.visitLabel(label8);
+methodVisitor.visitLineNumber(302, label8);
+methodVisitor.visitJumpInsn(GOTO, label2);
+methodVisitor.visitLabel(label3);
+methodVisitor.visitLineNumber(303, label3);
+methodVisitor.visitFrame(Opcodes.F_CHOP,1, null, 0, null);
+methodVisitor.visitInsn(RETURN);
+Label label9 = new Label();
+methodVisitor.visitLabel(label9);
+methodVisitor.visitLocalVariable("itemTag", "Lnet/minecraft/class_2487;", null, label5, label8, 5);
+methodVisitor.visitLocalVariable("slot", "Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;", null, label6, label8, 6);
+methodVisitor.visitLocalVariable("tag", "Lnet/minecraft/class_2520;", null, label4, label8, 4);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer;", null, label0, label9, 0);
+methodVisitor.visitLocalVariable("provider", "Lnet/minecraft/class_7225$class_7874;", null, label0, label9, 1);
+methodVisitor.visitLocalVariable("nbt", "Lnet/minecraft/class_2487;", null, label0, label9, 2);
+methodVisitor.visitMaxs(3, 7);
+methodVisitor.visitEnd();
+}
+}
+
+private static void part24(ClassWriter classWriter) {
+FieldVisitor fieldVisitor;
+RecordComponentVisitor recordComponentVisitor;
+MethodVisitor methodVisitor;
+AnnotationVisitor annotationVisitor0;
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "populateFields", "(Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;)V", null, null);
+methodVisitor.visitParameter("slot", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(307, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "filteredSlots", "Ljava/util/Map;");
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/ContainerSlot", "getType", "()Lnet/minecraft/class_1792;", false);
+methodVisitor.visitInvokeDynamicInsn("apply", "()Ljava/util/function/Function;", new Handle(Opcodes.H_INVOKESTATIC, "java/lang/invoke/LambdaMetafactory", "metafactory", "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;", false), new Object[]{Type.getType("(Ljava/lang/Object;)Ljava/lang/Object;"), new Handle(Opcodes.H_INVOKESTATIC, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "lambda$populateFields$1", "(Lnet/minecraft/class_1792;)Ljava/util/Set;", false), Type.getType("(Lnet/minecraft/class_1792;)Ljava/util/Set;")});
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Map", "computeIfAbsent", "(Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;", true);
+methodVisitor.visitTypeInsn(CHECKCAST, "java/util/Set");
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Set", "add", "(Ljava/lang/Object;)Z", true);
+methodVisitor.visitInsn(POP);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(308, label1);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/ContainerSlot", "getStack", "()Lnet/minecraft/class_1799;", false);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_1799", "method_7960", "()Z", false);
+Label label2 = new Label();
+methodVisitor.visitJumpInsn(IFNE, label2);
+Label label3 = new Label();
+methodVisitor.visitLabel(label3);
+methodVisitor.visitLineNumber(309, label3);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "populatedSlots", "Ljava/util/Set;");
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Set", "add", "(Ljava/lang/Object;)Z", true);
+methodVisitor.visitInsn(POP);
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLineNumber(311, label2);
+methodVisitor.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
+methodVisitor.visitInsn(RETURN);
+Label label4 = new Label();
+methodVisitor.visitLabel(label4);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer;", null, label0, label4, 0);
+methodVisitor.visitLocalVariable("slot", "Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;", null, label0, label4, 1);
+methodVisitor.visitMaxs(3, 2);
+methodVisitor.visitEnd();
+}
+}
+
+private static void part25(ClassWriter classWriter) {
+FieldVisitor fieldVisitor;
+RecordComponentVisitor recordComponentVisitor;
+MethodVisitor methodVisitor;
+AnnotationVisitor annotationVisitor0;
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "method_5444", "()I", null, null);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(315, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "maxStackSize", "I");
+methodVisitor.visitInsn(IRETURN);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer;", null, label0, label1, 0);
+methodVisitor.visitMaxs(1, 1);
+methodVisitor.visitEnd();
+}
+}
+
+private static void part26(ClassWriter classWriter) {
+FieldVisitor fieldVisitor;
+RecordComponentVisitor recordComponentVisitor;
+MethodVisitor methodVisitor;
+AnnotationVisitor annotationVisitor0;
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "getInventoryAsList", "()Ljava/util/List;", "()Ljava/util/List<Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;>;", null);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(320, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "inventory", "Ljava/util/List;");
+methodVisitor.visitInsn(ARETURN);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer;", null, label0, label1, 0);
+methodVisitor.visitMaxs(1, 1);
+methodVisitor.visitEnd();
+}
+}
+
+private static void part27(ClassWriter classWriter) {
+FieldVisitor fieldVisitor;
+RecordComponentVisitor recordComponentVisitor;
+MethodVisitor methodVisitor;
+AnnotationVisitor annotationVisitor0;
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "getPopulatedSlots", "()Ljava/util/Set;", "()Ljava/util/Set<Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;>;", null);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(325, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "populatedSlots", "Ljava/util/Set;");
+methodVisitor.visitInsn(ARETURN);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer;", null, label0, label1, 0);
+methodVisitor.visitMaxs(1, 1);
+methodVisitor.visitEnd();
+}
+}
+
+private static void part28(ClassWriter classWriter) {
+FieldVisitor fieldVisitor;
+RecordComponentVisitor recordComponentVisitor;
+MethodVisitor methodVisitor;
+AnnotationVisitor annotationVisitor0;
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "getFillLevel", "()F", null, null);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(329, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "method_5439", "()I", false);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "method_5444", "()I", false);
+methodVisitor.visitInsn(IMUL);
+methodVisitor.visitInsn(I2F);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "storedItemCount", "I");
+methodVisitor.visitInsn(I2F);
+methodVisitor.visitInsn(FDIV);
+methodVisitor.visitInsn(FRETURN);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer;", null, label0, label1, 0);
+methodVisitor.visitMaxs(2, 1);
+methodVisitor.visitEnd();
+}
+}
+
+private static void part29(ClassWriter classWriter) {
+FieldVisitor fieldVisitor;
+RecordComponentVisitor recordComponentVisitor;
+MethodVisitor methodVisitor;
+AnnotationVisitor annotationVisitor0;
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "isFull", "()Z", null, null);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(333, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "getFillLevel", "()F", false);
+methodVisitor.visitInsn(FCONST_1);
+methodVisitor.visitInsn(FCMPL);
+Label label1 = new Label();
+methodVisitor.visitJumpInsn(IFNE, label1);
+methodVisitor.visitInsn(ICONST_1);
+Label label2 = new Label();
+methodVisitor.visitJumpInsn(GOTO, label2);
+methodVisitor.visitLabel(label1);
+methodVisitor.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
+methodVisitor.visitInsn(ICONST_0);
+methodVisitor.visitLabel(label2);
+methodVisitor.visitFrame(Opcodes.F_SAME1, 0, null, 1, new Object[] {Opcodes.INTEGER});
+methodVisitor.visitInsn(IRETURN);
+Label label3 = new Label();
+methodVisitor.visitLabel(label3);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer;", null, label0, label3, 0);
+methodVisitor.visitMaxs(2, 1);
+methodVisitor.visitEnd();
+}
+}
+
+private static void part30(ClassWriter classWriter) {
+FieldVisitor fieldVisitor;
+RecordComponentVisitor recordComponentVisitor;
+MethodVisitor methodVisitor;
+AnnotationVisitor annotationVisitor0;
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "getFirst", "()Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;", null, null);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(337, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitInsn(ICONST_0);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "getSlot", "(I)Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;", false);
+methodVisitor.visitInsn(ARETURN);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer;", null, label0, label1, 0);
+methodVisitor.visitMaxs(2, 1);
+methodVisitor.visitEnd();
+}
+}
+
+private static void part31(ClassWriter classWriter) {
+FieldVisitor fieldVisitor;
+RecordComponentVisitor recordComponentVisitor;
+MethodVisitor methodVisitor;
+AnnotationVisitor annotationVisitor0;
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "getLast", "()Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;", null, null);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(341, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "method_5439", "()I", false);
+methodVisitor.visitInsn(ICONST_1);
+methodVisitor.visitInsn(ISUB);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer", "getSlot", "(I)Ldev/simulated_team/simulated/multiloader/inventory/ContainerSlot;", false);
+methodVisitor.visitInsn(ARETURN);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/multiloader/inventory/MultiSlotContainer;", null, label0, label1, 0);
+methodVisitor.visitMaxs(3, 1);
+methodVisitor.visitEnd();
+}
+}
+
+private static void part32(ClassWriter classWriter) {
+FieldVisitor fieldVisitor;
+RecordComponentVisitor recordComponentVisitor;
+MethodVisitor methodVisitor;
+AnnotationVisitor annotationVisitor0;
+{
+methodVisitor = classWriter.visitMethod(ACC_PRIVATE | ACC_STATIC | ACC_SYNTHETIC, "lambda$populateFields$1", "(Lnet/minecraft/class_1792;)Ljava/util/Set;", null, null);
+methodVisitor.visitParameter("$", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(307, label0);
+methodVisitor.visitTypeInsn(NEW, "java/util/HashSet");
+methodVisitor.visitInsn(DUP);
+methodVisitor.visitMethodInsn(INVOKESPECIAL, "java/util/HashSet", "<init>", "()V", false);
+methodVisitor.visitInsn(ARETURN);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLocalVariable("$", "Lnet/minecraft/class_1792;", null, label0, label1, 0);
+methodVisitor.visitMaxs(2, 1);
+methodVisitor.visitEnd();
+}
+}
+
+private static void part33(ClassWriter classWriter) {
+FieldVisitor fieldVisitor;
+RecordComponentVisitor recordComponentVisitor;
+MethodVisitor methodVisitor;
+AnnotationVisitor annotationVisitor0;
+{
+methodVisitor = classWriter.visitMethod(ACC_PRIVATE | ACC_STATIC | ACC_SYNTHETIC, "lambda$onStackItemChange$0", "(Lnet/minecraft/class_1792;)Ljava/util/Set;", null, null);
+methodVisitor.visitParameter("$", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(262, label0);
+methodVisitor.visitTypeInsn(NEW, "java/util/HashSet");
+methodVisitor.visitInsn(DUP);
+methodVisitor.visitMethodInsn(INVOKESPECIAL, "java/util/HashSet", "<init>", "()V", false);
+methodVisitor.visitInsn(ARETURN);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLocalVariable("$", "Lnet/minecraft/class_1792;", null, label0, label1, 0);
+methodVisitor.visitMaxs(2, 1);
+methodVisitor.visitEnd();
+}
+}
+}

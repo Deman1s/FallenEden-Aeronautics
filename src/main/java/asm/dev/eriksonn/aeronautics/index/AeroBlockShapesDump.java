@@ -1,0 +1,433 @@
+package asm.dev.eriksonn.aeronautics.index;
+import org.objectweb.asm.AnnotationVisitor;
+import org.objectweb.asm.Attribute;
+import org.objectweb.asm.ClassReader;
+import org.objectweb.asm.ClassWriter;
+import org.objectweb.asm.ConstantDynamic;
+import org.objectweb.asm.FieldVisitor;
+import org.objectweb.asm.Handle;
+import org.objectweb.asm.Label;
+import org.objectweb.asm.MethodVisitor;
+import org.objectweb.asm.Opcodes;
+import org.objectweb.asm.RecordComponentVisitor;
+import org.objectweb.asm.Type;
+import org.objectweb.asm.TypePath;
+public class AeroBlockShapesDump implements Opcodes {
+
+public static byte[] dump () throws Exception {
+
+ClassWriter classWriter = new ClassWriter(0);
+FieldVisitor fieldVisitor;
+RecordComponentVisitor recordComponentVisitor;
+MethodVisitor methodVisitor;
+AnnotationVisitor annotationVisitor0;
+
+classWriter.visit(V21, ACC_PUBLIC | ACC_SUPER, "dev/eriksonn/aeronautics/index/AeroBlockShapes", null, "java/lang/Object", null);
+
+classWriter.visitSource("AeroBlockShapes.java", null);
+
+classWriter.visitNestMember("dev/eriksonn/aeronautics/index/AeroBlockShapes$Builder");
+
+classWriter.visitInnerClass("dev/eriksonn/aeronautics/index/AeroBlockShapes$Builder", "dev/eriksonn/aeronautics/index/AeroBlockShapes", "Builder", ACC_PUBLIC | ACC_STATIC);
+
+{
+fieldVisitor = classWriter.visitField(ACC_PUBLIC | ACC_FINAL | ACC_STATIC, "STEAM_VENT", "Lnet/createmod/catnip/math/VoxelShaper;", null, null);
+fieldVisitor.visitEnd();
+}
+{
+fieldVisitor = classWriter.visitField(ACC_PUBLIC | ACC_FINAL | ACC_STATIC, "PROPELLER_BEARING", "Lnet/createmod/catnip/math/VoxelShaper;", null, null);
+fieldVisitor.visitEnd();
+}
+{
+fieldVisitor = classWriter.visitField(ACC_PUBLIC | ACC_FINAL | ACC_STATIC, "PROPELLER", "Lnet/createmod/catnip/math/VoxelShaper;", null, null);
+fieldVisitor.visitEnd();
+}
+{
+fieldVisitor = classWriter.visitField(ACC_PUBLIC | ACC_FINAL | ACC_STATIC, "SMART_PROPELLER", "Lnet/createmod/catnip/math/VoxelShaper;", null, null);
+fieldVisitor.visitEnd();
+}
+{
+fieldVisitor = classWriter.visitField(ACC_PUBLIC | ACC_FINAL | ACC_STATIC, "SMART_PROPELLER_CEILING", "Lnet/createmod/catnip/math/VoxelShaper;", null, null);
+fieldVisitor.visitEnd();
+}
+{
+fieldVisitor = classWriter.visitField(ACC_PUBLIC | ACC_FINAL | ACC_STATIC, "HOT_AIR_BURNER", "Lnet/minecraft/class_265;", null, null);
+fieldVisitor.visitEnd();
+}
+{
+fieldVisitor = classWriter.visitField(ACC_PUBLIC | ACC_FINAL | ACC_STATIC, "HOT_AIR_BURNER_PLAYER_COLLISION", "Lnet/minecraft/class_265;", null, null);
+fieldVisitor.visitEnd();
+}
+{
+fieldVisitor = classWriter.visitField(ACC_PUBLIC | ACC_FINAL | ACC_STATIC, "HOT_AIR_BURNER_SMOKE_CLIP", "Lnet/minecraft/class_265;", null, null);
+fieldVisitor.visitEnd();
+}
+{
+fieldVisitor = classWriter.visitField(ACC_PUBLIC | ACC_FINAL | ACC_STATIC, "MOUNTED_POTATO_CANNON", "Lnet/minecraft/class_265;", null, null);
+fieldVisitor.visitEnd();
+}
+{
+fieldVisitor = classWriter.visitField(ACC_PUBLIC | ACC_FINAL | ACC_STATIC, "MOUNTED_POTATO_CANNON_BLOCKED", "Lnet/minecraft/class_265;", null, null);
+fieldVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "<init>", "()V", null, null);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(12, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKESPECIAL, "java/lang/Object", "<init>", "()V", false);
+methodVisitor.visitInsn(RETURN);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLocalVariable("this", "Ldev/eriksonn/aeronautics/index/AeroBlockShapes;", null, label0, label1, 0);
+methodVisitor.visitMaxs(1, 1);
+methodVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PRIVATE | ACC_STATIC, "shape", "(Lnet/minecraft/class_265;)Ldev/eriksonn/aeronautics/index/AeroBlockShapes$Builder;", null, null);
+methodVisitor.visitParameter("shape", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(36, label0);
+methodVisitor.visitTypeInsn(NEW, "dev/eriksonn/aeronautics/index/AeroBlockShapes$Builder");
+methodVisitor.visitInsn(DUP);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKESPECIAL, "dev/eriksonn/aeronautics/index/AeroBlockShapes$Builder", "<init>", "(Lnet/minecraft/class_265;)V", false);
+methodVisitor.visitInsn(ARETURN);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLocalVariable("shape", "Lnet/minecraft/class_265;", null, label0, label1, 0);
+methodVisitor.visitMaxs(3, 1);
+methodVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PRIVATE | ACC_STATIC, "shape", "(DDDDDD)Ldev/eriksonn/aeronautics/index/AeroBlockShapes$Builder;", null, null);
+methodVisitor.visitParameter("x1", 0);
+methodVisitor.visitParameter("y1", 0);
+methodVisitor.visitParameter("z1", 0);
+methodVisitor.visitParameter("x2", 0);
+methodVisitor.visitParameter("y2", 0);
+methodVisitor.visitParameter("z2", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(40, label0);
+methodVisitor.visitVarInsn(DLOAD, 0);
+methodVisitor.visitVarInsn(DLOAD, 2);
+methodVisitor.visitVarInsn(DLOAD, 4);
+methodVisitor.visitVarInsn(DLOAD, 6);
+methodVisitor.visitVarInsn(DLOAD, 8);
+methodVisitor.visitVarInsn(DLOAD, 10);
+methodVisitor.visitMethodInsn(INVOKESTATIC, "dev/eriksonn/aeronautics/index/AeroBlockShapes", "cuboid", "(DDDDDD)Lnet/minecraft/class_265;", false);
+methodVisitor.visitMethodInsn(INVOKESTATIC, "dev/eriksonn/aeronautics/index/AeroBlockShapes", "shape", "(Lnet/minecraft/class_265;)Ldev/eriksonn/aeronautics/index/AeroBlockShapes$Builder;", false);
+methodVisitor.visitInsn(ARETURN);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLocalVariable("x1", "D", null, label0, label1, 0);
+methodVisitor.visitLocalVariable("y1", "D", null, label0, label1, 2);
+methodVisitor.visitLocalVariable("z1", "D", null, label0, label1, 4);
+methodVisitor.visitLocalVariable("x2", "D", null, label0, label1, 6);
+methodVisitor.visitLocalVariable("y2", "D", null, label0, label1, 8);
+methodVisitor.visitLocalVariable("z2", "D", null, label0, label1, 10);
+methodVisitor.visitMaxs(12, 12);
+methodVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PRIVATE | ACC_STATIC, "cuboid", "(DDDDDD)Lnet/minecraft/class_265;", null, null);
+methodVisitor.visitParameter("x1", 0);
+methodVisitor.visitParameter("y1", 0);
+methodVisitor.visitParameter("z1", 0);
+methodVisitor.visitParameter("x2", 0);
+methodVisitor.visitParameter("y2", 0);
+methodVisitor.visitParameter("z2", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(44, label0);
+methodVisitor.visitVarInsn(DLOAD, 0);
+methodVisitor.visitVarInsn(DLOAD, 2);
+methodVisitor.visitVarInsn(DLOAD, 4);
+methodVisitor.visitVarInsn(DLOAD, 6);
+methodVisitor.visitVarInsn(DLOAD, 8);
+methodVisitor.visitVarInsn(DLOAD, 10);
+methodVisitor.visitMethodInsn(INVOKESTATIC, "net/minecraft/class_2248", "method_9541", "(DDDDDD)Lnet/minecraft/class_265;", false);
+methodVisitor.visitInsn(ARETURN);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLocalVariable("x1", "D", null, label0, label1, 0);
+methodVisitor.visitLocalVariable("y1", "D", null, label0, label1, 2);
+methodVisitor.visitLocalVariable("z1", "D", null, label0, label1, 4);
+methodVisitor.visitLocalVariable("x2", "D", null, label0, label1, 6);
+methodVisitor.visitLocalVariable("y2", "D", null, label0, label1, 8);
+methodVisitor.visitLocalVariable("z2", "D", null, label0, label1, 10);
+methodVisitor.visitMaxs(12, 12);
+methodVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_STATIC, "<clinit>", "()V", null, null);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(13, label0);
+methodVisitor.visitInsn(DCONST_1);
+methodVisitor.visitInsn(DCONST_0);
+methodVisitor.visitInsn(DCONST_1);
+methodVisitor.visitLdcInsn(Double.valueOf("15.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("3.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("15.0"));
+methodVisitor.visitMethodInsn(INVOKESTATIC, "dev/eriksonn/aeronautics/index/AeroBlockShapes", "shape", "(DDDDDD)Ldev/eriksonn/aeronautics/index/AeroBlockShapes$Builder;", false);
+methodVisitor.visitLdcInsn(Double.valueOf("3.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("2.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("3.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("13.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("16.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("13.0"));
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/eriksonn/aeronautics/index/AeroBlockShapes$Builder", "add", "(DDDDDD)Ldev/eriksonn/aeronautics/index/AeroBlockShapes$Builder;", false);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/eriksonn/aeronautics/index/AeroBlockShapes$Builder", "forAxis", "()Lnet/createmod/catnip/math/VoxelShaper;", false);
+methodVisitor.visitFieldInsn(PUTSTATIC, "dev/eriksonn/aeronautics/index/AeroBlockShapes", "STEAM_VENT", "Lnet/createmod/catnip/math/VoxelShaper;");
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(14, label1);
+methodVisitor.visitInsn(DCONST_0);
+methodVisitor.visitInsn(DCONST_0);
+methodVisitor.visitInsn(DCONST_0);
+methodVisitor.visitLdcInsn(Double.valueOf("16.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("16.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("16.0"));
+methodVisitor.visitMethodInsn(INVOKESTATIC, "dev/eriksonn/aeronautics/index/AeroBlockShapes", "shape", "(DDDDDD)Ldev/eriksonn/aeronautics/index/AeroBlockShapes$Builder;", false);
+methodVisitor.visitInsn(DCONST_0);
+methodVisitor.visitInsn(DCONST_0);
+methodVisitor.visitInsn(DCONST_0);
+methodVisitor.visitLdcInsn(Double.valueOf("5.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("12.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("5.0"));
+Label label2 = new Label();
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLineNumber(15, label2);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/eriksonn/aeronautics/index/AeroBlockShapes$Builder", "erase", "(DDDDDD)Ldev/eriksonn/aeronautics/index/AeroBlockShapes$Builder;", false);
+methodVisitor.visitLdcInsn(Double.valueOf("11.0"));
+methodVisitor.visitInsn(DCONST_0);
+methodVisitor.visitInsn(DCONST_0);
+methodVisitor.visitLdcInsn(Double.valueOf("16.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("12.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("5.0"));
+Label label3 = new Label();
+methodVisitor.visitLabel(label3);
+methodVisitor.visitLineNumber(16, label3);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/eriksonn/aeronautics/index/AeroBlockShapes$Builder", "erase", "(DDDDDD)Ldev/eriksonn/aeronautics/index/AeroBlockShapes$Builder;", false);
+methodVisitor.visitInsn(DCONST_0);
+methodVisitor.visitInsn(DCONST_0);
+methodVisitor.visitLdcInsn(Double.valueOf("11.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("5.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("12.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("16.0"));
+Label label4 = new Label();
+methodVisitor.visitLabel(label4);
+methodVisitor.visitLineNumber(17, label4);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/eriksonn/aeronautics/index/AeroBlockShapes$Builder", "erase", "(DDDDDD)Ldev/eriksonn/aeronautics/index/AeroBlockShapes$Builder;", false);
+methodVisitor.visitLdcInsn(Double.valueOf("11.0"));
+methodVisitor.visitInsn(DCONST_0);
+methodVisitor.visitLdcInsn(Double.valueOf("11.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("16.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("12.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("16.0"));
+Label label5 = new Label();
+methodVisitor.visitLabel(label5);
+methodVisitor.visitLineNumber(18, label5);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/eriksonn/aeronautics/index/AeroBlockShapes$Builder", "erase", "(DDDDDD)Ldev/eriksonn/aeronautics/index/AeroBlockShapes$Builder;", false);
+Label label6 = new Label();
+methodVisitor.visitLabel(label6);
+methodVisitor.visitLineNumber(19, label6);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/eriksonn/aeronautics/index/AeroBlockShapes$Builder", "forDirectional", "()Lnet/createmod/catnip/math/VoxelShaper;", false);
+methodVisitor.visitFieldInsn(PUTSTATIC, "dev/eriksonn/aeronautics/index/AeroBlockShapes", "PROPELLER_BEARING", "Lnet/createmod/catnip/math/VoxelShaper;");
+Label label7 = new Label();
+methodVisitor.visitLabel(label7);
+methodVisitor.visitLineNumber(20, label7);
+methodVisitor.visitInsn(DCONST_0);
+methodVisitor.visitInsn(DCONST_0);
+methodVisitor.visitInsn(DCONST_0);
+methodVisitor.visitLdcInsn(Double.valueOf("16.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("6.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("16.0"));
+methodVisitor.visitMethodInsn(INVOKESTATIC, "dev/eriksonn/aeronautics/index/AeroBlockShapes", "shape", "(DDDDDD)Ldev/eriksonn/aeronautics/index/AeroBlockShapes$Builder;", false);
+methodVisitor.visitLdcInsn(Double.valueOf("4.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("5.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("4.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("12.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("12.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("12.0"));
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/eriksonn/aeronautics/index/AeroBlockShapes$Builder", "add", "(DDDDDD)Ldev/eriksonn/aeronautics/index/AeroBlockShapes$Builder;", false);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/eriksonn/aeronautics/index/AeroBlockShapes$Builder", "forDirectional", "()Lnet/createmod/catnip/math/VoxelShaper;", false);
+methodVisitor.visitFieldInsn(PUTSTATIC, "dev/eriksonn/aeronautics/index/AeroBlockShapes", "PROPELLER", "Lnet/createmod/catnip/math/VoxelShaper;");
+Label label8 = new Label();
+methodVisitor.visitLabel(label8);
+methodVisitor.visitLineNumber(21, label8);
+methodVisitor.visitInsn(DCONST_0);
+methodVisitor.visitInsn(DCONST_0);
+methodVisitor.visitInsn(DCONST_0);
+methodVisitor.visitLdcInsn(Double.valueOf("16.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("4.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("16.0"));
+methodVisitor.visitMethodInsn(INVOKESTATIC, "dev/eriksonn/aeronautics/index/AeroBlockShapes", "shape", "(DDDDDD)Ldev/eriksonn/aeronautics/index/AeroBlockShapes$Builder;", false);
+methodVisitor.visitLdcInsn(Double.valueOf("2.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("4.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("2.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("14.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("10.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("14.0"));
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/eriksonn/aeronautics/index/AeroBlockShapes$Builder", "add", "(DDDDDD)Ldev/eriksonn/aeronautics/index/AeroBlockShapes$Builder;", false);
+methodVisitor.visitFieldInsn(GETSTATIC, "net/minecraft/class_2350", "field_11043", "Lnet/minecraft/class_2350;");
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/eriksonn/aeronautics/index/AeroBlockShapes$Builder", "forHorizontal", "(Lnet/minecraft/class_2350;)Lnet/createmod/catnip/math/VoxelShaper;", false);
+methodVisitor.visitFieldInsn(PUTSTATIC, "dev/eriksonn/aeronautics/index/AeroBlockShapes", "SMART_PROPELLER", "Lnet/createmod/catnip/math/VoxelShaper;");
+Label label9 = new Label();
+methodVisitor.visitLabel(label9);
+methodVisitor.visitLineNumber(22, label9);
+methodVisitor.visitInsn(DCONST_0);
+methodVisitor.visitLdcInsn(Double.valueOf("12.0"));
+methodVisitor.visitInsn(DCONST_0);
+methodVisitor.visitLdcInsn(Double.valueOf("16.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("16.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("16.0"));
+methodVisitor.visitMethodInsn(INVOKESTATIC, "dev/eriksonn/aeronautics/index/AeroBlockShapes", "shape", "(DDDDDD)Ldev/eriksonn/aeronautics/index/AeroBlockShapes$Builder;", false);
+methodVisitor.visitLdcInsn(Double.valueOf("2.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("6.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("2.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("14.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("12.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("14.0"));
+Label label10 = new Label();
+methodVisitor.visitLabel(label10);
+methodVisitor.visitLineNumber(23, label10);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/eriksonn/aeronautics/index/AeroBlockShapes$Builder", "add", "(DDDDDD)Ldev/eriksonn/aeronautics/index/AeroBlockShapes$Builder;", false);
+methodVisitor.visitFieldInsn(GETSTATIC, "net/minecraft/class_2350", "field_11043", "Lnet/minecraft/class_2350;");
+Label label11 = new Label();
+methodVisitor.visitLabel(label11);
+methodVisitor.visitLineNumber(24, label11);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/eriksonn/aeronautics/index/AeroBlockShapes$Builder", "forHorizontal", "(Lnet/minecraft/class_2350;)Lnet/createmod/catnip/math/VoxelShaper;", false);
+methodVisitor.visitFieldInsn(PUTSTATIC, "dev/eriksonn/aeronautics/index/AeroBlockShapes", "SMART_PROPELLER_CEILING", "Lnet/createmod/catnip/math/VoxelShaper;");
+Label label12 = new Label();
+methodVisitor.visitLabel(label12);
+methodVisitor.visitLineNumber(25, label12);
+methodVisitor.visitInsn(DCONST_0);
+methodVisitor.visitInsn(DCONST_0);
+methodVisitor.visitInsn(DCONST_0);
+methodVisitor.visitLdcInsn(Double.valueOf("16.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("8.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("16.0"));
+methodVisitor.visitMethodInsn(INVOKESTATIC, "dev/eriksonn/aeronautics/index/AeroBlockShapes", "shape", "(DDDDDD)Ldev/eriksonn/aeronautics/index/AeroBlockShapes$Builder;", false);
+methodVisitor.visitLdcInsn(Double.valueOf("3.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("8.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("3.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("13.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("16.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("13.0"));
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/eriksonn/aeronautics/index/AeroBlockShapes$Builder", "add", "(DDDDDD)Ldev/eriksonn/aeronautics/index/AeroBlockShapes$Builder;", false);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/eriksonn/aeronautics/index/AeroBlockShapes$Builder", "build", "()Lnet/minecraft/class_265;", false);
+methodVisitor.visitFieldInsn(PUTSTATIC, "dev/eriksonn/aeronautics/index/AeroBlockShapes", "HOT_AIR_BURNER", "Lnet/minecraft/class_265;");
+Label label13 = new Label();
+methodVisitor.visitLabel(label13);
+methodVisitor.visitLineNumber(26, label13);
+methodVisitor.visitInsn(DCONST_0);
+methodVisitor.visitInsn(DCONST_0);
+methodVisitor.visitInsn(DCONST_0);
+methodVisitor.visitLdcInsn(Double.valueOf("16.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("8.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("16.0"));
+methodVisitor.visitMethodInsn(INVOKESTATIC, "dev/eriksonn/aeronautics/index/AeroBlockShapes", "shape", "(DDDDDD)Ldev/eriksonn/aeronautics/index/AeroBlockShapes$Builder;", false);
+methodVisitor.visitLdcInsn(Double.valueOf("3.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("8.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("3.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("13.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("15.99"));
+methodVisitor.visitLdcInsn(Double.valueOf("13.0"));
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/eriksonn/aeronautics/index/AeroBlockShapes$Builder", "add", "(DDDDDD)Ldev/eriksonn/aeronautics/index/AeroBlockShapes$Builder;", false);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/eriksonn/aeronautics/index/AeroBlockShapes$Builder", "build", "()Lnet/minecraft/class_265;", false);
+methodVisitor.visitFieldInsn(PUTSTATIC, "dev/eriksonn/aeronautics/index/AeroBlockShapes", "HOT_AIR_BURNER_PLAYER_COLLISION", "Lnet/minecraft/class_265;");
+Label label14 = new Label();
+methodVisitor.visitLabel(label14);
+methodVisitor.visitLineNumber(27, label14);
+methodVisitor.visitInsn(DCONST_0);
+methodVisitor.visitInsn(DCONST_0);
+methodVisitor.visitInsn(DCONST_0);
+methodVisitor.visitLdcInsn(Double.valueOf("16.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("7.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("16.0"));
+methodVisitor.visitMethodInsn(INVOKESTATIC, "dev/eriksonn/aeronautics/index/AeroBlockShapes", "shape", "(DDDDDD)Ldev/eriksonn/aeronautics/index/AeroBlockShapes$Builder;", false);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/eriksonn/aeronautics/index/AeroBlockShapes$Builder", "build", "()Lnet/minecraft/class_265;", false);
+methodVisitor.visitFieldInsn(PUTSTATIC, "dev/eriksonn/aeronautics/index/AeroBlockShapes", "HOT_AIR_BURNER_SMOKE_CLIP", "Lnet/minecraft/class_265;");
+Label label15 = new Label();
+methodVisitor.visitLabel(label15);
+methodVisitor.visitLineNumber(28, label15);
+methodVisitor.visitInsn(DCONST_0);
+methodVisitor.visitInsn(DCONST_0);
+methodVisitor.visitInsn(DCONST_0);
+methodVisitor.visitLdcInsn(Double.valueOf("16.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("8.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("16.0"));
+methodVisitor.visitMethodInsn(INVOKESTATIC, "dev/eriksonn/aeronautics/index/AeroBlockShapes", "shape", "(DDDDDD)Ldev/eriksonn/aeronautics/index/AeroBlockShapes$Builder;", false);
+methodVisitor.visitInsn(DCONST_1);
+methodVisitor.visitLdcInsn(Double.valueOf("8.0"));
+methodVisitor.visitInsn(DCONST_1);
+methodVisitor.visitLdcInsn(Double.valueOf("15.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("12.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("15.0"));
+Label label16 = new Label();
+methodVisitor.visitLabel(label16);
+methodVisitor.visitLineNumber(29, label16);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/eriksonn/aeronautics/index/AeroBlockShapes$Builder", "add", "(DDDDDD)Ldev/eriksonn/aeronautics/index/AeroBlockShapes$Builder;", false);
+methodVisitor.visitLdcInsn(Double.valueOf("4.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("12.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("4.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("12.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("28.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("12.0"));
+Label label17 = new Label();
+methodVisitor.visitLabel(label17);
+methodVisitor.visitLineNumber(30, label17);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/eriksonn/aeronautics/index/AeroBlockShapes$Builder", "add", "(DDDDDD)Ldev/eriksonn/aeronautics/index/AeroBlockShapes$Builder;", false);
+methodVisitor.visitLdcInsn(Double.valueOf("5.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("18.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("5.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("11.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("28.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("11.0"));
+Label label18 = new Label();
+methodVisitor.visitLabel(label18);
+methodVisitor.visitLineNumber(31, label18);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/eriksonn/aeronautics/index/AeroBlockShapes$Builder", "erase", "(DDDDDD)Ldev/eriksonn/aeronautics/index/AeroBlockShapes$Builder;", false);
+Label label19 = new Label();
+methodVisitor.visitLabel(label19);
+methodVisitor.visitLineNumber(32, label19);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/eriksonn/aeronautics/index/AeroBlockShapes$Builder", "build", "()Lnet/minecraft/class_265;", false);
+methodVisitor.visitFieldInsn(PUTSTATIC, "dev/eriksonn/aeronautics/index/AeroBlockShapes", "MOUNTED_POTATO_CANNON", "Lnet/minecraft/class_265;");
+Label label20 = new Label();
+methodVisitor.visitLabel(label20);
+methodVisitor.visitLineNumber(33, label20);
+methodVisitor.visitInsn(DCONST_0);
+methodVisitor.visitInsn(DCONST_0);
+methodVisitor.visitInsn(DCONST_0);
+methodVisitor.visitLdcInsn(Double.valueOf("16.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("8.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("16.0"));
+methodVisitor.visitMethodInsn(INVOKESTATIC, "dev/eriksonn/aeronautics/index/AeroBlockShapes", "shape", "(DDDDDD)Ldev/eriksonn/aeronautics/index/AeroBlockShapes$Builder;", false);
+methodVisitor.visitInsn(DCONST_1);
+methodVisitor.visitLdcInsn(Double.valueOf("8.0"));
+methodVisitor.visitInsn(DCONST_1);
+methodVisitor.visitLdcInsn(Double.valueOf("15.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("12.0"));
+methodVisitor.visitLdcInsn(Double.valueOf("15.0"));
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/eriksonn/aeronautics/index/AeroBlockShapes$Builder", "add", "(DDDDDD)Ldev/eriksonn/aeronautics/index/AeroBlockShapes$Builder;", false);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/eriksonn/aeronautics/index/AeroBlockShapes$Builder", "build", "()Lnet/minecraft/class_265;", false);
+methodVisitor.visitFieldInsn(PUTSTATIC, "dev/eriksonn/aeronautics/index/AeroBlockShapes", "MOUNTED_POTATO_CANNON_BLOCKED", "Lnet/minecraft/class_265;");
+methodVisitor.visitInsn(RETURN);
+methodVisitor.visitMaxs(13, 0);
+methodVisitor.visitEnd();
+}
+classWriter.visitEnd();
+
+return classWriter.toByteArray();
+}
+}

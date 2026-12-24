@@ -1,0 +1,34 @@
+{
+  "type": "create:mixing",
+  "heatRequirement": "heated",
+  "ingredients": [
+    {
+      "item": "aeronautics:end_stone_powder"
+    },
+    {
+      "item": "aeronautics:end_stone_powder"
+    },
+    {
+      "item": "aeronautics:end_stone_powder"
+    },
+    {
+      "item": "aeronautics:end_stone_powder"
+    },
+    {
+      "item": "create:zinc_nugget"
+    },
+    {
+      "item": "create:zinc_nugget"
+    },
+    {
+      "amount": 40500,
+      "fluidTag": "c:water"
+    }
+  ],
+  "results": [
+    {
+      "amount": 40500,
+      "fluid": "aeronautics:levitite_blend"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+accessWidener	v2	intermediary
+accessible	class	net/minecraft/class_1761$class_7705
+accessible	field	net/minecraft/class_3218	field_26935	Lnet/minecraft/class_5579;
+accessible	field	net/minecraft/class_5579	field_27265	Lnet/minecraft/class_5573;
+accessible	class	net/minecraft/class_1921$class_4688
+accessible	class	net/minecraft/class_4668$class_4683
+accessible	field	net/minecraft/class_4668	field_21370	Lnet/minecraft/class_4668$class_4685;
+accessible	field	net/minecraft/class_4668	field_21349	Lnet/minecraft/class_4668$class_4686;
+accessible	field	net/minecraft/class_4668	field_21345	Lnet/minecraft/class_4668$class_4671;
+accessible	method	net/minecraft/class_1921	method_24049	(Ljava/lang/String;Lnet/minecraft/class_293;Lnet/minecraft/class_293$class_5596;IZZLnet/minecraft/class_1921$class_4688;)Lnet/minecraft/class_1921$class_4687;
+accessible	field	net/minecraft/class_4668	field_21383	Lnet/minecraft/class_4668$class_4676;
+accessible	field	net/minecraft/class_4668	field_21376	Lnet/minecraft/class_4668$class_4683;
+accessible	field	net/minecraft/class_4668	field_29445	Lnet/minecraft/class_4668$class_5942;
+accessible	method	net/minecraft/class_1676	<init>	(Lnet/minecraft/class_1299;Lnet/minecraft/class_1937;)V
+accessible	field	net/minecraft/class_1676	field_22478	Ljava/util/UUID;
+accessible	field	net/minecraft/class_1735	field_7873	I
+accessible	field	net/minecraft/class_1735	field_7872	I
+accessible	field	net/minecraft/class_1703	field_7764	Lnet/minecraft/class_2371;
+accessible	field	net/minecraft/class_1703	field_29206	Lnet/minecraft/class_2371;
+accessible	class	net/minecraft/class_702$class_4091
+accessible	class	net/minecraft/class_7764$class_7765
+accessible	field	net/minecraft/class_4668	field_21363	Ljava/lang/String;
+accessible	method	net/minecraft/class_1530	method_6895	()V
+extendable	method	net/minecraft/class_1530	method_6895	()V
+accessible	method	net/minecraft/class_761	method_22977	(Lnet/minecraft/class_1297;DDDFLnet/minecraft/class_4587;Lnet/minecraft/class_4597;)V
+accessible	field	net/minecraft/class_3244	field_14138	I
+accessible	field	net/minecraft/class_3244	field_14137	I
+accessible	method	net/minecraft/class_757	method_3196	(Lnet/minecraft/class_4184;FZ)D
+accessible	field	net/minecraft/class_4184	field_18721	F
+accessible	field	net/minecraft/class_4184	field_18722	F
+accessible	field	net/minecraft/class_1297	field_26996	Lnet/minecraft/class_5569;
+accessible method net/minecraft/class_4003 method_18141 (Lnet/minecraft/class_1058;)V

@@ -1,0 +1,152 @@
+package asm.dev.simulated_team.simulated.content.blocks.directional_gearshift;
+import org.objectweb.asm.AnnotationVisitor;
+import org.objectweb.asm.Attribute;
+import org.objectweb.asm.ClassReader;
+import org.objectweb.asm.ClassWriter;
+import org.objectweb.asm.ConstantDynamic;
+import org.objectweb.asm.FieldVisitor;
+import org.objectweb.asm.Handle;
+import org.objectweb.asm.Label;
+import org.objectweb.asm.MethodVisitor;
+import org.objectweb.asm.Opcodes;
+import org.objectweb.asm.RecordComponentVisitor;
+import org.objectweb.asm.Type;
+import org.objectweb.asm.TypePath;
+public class DirectionalGearshiftBlockEntityDump implements Opcodes {
+
+public static byte[] dump () throws Exception {
+
+ClassWriter classWriter = new ClassWriter(0);
+FieldVisitor fieldVisitor;
+RecordComponentVisitor recordComponentVisitor;
+MethodVisitor methodVisitor;
+AnnotationVisitor annotationVisitor0;
+
+classWriter.visit(V21, ACC_PUBLIC | ACC_SUPER, "dev/simulated_team/simulated/content/blocks/directional_gearshift/DirectionalGearshiftBlockEntity", null, "com/simibubi/create/content/kinetics/transmission/SplitShaftBlockEntity", null);
+
+classWriter.visitSource("DirectionalGearshiftBlockEntity.java", null);
+
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "<init>", "(Lnet/minecraft/class_2591;Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;)V", "(Lnet/minecraft/class_2591<*>;Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;)V", null);
+methodVisitor.visitParameter("type", 0);
+methodVisitor.visitParameter("pos", 0);
+methodVisitor.visitParameter("state", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(11, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitVarInsn(ALOAD, 2);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitMethodInsn(INVOKESPECIAL, "com/simibubi/create/content/kinetics/transmission/SplitShaftBlockEntity", "<init>", "(Lnet/minecraft/class_2591;Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;)V", false);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(12, label1);
+methodVisitor.visitInsn(RETURN);
+Label label2 = new Label();
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/content/blocks/directional_gearshift/DirectionalGearshiftBlockEntity;", null, label0, label2, 0);
+methodVisitor.visitLocalVariable("type", "Lnet/minecraft/class_2591;", "Lnet/minecraft/class_2591<*>;", label0, label2, 1);
+methodVisitor.visitLocalVariable("pos", "Lnet/minecraft/class_2338;", null, label0, label2, 2);
+methodVisitor.visitLocalVariable("state", "Lnet/minecraft/class_2680;", null, label0, label2, 3);
+methodVisitor.visitMaxs(4, 4);
+methodVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "getRotationSpeedModifier", "(Lnet/minecraft/class_2350;)F", null, null);
+methodVisitor.visitParameter("face", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(15, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/content/blocks/directional_gearshift/DirectionalGearshiftBlockEntity", "hasSource", "()Z", false);
+Label label1 = new Label();
+methodVisitor.visitJumpInsn(IFEQ, label1);
+Label label2 = new Label();
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLineNumber(16, label2);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/content/blocks/directional_gearshift/DirectionalGearshiftBlockEntity", "getSourceFacing", "()Lnet/minecraft/class_2350;", false);
+Label label3 = new Label();
+methodVisitor.visitJumpInsn(IF_ACMPNE, label3);
+Label label4 = new Label();
+methodVisitor.visitLabel(label4);
+methodVisitor.visitLineNumber(17, label4);
+methodVisitor.visitInsn(FCONST_1);
+methodVisitor.visitInsn(FRETURN);
+methodVisitor.visitLabel(label3);
+methodVisitor.visitLineNumber(20, label3);
+methodVisitor.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/content/blocks/directional_gearshift/DirectionalGearshiftBlockEntity", "method_11010", "()Lnet/minecraft/class_2680;", false);
+methodVisitor.visitFieldInsn(GETSTATIC, "dev/simulated_team/simulated/content/blocks/directional_gearshift/DirectionalGearshiftBlock", "LEFT_POWERED", "Lnet/minecraft/class_2746;");
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_2680", "method_11654", "(Lnet/minecraft/class_2769;)Ljava/lang/Comparable;", false);
+methodVisitor.visitTypeInsn(CHECKCAST, "java/lang/Boolean");
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "java/lang/Boolean", "booleanValue", "()Z", false);
+methodVisitor.visitVarInsn(ISTORE, 2);
+Label label5 = new Label();
+methodVisitor.visitLabel(label5);
+methodVisitor.visitLineNumber(21, label5);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/content/blocks/directional_gearshift/DirectionalGearshiftBlockEntity", "method_11010", "()Lnet/minecraft/class_2680;", false);
+methodVisitor.visitFieldInsn(GETSTATIC, "dev/simulated_team/simulated/content/blocks/directional_gearshift/DirectionalGearshiftBlock", "RIGHT_POWERED", "Lnet/minecraft/class_2746;");
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/minecraft/class_2680", "method_11654", "(Lnet/minecraft/class_2769;)Ljava/lang/Comparable;", false);
+methodVisitor.visitTypeInsn(CHECKCAST, "java/lang/Boolean");
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "java/lang/Boolean", "booleanValue", "()Z", false);
+methodVisitor.visitVarInsn(ISTORE, 3);
+Label label6 = new Label();
+methodVisitor.visitLabel(label6);
+methodVisitor.visitLineNumber(22, label6);
+methodVisitor.visitVarInsn(ILOAD, 3);
+Label label7 = new Label();
+methodVisitor.visitJumpInsn(IFEQ, label7);
+methodVisitor.visitVarInsn(ILOAD, 2);
+methodVisitor.visitJumpInsn(IFEQ, label7);
+Label label8 = new Label();
+methodVisitor.visitLabel(label8);
+methodVisitor.visitLineNumber(23, label8);
+methodVisitor.visitInsn(FCONST_0);
+methodVisitor.visitInsn(FRETURN);
+methodVisitor.visitLabel(label7);
+methodVisitor.visitLineNumber(26, label7);
+methodVisitor.visitFrame(Opcodes.F_APPEND,2, new Object[] {Opcodes.INTEGER, Opcodes.INTEGER}, 0, null);
+methodVisitor.visitVarInsn(ILOAD, 2);
+Label label9 = new Label();
+methodVisitor.visitJumpInsn(IFEQ, label9);
+Label label10 = new Label();
+methodVisitor.visitLabel(label10);
+methodVisitor.visitLineNumber(27, label10);
+methodVisitor.visitInsn(FCONST_1);
+methodVisitor.visitInsn(FRETURN);
+methodVisitor.visitLabel(label9);
+methodVisitor.visitLineNumber(30, label9);
+methodVisitor.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
+methodVisitor.visitVarInsn(ILOAD, 3);
+methodVisitor.visitJumpInsn(IFEQ, label1);
+Label label11 = new Label();
+methodVisitor.visitLabel(label11);
+methodVisitor.visitLineNumber(31, label11);
+methodVisitor.visitLdcInsn(Float.valueOf("-1.0"));
+methodVisitor.visitInsn(FRETURN);
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(35, label1);
+methodVisitor.visitFrame(Opcodes.F_CHOP,2, null, 0, null);
+methodVisitor.visitInsn(FCONST_0);
+methodVisitor.visitInsn(FRETURN);
+Label label12 = new Label();
+methodVisitor.visitLabel(label12);
+methodVisitor.visitLocalVariable("leftPowered", "Z", null, label5, label1, 2);
+methodVisitor.visitLocalVariable("rightPowered", "Z", null, label6, label1, 3);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/content/blocks/directional_gearshift/DirectionalGearshiftBlockEntity;", null, label0, label12, 0);
+methodVisitor.visitLocalVariable("face", "Lnet/minecraft/class_2350;", null, label0, label12, 1);
+methodVisitor.visitMaxs(2, 4);
+methodVisitor.visitEnd();
+}
+classWriter.visitEnd();
+
+return classWriter.toByteArray();
+}
+}

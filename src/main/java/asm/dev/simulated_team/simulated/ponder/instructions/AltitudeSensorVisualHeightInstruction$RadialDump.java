@@ -1,0 +1,191 @@
+package asm.dev.simulated_team.simulated.ponder.instructions;
+import org.objectweb.asm.AnnotationVisitor;
+import org.objectweb.asm.Attribute;
+import org.objectweb.asm.ClassReader;
+import org.objectweb.asm.ClassWriter;
+import org.objectweb.asm.ConstantDynamic;
+import org.objectweb.asm.FieldVisitor;
+import org.objectweb.asm.Handle;
+import org.objectweb.asm.Label;
+import org.objectweb.asm.MethodVisitor;
+import org.objectweb.asm.Opcodes;
+import org.objectweb.asm.RecordComponentVisitor;
+import org.objectweb.asm.Type;
+import org.objectweb.asm.TypePath;
+public class AltitudeSensorVisualHeightInstruction$RadialDump implements Opcodes {
+
+public static byte[] dump () throws Exception {
+
+ClassWriter classWriter = new ClassWriter(0);
+FieldVisitor fieldVisitor;
+RecordComponentVisitor recordComponentVisitor;
+MethodVisitor methodVisitor;
+AnnotationVisitor annotationVisitor0;
+
+classWriter.visit(V21, ACC_PUBLIC | ACC_SUPER, "dev/simulated_team/simulated/ponder/instructions/AltitudeSensorVisualHeightInstruction$Radial", null, "dev/simulated_team/simulated/ponder/instructions/AltitudeSensorVisualHeightInstruction", null);
+
+classWriter.visitSource("AltitudeSensorVisualHeightInstruction.java", null);
+
+classWriter.visitNestHost("dev/simulated_team/simulated/ponder/instructions/AltitudeSensorVisualHeightInstruction");
+
+classWriter.visitInnerClass("dev/simulated_team/simulated/ponder/instructions/AltitudeSensorVisualHeightInstruction$Radial", "dev/simulated_team/simulated/ponder/instructions/AltitudeSensorVisualHeightInstruction", "Radial", ACC_PUBLIC | ACC_STATIC);
+
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "<init>", "(Lnet/minecraft/class_2338;IFFLit/unimi/dsi/fastutil/floats/FloatUnaryOperator;)V", null, null);
+methodVisitor.visitParameter("location", 0);
+methodVisitor.visitParameter("ticks", 0);
+methodVisitor.visitParameter("startValue", 0);
+methodVisitor.visitParameter("endValue", 0);
+methodVisitor.visitParameter("interpolation", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(58, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitVarInsn(ILOAD, 2);
+methodVisitor.visitVarInsn(FLOAD, 3);
+methodVisitor.visitVarInsn(FLOAD, 4);
+methodVisitor.visitVarInsn(ALOAD, 5);
+methodVisitor.visitMethodInsn(INVOKESPECIAL, "dev/simulated_team/simulated/ponder/instructions/AltitudeSensorVisualHeightInstruction", "<init>", "(Lnet/minecraft/class_2338;IFFLit/unimi/dsi/fastutil/floats/FloatUnaryOperator;)V", false);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(59, label1);
+methodVisitor.visitInsn(RETURN);
+Label label2 = new Label();
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/ponder/instructions/AltitudeSensorVisualHeightInstruction$Radial;", null, label0, label2, 0);
+methodVisitor.visitLocalVariable("location", "Lnet/minecraft/class_2338;", null, label0, label2, 1);
+methodVisitor.visitLocalVariable("ticks", "I", null, label0, label2, 2);
+methodVisitor.visitLocalVariable("startValue", "F", null, label0, label2, 3);
+methodVisitor.visitLocalVariable("endValue", "F", null, label0, label2, 4);
+methodVisitor.visitLocalVariable("interpolation", "Lit/unimi/dsi/fastutil/floats/FloatUnaryOperator;", null, label0, label2, 5);
+methodVisitor.visitMaxs(6, 6);
+methodVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PROTECTED, "firstTick", "(Lnet/createmod/ponder/foundation/PonderScene;)V", null, null);
+methodVisitor.visitParameter("scene", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(62, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitMethodInsn(INVOKESPECIAL, "dev/simulated_team/simulated/ponder/instructions/AltitudeSensorVisualHeightInstruction", "firstTick", "(Lnet/createmod/ponder/foundation/PonderScene;)V", false);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(63, label1);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/createmod/ponder/foundation/PonderScene", "getWorld", "()Lnet/createmod/ponder/api/level/PonderLevel;", false);
+methodVisitor.visitVarInsn(ASTORE, 2);
+Label label2 = new Label();
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLineNumber(64, label2);
+methodVisitor.visitVarInsn(ALOAD, 2);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/ponder/instructions/AltitudeSensorVisualHeightInstruction$Radial", "location", "Lnet/minecraft/class_2338;");
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/createmod/ponder/api/level/PonderLevel", "method_8321", "(Lnet/minecraft/class_2338;)Lnet/minecraft/class_2586;", false);
+methodVisitor.visitVarInsn(ASTORE, 4);
+methodVisitor.visitVarInsn(ALOAD, 4);
+methodVisitor.visitTypeInsn(INSTANCEOF, "dev/simulated_team/simulated/content/blocks/altitude_sensor/AltitudeSensorBlockEntity");
+Label label3 = new Label();
+methodVisitor.visitJumpInsn(IFEQ, label3);
+methodVisitor.visitVarInsn(ALOAD, 4);
+methodVisitor.visitTypeInsn(CHECKCAST, "dev/simulated_team/simulated/content/blocks/altitude_sensor/AltitudeSensorBlockEntity");
+methodVisitor.visitVarInsn(ASTORE, 3);
+Label label4 = new Label();
+methodVisitor.visitLabel(label4);
+methodVisitor.visitLineNumber(65, label4);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitInsn(ICONST_0);
+methodVisitor.visitFieldInsn(PUTFIELD, "dev/simulated_team/simulated/content/blocks/altitude_sensor/AltitudeSensorBlockEntity", "updateVisualHeight", "Z");
+Label label5 = new Label();
+methodVisitor.visitLabel(label5);
+methodVisitor.visitLineNumber(66, label5);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/ponder/instructions/AltitudeSensorVisualHeightInstruction$Radial", "startValue", "F");
+methodVisitor.visitFieldInsn(PUTFIELD, "dev/simulated_team/simulated/content/blocks/altitude_sensor/AltitudeSensorBlockEntity", "previousVisualHeight", "F");
+Label label6 = new Label();
+methodVisitor.visitLabel(label6);
+methodVisitor.visitLineNumber(67, label6);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/ponder/instructions/AltitudeSensorVisualHeightInstruction$Radial", "endValue", "F");
+methodVisitor.visitFieldInsn(PUTFIELD, "dev/simulated_team/simulated/content/blocks/altitude_sensor/AltitudeSensorBlockEntity", "visualHeight", "F");
+methodVisitor.visitLabel(label3);
+methodVisitor.visitLineNumber(69, label3);
+methodVisitor.visitFrame(Opcodes.F_APPEND,1, new Object[] {"net/createmod/ponder/api/level/PonderLevel"}, 0, null);
+methodVisitor.visitInsn(RETURN);
+Label label7 = new Label();
+methodVisitor.visitLabel(label7);
+methodVisitor.visitLocalVariable("be", "Ldev/simulated_team/simulated/content/blocks/altitude_sensor/AltitudeSensorBlockEntity;", null, label4, label3, 3);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/ponder/instructions/AltitudeSensorVisualHeightInstruction$Radial;", null, label0, label7, 0);
+methodVisitor.visitLocalVariable("scene", "Lnet/createmod/ponder/foundation/PonderScene;", null, label0, label7, 1);
+methodVisitor.visitLocalVariable("world", "Lnet/createmod/ponder/api/level/PonderLevel;", null, label2, label7, 2);
+methodVisitor.visitMaxs(2, 5);
+methodVisitor.visitEnd();
+}
+{
+methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "tick", "(Lnet/createmod/ponder/foundation/PonderScene;)V", null, null);
+methodVisitor.visitParameter("scene", 0);
+methodVisitor.visitCode();
+Label label0 = new Label();
+methodVisitor.visitLabel(label0);
+methodVisitor.visitLineNumber(72, label0);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitMethodInsn(INVOKESPECIAL, "dev/simulated_team/simulated/ponder/instructions/AltitudeSensorVisualHeightInstruction", "tick", "(Lnet/createmod/ponder/foundation/PonderScene;)V", false);
+Label label1 = new Label();
+methodVisitor.visitLabel(label1);
+methodVisitor.visitLineNumber(73, label1);
+methodVisitor.visitVarInsn(ALOAD, 1);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/createmod/ponder/foundation/PonderScene", "getWorld", "()Lnet/createmod/ponder/api/level/PonderLevel;", false);
+methodVisitor.visitVarInsn(ASTORE, 2);
+Label label2 = new Label();
+methodVisitor.visitLabel(label2);
+methodVisitor.visitLineNumber(74, label2);
+methodVisitor.visitVarInsn(ALOAD, 2);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitFieldInsn(GETFIELD, "dev/simulated_team/simulated/ponder/instructions/AltitudeSensorVisualHeightInstruction$Radial", "location", "Lnet/minecraft/class_2338;");
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "net/createmod/ponder/api/level/PonderLevel", "method_8321", "(Lnet/minecraft/class_2338;)Lnet/minecraft/class_2586;", false);
+methodVisitor.visitVarInsn(ASTORE, 4);
+methodVisitor.visitVarInsn(ALOAD, 4);
+methodVisitor.visitTypeInsn(INSTANCEOF, "dev/simulated_team/simulated/content/blocks/altitude_sensor/AltitudeSensorBlockEntity");
+Label label3 = new Label();
+methodVisitor.visitJumpInsn(IFEQ, label3);
+methodVisitor.visitVarInsn(ALOAD, 4);
+methodVisitor.visitTypeInsn(CHECKCAST, "dev/simulated_team/simulated/content/blocks/altitude_sensor/AltitudeSensorBlockEntity");
+methodVisitor.visitVarInsn(ASTORE, 3);
+Label label4 = new Label();
+methodVisitor.visitLabel(label4);
+methodVisitor.visitLineNumber(75, label4);
+methodVisitor.visitVarInsn(ALOAD, 0);
+methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "dev/simulated_team/simulated/ponder/instructions/AltitudeSensorVisualHeightInstruction$Radial", "getLerpedValue", "()F", false);
+methodVisitor.visitVarInsn(FSTORE, 4);
+Label label5 = new Label();
+methodVisitor.visitLabel(label5);
+methodVisitor.visitLineNumber(76, label5);
+methodVisitor.visitVarInsn(ALOAD, 3);
+methodVisitor.visitVarInsn(FLOAD, 4);
+methodVisitor.visitFieldInsn(PUTFIELD, "dev/simulated_team/simulated/content/blocks/altitude_sensor/AltitudeSensorBlockEntity", "visualHeight", "F");
+methodVisitor.visitLabel(label3);
+methodVisitor.visitLineNumber(78, label3);
+methodVisitor.visitFrame(Opcodes.F_APPEND,1, new Object[] {"net/createmod/ponder/api/level/PonderLevel"}, 0, null);
+methodVisitor.visitInsn(RETURN);
+Label label6 = new Label();
+methodVisitor.visitLabel(label6);
+methodVisitor.visitLocalVariable("targetValue", "F", null, label5, label3, 4);
+methodVisitor.visitLocalVariable("be", "Ldev/simulated_team/simulated/content/blocks/altitude_sensor/AltitudeSensorBlockEntity;", null, label4, label3, 3);
+methodVisitor.visitLocalVariable("this", "Ldev/simulated_team/simulated/ponder/instructions/AltitudeSensorVisualHeightInstruction$Radial;", null, label0, label6, 0);
+methodVisitor.visitLocalVariable("scene", "Lnet/createmod/ponder/foundation/PonderScene;", null, label0, label6, 1);
+methodVisitor.visitLocalVariable("world", "Lnet/createmod/ponder/api/level/PonderLevel;", null, label2, label6, 2);
+methodVisitor.visitMaxs(2, 5);
+methodVisitor.visitEnd();
+}
+classWriter.visitEnd();
+
+return classWriter.toByteArray();
+}
+}

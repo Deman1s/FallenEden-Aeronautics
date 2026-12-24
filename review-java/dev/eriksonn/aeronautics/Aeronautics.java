@@ -1,0 +1,92 @@
+package dev.eriksonn.aeronautics;
+
+import com.simibubi.create.foundation.item.KineticStats;
+import com.simibubi.create.foundation.item.TooltipHelper;
+import com.simibubi.create.foundation.item.TooltipModifier;
+import com.simibubi.create.foundation.item.ItemDescription.Modifier;
+import com.tterrag.registrate.providers.ProviderType;
+import com.tterrag.registrate.util.nullness.NonNullSupplier;
+import dev.eriksonn.aeronautics.config.AeroConfig;
+import dev.eriksonn.aeronautics.data.AeroAdvancementTriggers;
+import dev.eriksonn.aeronautics.data.AeroLang;
+import dev.eriksonn.aeronautics.events.AeronauticsCommonEvents;
+import dev.eriksonn.aeronautics.index.AeroAdvancements;
+import dev.eriksonn.aeronautics.index.AeroArmorMaterials;
+import dev.eriksonn.aeronautics.index.AeroBlockEntityTypes;
+import dev.eriksonn.aeronautics.index.AeroBlockMovementChecks;
+import dev.eriksonn.aeronautics.index.AeroBlocks;
+import dev.eriksonn.aeronautics.index.AeroDataComponents;
+import dev.eriksonn.aeronautics.index.AeroEntityTypes;
+import dev.eriksonn.aeronautics.index.AeroFluids;
+import dev.eriksonn.aeronautics.index.AeroItems;
+import dev.eriksonn.aeronautics.index.AeroLevititeBlendPropagationContexts;
+import dev.eriksonn.aeronautics.index.AeroLiftingGasTypes;
+import dev.eriksonn.aeronautics.index.AeroRegistries;
+import dev.eriksonn.aeronautics.index.AeroSoundEvents;
+import dev.eriksonn.aeronautics.network.AeroPacketManager;
+import dev.eriksonn.aeronautics.registry.AeroRegistrate;
+import dev.ryanhcode.sable.platform.SableEventPlatform;
+import dev.simulated_team.simulated.util.SimColors;
+import falleneden.aero.LeDok;
+import net.createmod.catnip.lang.FontHelper.Palette;
+import net.minecraft.class_1814;
+import net.minecraft.class_2960;
+import net.minecraft.class_5321;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+public class Aeronautics {
+   public static final String MOD_ID = "aeronautics";
+   public static final Logger LOGGER = LoggerFactory.getLogger("aeronautics");
+   private static final NonNullSupplier<AeroRegistrate> REGISTRATE = LeDok.lazy(
+      () -> (AeroRegistrate)new AeroRegistrate(path("aeronautics"), "aeronautics").defaultCreativeTab((class_5321)null)
+   );
+
+   public static void init() {
+      setTooltips();
+      getRegistrate().addDataGenerator(ProviderType.LANG, AeroLang::registrateLang);
+      AeroBlocks.init();
+      AeroFluids.init();
+      AeroBlockEntityTypes.init();
+      AeroItems.init();
+      AeroEntityTypes.init();
+      AeroArmorMaterials.init();
+      AeroSoundEvents.init();
+      AeroRegistries.init();
+      AeroLiftingGasTypes.init();
+      AeroBlockMovementChecks.init();
+      AeroPacketManager.init();
+      AeroLevititeBlendPropagationContexts.init();
+      AeroDataComponents.init();
+      listenCommonEvents();
+      getRegistrate().register();
+      AeroAdvancements.init();
+      AeroAdvancementTriggers.register();
+      AeroConfig.INSTANCE.getServerConfig();
+   }
+
+   public static void setTooltips() {
+      getRegistrate().setTooltipModifierFactory(item -> {
+         class_1814 rarity = item.method_7854().method_7932();
+         Palette color = Palette.STANDARD_CREATE;
+         if (rarity == class_1814.field_8904) {
+            color = new Palette(TooltipHelper.styleFromColor(SimColors.EPIC_OURPLE), TooltipHelper.styleFromColor(rarity.method_58413()));
+         }
+
+         return new Modifier(item, color).andThen(TooltipModifier.mapNull(KineticStats.create(item)));
+      });
+   }
+
+   private static void listenCommonEvents() {
+      SableEventPlatform.INSTANCE.onPhysicsTick(AeronauticsCommonEvents::physicsTick);
+      SableEventPlatform.INSTANCE.onSubLevelContainerReady(AeronauticsCommonEvents::onSubLevelContainerReady);
+   }
+
+   public static AeroRegistrate getRegistrate() {
+      return (AeroRegistrate)REGISTRATE.get();
+   }
+
+   public static class_2960 path(String path) {
+      return class_2960.method_43902("aeronautics", path);
+   }
+}
